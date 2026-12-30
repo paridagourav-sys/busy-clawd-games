@@ -51,8 +51,10 @@ claude plugin update busy-clawd
 </table>
 
 <details>
-<summary><b>See all his animations</b></summary>
+<summary><b>See all types of animations</b></summary>
 <br>
+
+<sub>Most of these come in several versions, so he won't always do the same thing twice. Here is what he reacts to:</sub>
 
 <table>
 <tr>
@@ -83,11 +85,11 @@ claude plugin update busy-clawd
 <td align="center" width="50%"><img src="failed.gif" alt="A mini's laptop shows a red cross, it shrugs and ducks away"><br><b>A subagent fails</b><br>Its laptop gives out. If you stopped it, the screen just goes dark</td>
 </tr>
 <tr>
-<td align="center" colspan="2"><img src="swarm.gif" alt="A number on Clawd's screen counts up while more and more dots swarm around it, until they rush into it and the screen turns green"><br><b>A workflow with more than five subagents</b><br>His screen counts how many are done, and the swarm grows with it</td>
+<td align="center" colspan="2"><img src="swarm.gif" alt="A number on Clawd's screen counts up while more and more dots swarm around it, until they rush into it and the screen turns green"><br><b>A workflow with a swarm of agents</b><br>His screen counts how many are done, and the swarm grows with it</td>
 </tr>
 <tr>
 <td align="center"><img src="plane.gif" alt="A paper plane glides over two minis to the third, which reads it"><br><b>Messaging a subagent</b><br>A paper plane…</td>
-<td align="center"><img src="screens.gif" alt="A mini's face appears on Clawd's screen, and his on the mini's laptop"><br><b>Messaging a subagent</b><br>…or a call, taking turns</td>
+<td align="center"><img src="screens.gif" alt="A mini's face appears on Clawd's screen, and his on the mini's laptop"><br><b>Messaging a subagent</b><br>…or a call</td>
 </tr>
 <tr>
 <td align="center"><img src="letter-out.gif" alt="Another small Clawd appears on the screen, takes a letter through the glass and reads it"><br><b>Messaging another session</b><br>He hands over a letter and waits while it is read</td>

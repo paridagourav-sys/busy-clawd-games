@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+Brings in busy-clawd 2.7.1.
+
 ## 1.0.0
 
 The first version, on top of busy-clawd 2.7.1.

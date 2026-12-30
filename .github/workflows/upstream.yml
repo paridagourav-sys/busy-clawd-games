@@ -1,0 +1,116 @@
+# Looks once a day whether busy-clawd has anything new. If so, it is merged on a branch, tested, and put up as a pull request.
+# Nothing gets to main, and so to anybody who has this installed, until somebody merges that.
+name: Updates from busy-clawd
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: upstream
+
+env:
+  BRANCH: upstream-update
+
+jobs:
+  # This one runs code from there, in the tests, so it may only read.
+  merge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      state: ${{ steps.merge.outputs.state }}
+      version: ${{ steps.merge.outputs.version }}
+      files: ${{ steps.merge.outputs.files }}
+      sha: ${{ steps.merge.outputs.sha }}
+      tests: ${{ steps.tests.outcome }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Merge what is new
+        id: merge
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch -q --no-tags https://github.com/samyin999/busy-clawd.git main:refs/remotes/upstream/main
+          sha=$(git rev-parse upstream/main)
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          if git merge-base --is-ancestor "$sha" HEAD; then echo 'state=none' >> "$GITHUB_OUTPUT"; exit 0; fi
+          if git rev-parse -q --verify "origin/$BRANCH" && git merge-base --is-ancestor "$sha" "origin/$BRANCH" && git merge-base --is-ancestor HEAD "origin/$BRANCH"; then
+            echo 'state=waiting' >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          code=0
+          .github/upstream.sh upstream/main > /tmp/said || code=$?
+          if [ $code = 0 ]; then
+            git bundle create /tmp/update.bundle origin/main..HEAD
+            { echo 'state=merged'; echo "version=$(tail -1 /tmp/said)"; } >> "$GITHUB_OUTPUT"
+          elif [ $code = 3 ]; then
+            { echo 'state=conflict'; echo 'files<<END_OF_FILES'; cat /tmp/said; echo 'END_OF_FILES'; } >> "$GITHUB_OUTPUT"
+          else exit $code; fi
+      # Before anything from there is run.
+      - if: steps.merge.outputs.state == 'merged'
+        uses: actions/upload-artifact@v7
+        with:
+          name: update
+          path: /tmp/update.bundle
+      - name: Test it
+        id: tests
+        if: steps.merge.outputs.state == 'merged'
+        continue-on-error: true
+        run: |
+          npm install --global @anthropic-ai/claude-code
+          claude plugin validate --strict .
+          node .github/test.mjs
+
+  # This one may write, and runs nothing from there.
+  propose:
+    needs: merge
+    if: needs.merge.outputs.state == 'merged' || needs.merge.outputs.state == 'conflict'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ needs.merge.outputs.version }}
+      FILES: ${{ needs.merge.outputs.files }}
+      SHA: ${{ needs.merge.outputs.sha }}
+      TESTS: ${{ needs.merge.outputs.tests }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - if: needs.merge.outputs.state == 'merged'
+        uses: actions/download-artifact@v8
+        with:
+          name: update
+          path: /tmp/update
+      - name: Put it up as a pull request
+        if: needs.merge.outputs.state == 'merged'
+        run: |
+          git fetch -q /tmp/update/update.bundle HEAD
+          git push --force origin "FETCH_HEAD:refs/heads/$BRANCH"
+          [ "$TESTS" = success ] && how='✅ All tests passed.' || how='❌ **The tests failed. Do not merge this yet.** Ask Claude Code to look at it.'
+          printf '%s\n\nThis brings in busy-clawd %s by samyin999. Once it is merged, everybody who has the gaming edition gets it with their next update.\n\nUse **Create a merge commit**, not squash or rebase, or the same changes will be offered again.\n' "$how" "$VERSION" > /tmp/body
+          title="Bring in busy-clawd $VERSION"
+          number=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then gh pr edit "$number" --title "$title" --body-file /tmp/body
+          else gh pr create --head "$BRANCH" --base main --title "$title" --body-file /tmp/body; fi
+      - name: Or say what is in the way
+        if: failure() || needs.merge.outputs.state == 'conflict'
+        run: |
+          title="busy-clawd has an update that needs a hand (${SHA:0:7})"
+          [ -z "$(gh issue list --state all --limit 200 --json title --jq '.[].title' | grep -Fx "$title")" ] || exit 0
+          printf 'It could not be put up as a pull request by itself. Ask Claude Code to merge `upstream/main` into this repository.\n\nFiles that both sides changed:\n\n```\n%s\n```\n' "${FILES:-none, see the log of the run}" > /tmp/body
+          gh issue create --title "$title" --body-file /tmp/body

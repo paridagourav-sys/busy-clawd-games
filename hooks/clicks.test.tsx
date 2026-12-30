@@ -678,7 +678,7 @@ test('with everyone waving at once it all stays inside its space and small enoug
 
 const beside = (floatColumns: number) =>
   ({
-    plugin: 'busy-clawd',
+    plugin: 'busy-clawd-games',
     component: 'BesidePrompt',
     requestId: 'site:beside-prompt',
     props: { maxColumns: 12, floatRows: 14, floatColumns, isWorking: false, view: {} },

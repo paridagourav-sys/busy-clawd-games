@@ -755,7 +755,7 @@ test('reloaded, he goes on counting from the last message, and it is really draw
   await $.session.start({ cwd: 'C:/x', surface: 'desktop', isInteractive: true })
   await settle()
   const ui = await $.ui.mount({
-    plugin: 'busy-clawd',
+    plugin: 'busy-clawd-games',
     component: 'BesidePrompt',
     requestId: 'site:beside-prompt',
     props: { maxColumns: 12, floatRows: 14, floatColumns: 150, isWorking: false, view: {} },

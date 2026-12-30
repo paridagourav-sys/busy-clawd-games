@@ -20,9 +20,9 @@ const MIDDLE = at(2026, 12, 15, 12)
 
 const START = { cwd: '/', surface: 'desktop', isInteractive: true } as const
 const beside = (surface: 'desktop' | 'terminal' = 'desktop') =>
-  ({ plugin: 'busy-clawd', component: 'BesidePrompt', requestId: 'site:beside-prompt', props: { maxColumns: 12, floatRows: 14, floatColumns: 150, isWorking: false, view: {} }, surface }) as const
+  ({ plugin: 'busy-clawd-games', component: 'BesidePrompt', requestId: 'site:beside-prompt', props: { maxColumns: 12, floatRows: 14, floatColumns: 150, isWorking: false, view: {} }, surface }) as const
 const pane = (surface: 'desktop' | 'terminal') =>
-  ({ plugin: 'busy-clawd', component: 'Pane', requestId: 'wardrobe', props: { title: 'Clawd’s wardrobe', isFocused: false, bodyColumns: 67, placement: 'dock', scroll: { offset: 0, bodyRows: 40 }, view: {} }, surface }) as const
+  ({ plugin: 'busy-clawd-games', component: 'Pane', requestId: 'wardrobe', props: { title: 'Clawd’s wardrobe', isFocused: false, bodyColumns: 67, placement: 'dock', scroll: { offset: 0, bodyRows: 40 }, view: {} }, surface }) as const
 /** A clock that is moved by hand, and says which timers were set on it. */
 const clockOf = (on: On, from: number) => {
   let now = from

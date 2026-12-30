@@ -36,8 +36,10 @@ export type Member = string | { readonly [slot in 'hat' | 'clothes' | 'accessory
 /** Him and his minis, dressed at once. With fewer than five of them they take turns. */
 export type Team = { name: string; him: Member; minis: readonly Member[] }
 
-/** What it is for: while he waits, or once an answer is finished. */
-export const WHENS = ['waiting', 'finished'] as const
+/** What it is for: while he waits, once an answer is finished, as he turns up, or in a long think. */
+export const WHENS = ['waiting', 'finished', 'arriving', 'thinking'] as const
+/** Where he is before he turns up: behind the message box, or over the top. */
+export const FROMS = ['below', 'above'] as const
 export const COMES = ['below', 'above', 'grows'] as const
 export const PACES = ['smooth', 'even', 'faster', 'slower'] as const
 export const LOOKS = ['open', 'shut', 'happy'] as const
@@ -46,7 +48,8 @@ export type Thing = { picture: Rows; comes: (typeof COMES)[number]; isBehind: bo
 /** Where a thing is to be, and how high it flies on its way there, or `away`. */
 export type Spot = readonly [x: number, y: number, flies: number] | 'away'
 /** The numbers of his pose, from the least to the most that his body may do. */
-export const POSE = { lean: [-3, 3], dip: [-3, 4], walk: [-12, 12], mouth: [0, 5] } as const
+/** `hidden` is how much of him is down behind the message box, and `high` how far he is off the ground. */
+export const POSE = { lean: [-3, 3], dip: [-3, 4], walk: [-12, 12], mouth: [0, 5], hidden: [0, 1], high: [0, 50] } as const
 /** All that a step says: what is to be so at its end. `jump` is a hop that is over by then. */
 export type Step = {
   takes: number
@@ -58,7 +61,7 @@ export type Step = {
   feet?: readonly number[]
   move: Readonly<Record<string, Spot>>
 } & { [key in keyof typeof POSE]?: number }
-export type Act = { name: string; when: (typeof WHENS)[number]; colors: Colors; things: Readonly<Record<string, Thing>>; steps: readonly Step[] }
+export type Act = { name: string; when: (typeof WHENS)[number]; from?: (typeof FROMS)[number]; colors: Colors; things: Readonly<Record<string, Thing>>; steps: readonly Step[] }
 
 // ---- What there may be of it ----
 
@@ -74,8 +77,8 @@ const [HAT_LEFT, HAT_RIGHT, HAT_HIGH] = [6, 30, 10] as const
 /** How wide he is, how wide clothes may be, and how far under the top of his head they begin. */
 export const [WIDE, WIDEST, COLLAR] = [24, 30, 10] as const
 /** Tenths of a second an animation may last with his way back, by what it is for, and how long that way takes. */
-export const LASTS = { waiting: 110, finished: 30 } as const
-export const HOME = { waiting: 6, finished: 4 } as const
+export const LASTS = { waiting: 110, finished: 30, arriving: 34, thinking: 90 } as const
+export const HOME = { waiting: 6, finished: 4, arriving: 4, thinking: 6 } as const
 /** Where things may be, from his left side: there he may have a mini, and here the small terminal of a command. */
 export const [FROM_LEFT, TO_RIGHT] = [-24, 50] as const
 
@@ -280,9 +283,10 @@ const stepsOf = (where: string, value: Json | undefined, things: Act['things'], 
   })).flat()
 }
 const actOf = (all: Json): Act => {
-  const fields = fieldsOf('', all, ['name', 'when', 'colors', 'things', 'steps'])
+  const fields = fieldsOf('', all, ['name', 'when', 'from', 'colors', 'things', 'steps'])
   const name = nameOf(fields.name)
   const when = oneOf('when', fields.when ?? null, WHENS)
+  if (fields.from !== undefined && when !== 'arriving') no('from', 'is only for "arriving"')
   const colors = colorsOf(fields.colors)
   const named = Object.entries(fieldsOf('things', fields.things ?? {}, Object.keys(Object(fields.things))))
   if (named.length > MOST_THINGS) no('things', `are ${named.length}, and ${MOST_THINGS} is the most`)
@@ -294,7 +298,7 @@ const actOf = (all: Json): Act => {
   const took = steps.reduce((sum, { takes }) => sum + takes, 0) + HOME[when]
   if (took > LASTS[when]) no('steps', `take ${took} tenths of a second with his way back, and ${LASTS[when]} is the most for "${when}"`)
 
-  return { name, when, colors, things, steps }
+  return { name, when, ...given(fields, 'from', from => oneOf('from', from, FROMS)), colors, things, steps }
 }
 
 // ---- A whole file ----

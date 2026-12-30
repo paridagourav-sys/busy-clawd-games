@@ -13,7 +13,7 @@ export const FULLSCREEN = [
   ['on', 'On'],
   ['off', 'Off'],
 ] as const
-const fullscreen = atom({ plugin: 'busy-clawd', key: 'fullscreen' } as const, null as Fullscreen | null)
+const fullscreen = atom({ plugin: 'busy-clawd-games', key: 'fullscreen' } as const, null as Fullscreen | null)
 
 /** Which it is, whatever was kept or sent: only this one word sends him away. */
 export const fullscreenFrom: (kept: unknown) => Fullscreen = oneOf<Fullscreen>(FULLSCREEN)

@@ -350,7 +350,7 @@ test('where there is no telling how long it took, he celebrates it', () => {
 
 // ---- In Claude Code ----
 
-const beside = { plugin: 'busy-clawd', component: 'BesidePrompt', requestId: 'site:beside-prompt', props: { maxColumns: 12, floatRows: 14, floatColumns: 150, isWorking: false, view: {} }, surface: 'desktop' } as const
+const beside = { plugin: 'busy-clawd-games', component: 'BesidePrompt', requestId: 'site:beside-prompt', props: { maxColumns: 12, floatRows: 14, floatColumns: 150, isWorking: false, view: {} }, surface: 'desktop' } as const
 const engine = (on: On, kept = new Map<string, unknown>()): { kept: Map<string, unknown>; clock: MockClock; crew: () => Doing | undefined } => {
   const clock = mock.clock(on, { now: 1_000_000 })
   const told: Doing[] = []

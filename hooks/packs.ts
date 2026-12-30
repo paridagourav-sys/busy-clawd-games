@@ -1,5 +1,6 @@
 import { CREWS } from './crews'
 import { isOwn, packOf } from './format'
+import { GAMES } from './games'
 import type { Look } from '../types'
 
 /**
@@ -8,7 +9,9 @@ import type { Look } from '../types'
  */
 export type Pack = { id: string; name: string }
 const [BASIC, EXTRA] = [{ id: 'basic', name: 'Basic' }, { id: 'extra', name: 'Extra' }] as const
-export const HIS: readonly Pack[] = [BASIC, EXTRA]
+/** Each game is a pack, and everything in it has the game before its name, as in `elden-ring/ranni`. */
+export const HIS: readonly Pack[] = [...GAMES.map(({ id, name }) => ({ id, name })), BASIC, EXTRA]
+const gameOf = (id: string): string | undefined => GAMES.find(game => id.startsWith(`${game.id}/`))?.id
 const BASIC_TEAMS: readonly string[] = ['gentlemen', 'builders', 'business', 'hospital', 'kitchen', 'pirates', 'court']
 
 /** A folder of somebody's own, so that one may be called Basic as well. */
@@ -22,6 +25,6 @@ let basics: ReadonlySet<string> | undefined
 /** All that somebody in one of the basic teams has on. */
 const basicThings = (): ReadonlySet<string> =>
   (basics ??= new Set(BASIC_TEAMS.flatMap(id => (CREWS[id] === undefined ? [] : [CREWS[id].him, ...CREWS[id].minis])).flatMap(look => SLOTS.map(slot => `${slot}/${look[slot]}`))))
-const hisOr = (id: string, isBasic: boolean): string => (isOwn(id) ? ownPack(packOf(id) ?? '') : isBasic ? BASIC.id : EXTRA.id)
+const hisOr = (id: string, isBasic: boolean): string => (isOwn(id) ? ownPack(packOf(id) ?? '') : gameOf(id) !== undefined ? (gameOf(id) as string) : isBasic ? BASIC.id : EXTRA.id)
 export const packOfTeam = (id: string): string => hisOr(id, BASIC_TEAMS.includes(id))
 export const packOfThing = (slot: Slot, id: string): string => hisOr(id, basicThings().has(`${slot}/${id}`))

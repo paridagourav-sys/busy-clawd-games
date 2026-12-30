@@ -21,7 +21,7 @@ export const mindNow = (): Mind => mind
 
 /** What he is told before there is anything to tell. */
 const START: Doing = doingOf(AT_FIRST)
-const crew = atom({ plugin: 'busy-clawd', key: 'crew' } as const, START)
+const crew = atom({ plugin: 'busy-clawd-games', key: 'crew' } as const, START)
 
 /** Takes in what has happened, when there is nothing to tell him yet. */
 export function learn($: EngineInterface, news: News): Mind {

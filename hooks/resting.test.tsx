@@ -13,14 +13,14 @@ const SURFACES = ['desktop', 'terminal'] as const
 type Surface = (typeof SURFACES)[number]
 const spot = (surface: Surface) =>
   ({
-    plugin: 'busy-clawd',
+    plugin: 'busy-clawd-games',
     component: 'BesidePrompt',
     requestId: 'site:beside-prompt',
     props: surface === 'desktop' ? { maxColumns: 12, floatRows: 14, floatColumns: 150, isWorking: false, view: {} } : { maxColumns: 50, floatRows: 8, floatColumns: 40, isWorking: false, view: {} },
     surface,
   }) as const
 const wardrobe = (surface: Surface) =>
-  ({ plugin: 'busy-clawd', component: 'Pane', requestId: 'wardrobe', props: { title: 'Clawd’s wardrobe', isFocused: true, bodyColumns: surface === 'terminal' ? 38 : 67, placement: 'dock', scroll: { offset: 0, bodyRows: 40 }, view: {} }, surface }) as const
+  ({ plugin: 'busy-clawd-games', component: 'Pane', requestId: 'wardrobe', props: { title: 'Clawd’s wardrobe', isFocused: true, bodyColumns: surface === 'terminal' ? 38 : 67, placement: 'dock', scroll: { offset: 0, bodyRows: 40 }, view: {} }, surface }) as const
 
 const engine = (on: On, kept: Map<string, unknown>): ReturnType<typeof mock.clock> => {
   const clock = mock.clock(on, { now: NOW })

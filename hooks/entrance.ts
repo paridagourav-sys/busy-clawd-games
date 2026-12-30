@@ -14,7 +14,7 @@ import type { Chosen } from './repertoire'
  * Whether he has turned up since this process started. The engine keeps it while he is reloaded, but forgets it when another
  * conversation takes this one's place, so he knows it himself as well, and tells it again then.
  */
-const isHere = atom({ plugin: 'busy-clawd', key: 'isHere' } as const, false)
+const isHere = atom({ plugin: 'busy-clawd-games', key: 'isHere' } as const, false)
 let hasArrived = false
 async function settleIn($: EngineInterface): Promise<void> {
   hasArrived = true

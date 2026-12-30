@@ -1,0 +1,16 @@
+{
+  "name": "Is deployed",
+  "when": "arriving",
+  "from": "above",
+  "things": {
+    "ring": { "behind": true, "comes": "grows", "picture": ["cc............................cc", "cccc........................cccc", ".CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC."] },
+    "one": { "comes": "grows", "picture": [".c.", "ccc", "ccc"] },
+    "two": { "comes": "grows", "picture": [".c.", "ccc", "ccc"] }
+  },
+  "steps": [
+    { "takes": 7, "pace": "faster", "high": 0, "arms": [7, 7] },
+    { "takes": 2, "dip": 4, "arms": [2, 2], "look": "shut", "move": { "ring": [-4, 0], "one": [-9, 3], "two": [30, 3] } },
+    { "takes": 4, "pace": "slower", "dip": 0, "look": "happy", "move": { "one": [-12, 11], "two": [33, 11] } },
+    { "takes": 5, "arms": [0, 0], "move": { "ring": "away", "one": "away", "two": "away" } }
+  ]
+}

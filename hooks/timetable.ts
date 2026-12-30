@@ -14,9 +14,9 @@ import type { Now, Span } from './schedule'
  */
 
 /** Both what the store last had and what isn't in there yet, so that a reload loses nothing. */
-const plans = atom({ plugin: 'busy-clawd', key: 'schedule' } as const, null as Held | null)
+const plans = atom({ plugin: 'busy-clawd-games', key: 'schedule' } as const, null as Held | null)
 /** Changes when it is time for something else, so that they are drawn again. */
-const rings = atom({ plugin: 'busy-clawd', key: 'rings' } as const, '')
+const rings = atom({ plugin: 'busy-clawd-games', key: 'rings' } as const, '')
 
 const kept = keeper<Timetable, Step>({ from: timetableFrom, merge: stepped })
 function held($: EngineInterface): Access<Timetable, Step> {

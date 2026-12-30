@@ -10,7 +10,7 @@ import { RACKS } from './window'
 
 const window = <S extends 'desktop' | 'terminal' | 'vscode' | 'mobile'>(surface: S, bodyColumns = 67, placement: 'dock' | 'widget' = 'dock') =>
   ({
-    plugin: 'busy-clawd',
+    plugin: 'busy-clawd-games',
     component: 'Pane',
     requestId: 'wardrobe',
     props: { title: 'Clawd’s wardrobe', isFocused: false, bodyColumns, placement, scroll: { offset: 0, bodyRows: 40 }, view: {} },
@@ -74,7 +74,7 @@ test('it opens when he asks for it, and never by itself', async ($, on) => {
   const { opened } = engine(on)
   await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
   const him = await $.ui.mount({
-    plugin: 'busy-clawd',
+    plugin: 'busy-clawd-games',
     component: 'BesidePrompt',
     requestId: 'site:beside-prompt',
     props: { maxColumns: 12, floatRows: 14, floatColumns: 150, isWorking: false, view: {} },
@@ -511,7 +511,7 @@ test('a Claude Code whose buttons can not hold pictures gets the lists, and they
 test('it always opens at Basic, whatever they have on and wherever it was left, and with nothing looked for', async ($, on) => {
   engine(on)
   await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
-  const him = await $.ui.mount({ plugin: 'busy-clawd', component: 'BesidePrompt', requestId: 'site:beside-prompt', props: { maxColumns: 12, floatRows: 14, floatColumns: 150, isWorking: false, view: {} }, surface: 'desktop' })
+  const him = await $.ui.mount({ plugin: 'busy-clawd-games', component: 'BesidePrompt', requestId: 'site:beside-prompt', props: { maxColumns: 12, floatRows: 14, floatColumns: 150, isWorking: false, view: {} }, surface: 'desktop' })
   const ui = await $.ui.mount(window('desktop'))
   const showing = async (): Promise<string[]> => (await buttons(ui, 'pack')).filter(one => labelOf(one).endsWith(', showing')).map(labelOf)
   await go(ui, 'pack-extra', 'crew-bees', 'pack-basic', 'tab-hat')

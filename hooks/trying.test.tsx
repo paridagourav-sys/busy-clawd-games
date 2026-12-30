@@ -773,7 +773,7 @@ test('what is ticked in another session counts here as soon as he can be seen, i
   const { starts, begins, asks, asked, now, last } = session($, on, {})
   await starts()
   await begins()
-  const him = await $.ui.mount({ plugin: 'busy-clawd', component: 'BesidePrompt', requestId: 'site:beside-prompt', props: { maxColumns: 12, floatRows: 14, floatColumns: 100, isWorking: false, view: {} }, surface: 'desktop' })
+  const him = await $.ui.mount({ plugin: 'busy-clawd-games', component: 'BesidePrompt', requestId: 'site:beside-prompt', props: { maxColumns: 12, floatRows: 14, floatColumns: 100, isWorking: false, view: {} }, surface: 'desktop' })
   const chosen = async (): Promise<unknown> => ((await him.find({ type: 'Client' }))?.props.props as { chosen?: Chosen }).chosen
   /** He looks every two seconds by the computer's own clock. */
   const passes = async (): Promise<void> => {

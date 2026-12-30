@@ -12,7 +12,7 @@ import type { Trial } from './trials'
  * Which of the things he can do are ticked, which is picked in his wardrobe. Only what differs from how he comes is kept, so
  * whoever never picked anything has nothing there.
  */
-const choices = atom({ plugin: 'busy-clawd', key: 'choices' } as const, null as Chosen | null)
+const choices = atom({ plugin: 'busy-clawd-games', key: 'choices' } as const, null as Chosen | null)
 
 /** Something done to them, worked out from what they are by then. Done twice it is as if done once. */
 type Pick = (now: Chosen) => Chosen

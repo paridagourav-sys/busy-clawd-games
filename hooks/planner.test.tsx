@@ -14,7 +14,7 @@ import { NOBODY } from './wardrobe'
 const at = (year: number, month: number, day: number, hour = 0, minute = 0): number => new Date(year, month - 1, day, hour, minute).getTime()
 const pane = <S extends 'desktop' | 'terminal' | 'vscode' | 'mobile'>(surface: S, bodyColumns = 67) =>
   ({
-    plugin: 'busy-clawd',
+    plugin: 'busy-clawd-games',
     component: 'Pane',
     requestId: 'wardrobe',
     props: { title: 'Clawd’s wardrobe', isFocused: false, bodyColumns, placement: 'dock', scroll: { offset: 0, bodyRows: 40 }, view: {} },

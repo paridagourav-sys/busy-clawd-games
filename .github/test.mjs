@@ -1,9 +1,11 @@
 // All his tests: node .github/test.mjs
 //
+// The tests of busy-clawd are about him as he comes, so they are run without the games. What the games add is tested in games.test.tsx.
+//
 // On a slow or busy computer some fail only because he was drawn too late: many files are tested at once. So a file in which one
 // failed gets another go, all by itself. What fails again is wrong. On GitHub that is named on the page of the run, with the reason.
 import { spawnSync } from 'node:child_process'
-import { cpSync, mkdtempSync, readdirSync, rmSync } from 'node:fs'
+import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
@@ -23,11 +25,16 @@ const test = folder => {
 
   return { log: lines.join('\n'), failed, isFine: status === 0 }
 }
-/** A copy of him with only this one file of tests. */
-const alone = file => {
+const GAMES = 'games.test.tsx'
+/** A copy of him with only these files of tests, and the games only for their own. */
+const testOnly = isIn => {
   const folder = mkdtempSync(join(tmpdir(), 'clawd-'))
   for (const one of ['.claude-plugin', 'types', 'tsconfig.json']) cpSync(one, join(folder, one), { recursive: true })
-  for (const one of readdirSync('hooks')) if (!isTest(one) || one === file) cpSync(join('hooks', one), join(folder, 'hooks', one), { recursive: true })
+  for (const one of readdirSync('hooks')) if (!isTest(one) || isIn(one)) cpSync(join('hooks', one), join(folder, 'hooks', one), { recursive: true })
+  if (!isIn(GAMES)) {
+    const games = readFileSync('hooks/games.ts', 'utf8')
+    writeFileSync(join(folder, 'hooks', 'games.ts'), `${games.slice(0, games.indexOf('export const GAMES'))}export const GAMES: readonly Game[] = []\n`)
+  }
   const result = test(folder)
   rmSync(folder, { recursive: true, force: true })
 
@@ -39,7 +46,10 @@ const say = (kind, title, text) => {
   console.log(`::${kind} title=${title.replace(/[,:]/g, ' ')}::${escaped}`)
 }
 
-const all = test('.')
+const alone = file => testOnly(one => one === file)
+
+const [his, games] = [testOnly(one => one !== GAMES), alone(GAMES)]
+const all = { log: `${his.log}\n${games.log}`, failed: [...his.failed, ...games.failed], isFine: his.isFine && games.isFine }
 console.log(all.log)
 const again = [...new Set(all.failed.map(({ file }) => file))]
 // Something went wrong that isn't a test, such as a file that doesn't load, or everything did: another go would be no use.

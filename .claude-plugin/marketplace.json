@@ -1,12 +1,12 @@
 {
-  "name": "busy-clawd",
-  "owner": { "name": "samyin999" },
-  "description": "busy-clawd, a small Clawd on the message box who acts out what Claude is doing.",
+  "name": "busy-clawd-games",
+  "owner": { "name": "paridagourav-sys" },
+  "description": "Clawd on your message box, dressed as your favourite game characters. A fan-made gaming edition of busy-clawd by samyin999, with costumes, teams and animations built in.",
   "plugins": [
     {
-      "name": "busy-clawd",
+      "name": "busy-clawd-games",
       "source": "./",
-      "description": "A small Clawd on the message box who acts out what Claude is doing."
+      "description": "Clawd on your message box, dressed as your favourite game characters. A fan-made gaming edition of busy-clawd by samyin999, with costumes, teams and animations built in."
     }
   ]
 }

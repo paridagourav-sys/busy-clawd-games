@@ -104,7 +104,7 @@ export async function abovePrompt($: EngineInterface, e: RenderInput<'AbovePromp
 }
 /** The rows above the message box with his at the end, as he is to stand on it, or nothing if they are fine as they are. */
 export const hisRowLast = <T extends { plugin: string }>(rows: readonly T[]): T[] | undefined => {
-  const isHis = ({ plugin }: T): boolean => plugin === 'busy-clawd'
+  const isHis = ({ plugin }: T): boolean => plugin === 'busy-clawd-games'
   if (!terminal.isClassic || !rows.slice(0, -1).some(isHis)) return undefined
 
   return [...rows.filter(row => !isHis(row)), ...rows.filter(isHis)]

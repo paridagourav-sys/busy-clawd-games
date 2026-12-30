@@ -12,14 +12,14 @@ import { roomInClassic } from './terminal'
 
 const band = ({ bodyColumns = 95, maxRows = 30, hasSurvey = false, isFullscreen = false } = {}) =>
   ({
-    plugin: 'busy-clawd',
+    plugin: 'busy-clawd-games',
     component: 'AbovePrompt',
     requestId: 'site:above-prompt',
     props: { hasSurvey, isCollapsed: false, isWorking: false, maxRows, bodyColumns, scroll: { offset: 0, bodyRows: maxRows }, view: {} },
     surface: 'terminal',
     viewport: { columns: bodyColumns + 5, rows: maxRows, isFullscreen },
   }) as const
-const beside = { plugin: 'busy-clawd', component: 'BesidePrompt', requestId: 'site:beside-prompt', props: { maxColumns: 50, floatRows: 8, floatColumns: 40, isWorking: false, view: {} }, surface: 'terminal' } as const
+const beside = { plugin: 'busy-clawd-games', component: 'BesidePrompt', requestId: 'site:beside-prompt', props: { maxColumns: 50, floatRows: 8, floatColumns: 40, isWorking: false, view: {} }, surface: 'terminal' } as const
 const START = { cwd: '/', surface: 'terminal', isInteractive: true } as const
 
 /** Stands in for Claude Code, with a store that can be out of order. */
@@ -273,7 +273,7 @@ test('what he is made of is picked in his wardrobe there too, and counts at once
   await pass(ui, clock, 600)
   const isQuarters = async (): Promise<boolean> => (await ui.findAll({ type: 'Text', in: 'clawd-0' })).every(({ text }) => [...text].every(one => ' ▀▄▌▐▚▞▘▝▖▗▛▜▙▟█'.includes(one)))
   expect(await isQuarters()).toBe(false)
-  const pane = await $.ui.mount({ plugin: 'busy-clawd', component: 'Pane', requestId: 'wardrobe', props: { title: 'Clawd’s wardrobe', isFocused: true, bodyColumns: 90, placement: 'inline', scroll: { offset: 0, bodyRows: 12 }, view: {} }, surface: 'terminal' })
+  const pane = await $.ui.mount({ plugin: 'busy-clawd-games', component: 'Pane', requestId: 'wardrobe', props: { title: 'Clawd’s wardrobe', isFocused: true, bodyColumns: 90, placement: 'inline', scroll: { offset: 0, bodyRows: 12 }, view: {} }, surface: 'terminal' })
   await pane.press({ key: 'side-settings' })
   await pane.press({ key: 'style-quarters' })
   await pass(ui, clock, 200)
@@ -384,17 +384,17 @@ test('whatever else is in the band goes above him, and is otherwise left as it i
     const one = band({ isFullscreen })
     await (await $.ui.mount({ ...one, component: 'AbovePromptList', props: { ...one.props, rows: plugins.map(rowOf) } } as never)).unmount()
   }
-  await list(false, ['a', 'busy-clawd', 'z'])
-  await list(false, ['a', 'busy-clawd'])
+  await list(false, ['a', 'busy-clawd-games', 'z'])
+  await list(false, ['a', 'busy-clawd-games'])
   await list(false, ['z', 'a'])
-  await list(true, ['busy-clawd', 'z'])
-  expect(seen).toEqual([['a', 'z', 'busy-clawd'], ['a', 'busy-clawd'], ['z', 'a'], ['busy-clawd', 'z']])
+  await list(true, ['busy-clawd-games', 'z'])
+  expect(seen).toEqual([['a', 'z', 'busy-clawd-games'], ['a', 'busy-clawd-games'], ['z', 'a'], ['busy-clawd-games', 'z']])
 })
 
 test('it is in his wardrobe in a terminal, beside the other two, and not in the app', async ($, on) => {
   const { kept } = engine(on)
   await $.session.start(START)
-  const pane = (surface: 'terminal' | 'desktop') => ({ plugin: 'busy-clawd', component: 'Pane', requestId: 'wardrobe', props: { title: 'Clawd’s wardrobe', isFocused: true, bodyColumns: surface === 'terminal' ? 38 : 67, placement: 'dock', scroll: { offset: 0, bodyRows: 40 }, view: {} }, surface }) as const
+  const pane = (surface: 'terminal' | 'desktop') => ({ plugin: 'busy-clawd-games', component: 'Pane', requestId: 'wardrobe', props: { title: 'Clawd’s wardrobe', isFocused: true, bodyColumns: surface === 'terminal' ? 38 : 67, placement: 'dock', scroll: { offset: 0, bodyRows: 40 }, view: {} }, surface }) as const
   const ui = await $.ui.mount(pane('terminal'))
   await ui.press({ key: 'side-settings' })
   const labels = async (): Promise<unknown[]> => (await ui.findAll({ type: 'Button' })).filter(({ key }) => key?.startsWith('classic-') === true).map(({ props }) => props.label)

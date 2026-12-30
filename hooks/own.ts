@@ -8,9 +8,10 @@ import { plain } from './json'
 import { isAsking, stampOf } from './parcel'
 import type { Handed, Parcel } from './parcel'
 import { lettersOf, sheetOf, sheetOfAct, sheetOfTeam } from './proof'
+import './arcade'
 import { KIND_OF, teach } from './puppet'
 import { tickedOf } from './repertoire'
-import type { Chosen } from './repertoire'
+import type { Chosen, Kind } from './repertoire'
 import { hangUp, hintsFor } from './tailor'
 import { gather, namesFor } from './teams'
 import type { Crew } from './crews'
@@ -54,7 +55,7 @@ export const ownHere = (): Own => own
 /** What the pack is called that this hangs in, as its folder is spelled. */
 export const packNameOf = (id: string): string => (packOf(id) || undefined) === undefined ? LOOSE.toLowerCase() : (own.packs.find(pack => pack.id === packOf(id))?.name ?? packOf(id) ?? '')
 /** Changes whenever something else is there, so that whatever is drawn by it is drawn again. */
-const seen = atom({ plugin: 'busy-clawd', key: 'own' } as const, '')
+const seen = atom({ plugin: 'busy-clawd-games', key: 'own' } as const, '')
 
 type Read = Found<Costume | Team> | Found<Act>
 /** What was made of each file, and how it stood then. Only one that was changed since is read again. */
@@ -199,7 +200,7 @@ const withoutMissing = (look: Look): Look =>
 let packed: { own: string; parcel: Parcel } | undefined
 const pack = ({ him, minis }: Everyone, chosen: Chosen): string | undefined => {
   const worn = new Set([him, ...minis].flatMap(look => SLOTS.flatMap(slot => look[slot] ?? [])).filter(isOwn))
-  const ticked = Object.values(KIND_OF).flatMap(kind => tickedOf(kind, chosen).map(({ id }) => id).filter(isOwn))
+  const ticked = Object.values<Kind>(KIND_OF).flatMap(kind => tickedOf(kind, chosen).map(({ id }) => id).filter(isOwn))
   const parcel = { costumes: Object.fromEntries([...worn].sort().flatMap(id => (own.costumes[id] === undefined ? [] : [[id, own.costumes[id]]]))), acts: {} as Record<string, Act> }
   let room = MOST_HANDED - JSON.stringify(parcel).length
   for (const id of ticked) {
@@ -229,7 +230,7 @@ export const handOver = (data: unknown): Handed | undefined => (isAsking(data) ?
 // ---- As Claude writes one ----
 
 /** What tells Claude how to make one, in `skills/make`. */
-const SKILL = 'busy-clawd:make'
+const SKILL = 'busy-clawd-games:make'
 const IS_ONE = /[\\/]busy-clawd[\\/](costumes([\\/][^\\/]+)?|animations)[\\/][^\\/]+\.json$/i
 const slashed = (path: string): string => path.replace(/[\\/]+/g, '/')
 /** What Claude reads once it has written such a file: what is wrong with it, or how it looks. */

@@ -17,7 +17,7 @@ export const COMPANY = [
   [1, 'one'],
   [0, 'none'],
 ] as const
-const company = atom({ plugin: 'busy-clawd', key: 'company' } as const, null as number | null)
+const company = atom({ plugin: 'busy-clawd-games', key: 'company' } as const, null as number | null)
 
 /** How many there may be, whatever was kept or sent: as many as fit, unless it is one of the others. */
 export const companyFrom: (kept: unknown) => number = oneOf<number>(COMPANY)

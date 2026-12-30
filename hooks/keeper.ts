@@ -37,7 +37,7 @@ export type Access<T, Step = T> = {
 // ---- Where it is ----
 
 /** What isn't in the store yet, by its key in there. The engine holds it as well, so that a reload loses nothing. */
-const waiting = atom({ plugin: 'busy-clawd', key: 'waiting' } as const, {} as { readonly [key: string]: readonly unknown[] })
+const waiting = atom({ plugin: 'busy-clawd-games', key: 'waiting' } as const, {} as { readonly [key: string]: readonly unknown[] })
 
 export const isSame = (one: unknown, other: unknown): boolean => JSON.stringify(one) === JSON.stringify(other)
 /** No ticks and no favourites are nothing to tell a session that has none. But that nobody ever picked anything to wear is. */

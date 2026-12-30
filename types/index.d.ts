@@ -161,7 +161,7 @@ export type Stage = { take: number; isOff: boolean }
 
 declare module 'claude-code' {
   interface PluginState {
-    'busy-clawd': {
+    'busy-clawd-games': {
       crew: Doing
       stage: Stage
       outfit: Picked | null

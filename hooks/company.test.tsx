@@ -194,13 +194,13 @@ test('with motion turned down the others are simply not there', () => {
 
 const wardrobe = (surface: 'desktop' | 'vscode') =>
   ({
-    plugin: 'busy-clawd',
+    plugin: 'busy-clawd-games',
     component: 'Pane',
     requestId: 'wardrobe',
     props: { title: 'Clawd’s wardrobe', isFocused: false, bodyColumns: 67, placement: 'dock', scroll: { offset: 0, bodyRows: 40 }, view: {} },
     surface,
   }) as const
-const beside = { plugin: 'busy-clawd', component: 'BesidePrompt', requestId: 'site:beside-prompt', props: { maxColumns: 12, floatRows: 14, floatColumns: 150, isWorking: false, view: {} }, surface: 'desktop' } as const
+const beside = { plugin: 'busy-clawd-games', component: 'BesidePrompt', requestId: 'site:beside-prompt', props: { maxColumns: 12, floatRows: 14, floatColumns: 150, isWorking: false, view: {} }, surface: 'desktop' } as const
 
 /** Stands in for Claude Code, with a store that can be out of order. */
 const engine = (on: On, kept = new Map<string, unknown>()): { kept: Map<string, unknown>; is: { broken: boolean } } => {

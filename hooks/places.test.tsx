@@ -223,7 +223,7 @@ const engine = (on: On): Map<string, unknown> => {
   return kept
 }
 const pane = <S extends 'desktop' | 'terminal'>(surface: S, bodyColumns: number) =>
-  ({ plugin: 'busy-clawd', component: 'Pane', requestId: 'wardrobe', props: { title: 'x', isFocused: false, bodyColumns, placement: 'dock', scroll: { offset: 0, bodyRows: 40 }, view: {} }, surface }) as const
+  ({ plugin: 'busy-clawd-games', component: 'Pane', requestId: 'wardrobe', props: { title: 'x', isFocused: false, bodyColumns, placement: 'dock', scroll: { offset: 0, bodyRows: 40 }, view: {} }, surface }) as const
 type Ui = Pick<Mounted<'desktop', 'Pane'>, 'find' | 'findAll' | 'press'>
 const labels = async (ui: Ui, ...keys: string[]): Promise<(string | undefined)[]> => {
   const all: FoundElement[] = await ui.findAll({ type: 'Button' })

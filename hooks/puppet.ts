@@ -1,3 +1,5 @@
+import { ARRIVE } from './arrivals'
+import type { Arrival } from './arrivals'
 import { inkOf, pictureIn } from './costumes'
 import { HOME, isOwn, POSE } from './format'
 import type { Act, Spot, Step, Thing } from './format'
@@ -6,8 +8,11 @@ import type { Pastime } from './idles'
 import { dressed, ease, HEIGHT, INK, paint, within } from './pixels'
 import type { Look } from './pixels'
 import { addOwn } from './repertoire'
+import type { Kind, Turn } from './repertoire'
 import { CHEER } from './scenes'
 import type { Cheer } from './scenes'
+import { SILLY, thinksOf } from './thoughts'
+import type { Daft, Silly } from './thoughts'
 
 /**
  * Plays an animation that somebody wrote in a file. Each of its steps says how things are to be at its end, and all of it moves
@@ -41,10 +46,13 @@ const after = (was: State, step: Omit<Partial<Step>, 'move'>, move: Step['move']
   return { look: step.look ?? was.look, pose, things: { ...was.things, ...Object.fromEntries(Object.entries(move).map(([name, spot]) => [name, put(name, spot)])) } }
 }
 /** How he looks while no step says otherwise. */
-const RESTS = { waiting: 'open', finished: 'happy' } as const
-const legsOf = ({ steps, things, when }: Act): readonly Leg[] => {
+const RESTS = { waiting: 'open', finished: 'happy', arriving: 'open', thinking: 'open' } as const
+/** As he turns up he begins out of sight, on the side that he comes from. */
+const startOf = ({ when, from }: Act): State => (when === 'arriving' ? { ...AT_FIRST, pose: { ...AT_FIRST.pose, ...(from === 'above' ? { high: POSE.high[1] } : { hidden: 1 }) } } : AT_FIRST)
+const legsOf = (act: Act): readonly Leg[] => {
+  const { steps, things, when } = act
   const legs: Leg[] = []
-  let [from, was] = [0, AT_FIRST]
+  let [from, was] = [0, startOf(act)]
   const go = (is: State, takes: number, { pace, jump, move }: Pick<Step, 'pace' | 'jump' | 'move'>): void => {
     // What wasn't there comes in at the place it goes to.
     const before = Object.fromEntries(Object.entries(is.things).map(([name, to]) => [name, (was.things[name]?.here ?? 0) > 0 ? (was.things[name] as Placed) : { ...to, here: 0 }]))
@@ -69,6 +77,15 @@ const hop = (p: number, high: number): { up: number; give: number } => {
   return { up: high * 4 * air * (1 - air), give: Math.min(3, 0.3 * high) * Math.sin(crouch * Math.PI) }
 }
 
+/** The step that is under way, and how far along it is. */
+const legAt = (legs: readonly Leg[], t: number): { leg: Leg; p: number; to: (from: number, end: number) => number } | undefined => {
+  const leg = legs.find(({ from, takes }) => t < from + takes) ?? legs.at(-1)
+  if (leg === undefined) return undefined
+  const p = Math.max(0, Math.min(1, (t - leg.from) / leg.takes))
+  const paced = PACED[leg.pace](p)
+
+  return { leg, p, to: (from, end) => from + (end - from) * paced }
+}
 /** Draws him in it, `t` tenths of a second in. */
 const player = (act: Act): { lasts: number; still: number; draw: (t: number) => void } => {
   const rests = RESTS[act.when]
@@ -90,7 +107,8 @@ const player = (act: Act): { lasts: number; still: number; draw: (t: number) => 
     const to = (from: number, end: number, by = paced): number => from + (end - from) * by
     const its = (name: string): number => to(leg.was.pose[name] ?? 0, leg.is.pose[name] ?? 0)
     const { up, give } = hop(p, leg.jump)
-    const [squash, high] = [its('dip') + give, up * into]
+    // Whatever he has on his head has to be out of sight as well.
+    const [squash, high] = [its('dip') + give, (up + its('high') - its('hidden') * (20 + (dressed.hat?.tall ?? 0))) * into]
     const mouth = Math.round(its('mouth') * into)
     /** Where the top of his head is now, and how far he has gone to the side. */
     const [head, aside] = [28 + Math.round(squash * into) - high, (its('walk') + its('lean')) * into]
@@ -143,11 +161,47 @@ const clearest = ({ things }: Act, legs: readonly Leg[]): number => {
   }
   const worth = legs.map(({ is, from, takes }) => ({
     at: from + takes,
-    is: Object.entries(is.things).reduce((sum, [name, one]) => sum + seen(one, things[name]), 0) + Object.values(is.pose).reduce((sum, one) => sum + Math.abs(one), 0),
+    is: Object.entries(is.things).reduce((sum, [name, one]) => sum + seen(one, things[name]), 0) + Object.entries(is.pose).reduce((sum, [name, one]) => (name === 'high' || name === 'hidden' ? sum - 99 * one : sum + Math.abs(one)), 0),
   }))
 
   // A hair before that, as the next step may begin with him looking another way.
   return Math.max(0, worth.reduce((best, one) => (one.is > best.is ? one : best), { at: 1, is: -1 }).at - 0.1)
+}
+
+/**
+ * What he sees in his thought instead of the dots. There the things are counted from the lower left corner of a space that is 20 wide
+ * and 10 high, and nothing shows outside of it. He may be at a desk, so of his pose only what he can do there counts.
+ */
+const thinker = (act: Act): { lasts: number; pose: Silly['pose']; draw: Silly['draw'] } => {
+  const legs = legsOf(act)
+  const lasts = legs.reduce((sum, { takes }) => sum + takes, 0)
+  const things = Object.entries(act.things).map(([name, { picture, comes }]) => ({ name, comes, high: picture.length, draw: pictureIn(picture, letter => inkOf(letter, act.colors) ?? INK) }))
+
+  return {
+    lasts,
+    pose: t => {
+      const now = legAt(legs, t)
+      if (now === undefined) return {}
+      const its = (name: string): number => now.to(now.leg.was.pose[name] ?? 0, now.leg.is.pose[name] ?? 0)
+      const daft: Daft = { ex: its('ex'), ey: its('ey'), dip: Math.max(0, its('dip')), lean: its('lean'), look: now.leg.is.look ?? 'open' }
+
+      return daft
+    },
+    draw: (t, spot) =>
+      thinksOf(spot, (left, low) => {
+        const now = legAt(legs, t)
+        if (now === undefined) return
+        const { leg, p, to } = now
+        for (const { name, comes, high, draw } of things) {
+          const [was, is] = [leg.was.things[name], leg.is.things[name]]
+          if (was === undefined || is === undefined) continue
+          const here = to(was.here, is.here)
+          if (here <= 0) continue
+          const y = low - high - to(was.y, is.y) - (leg.flies[name] ?? 0) * 4 * p * (1 - p)
+          draw(Math.round(left + to(was.x, is.x)), Math.round(comes === 'above' ? y - 12 * (1 - here) : y + 12 * (1 - here)))
+        }
+      }),
+  }
 }
 
 /** After a celebration he stands there and smiles, for as long as he does without one. */
@@ -168,13 +222,36 @@ const KINDS = {
       return { id, name: act.name, lasts, still, draw: t => (t < lasts ? draw(t) : him({ look: t < SMILES ? 'happy' : 'open' })) }
     },
   },
+  // That is counted in frames, of which there are three to a tenth of a second.
+  arriving: {
+    kind: ARRIVE,
+    make: (id: string, act: Act): Arrival => {
+      const { lasts, still, draw } = player(act)
+      return { id, name: act.name, lasts: lasts * FRAMES, still: still * FRAMES, draw: t => draw(t / FRAMES) }
+    },
+  },
+  thinking: { kind: SILLY, make: (id: string, act: Act): Silly => ({ id, name: act.name, ...thinker(act) }) },
 } as const
-export const KIND_OF = { waiting: IDLE, finished: CHEER } as const
+const FRAMES = 3
+export const KIND_OF = { waiting: IDLE, finished: CHEER, arriving: ARRIVE, thinking: SILLY } as const
+
+type Acts = Readonly<Record<string, Act>>
+const madeFor = <T,>(acts: Acts, when: Act['when'], make: (id: string, act: Act) => T): T[] => Object.entries(acts).flatMap(([id, act]) => (act.when === when ? [make(id, act)] : []))
+/** Has him know these for good, in front of whatever somebody made. */
+export const know = (acts: Acts): void => {
+  const { waiting, finished, arriving, thinking } = KINDS
+  const add = <T extends Turn>(kind: Kind<T>, turns: readonly T[]): void => void (kind.turns as T[]).push(...turns)
+  add(waiting.kind, madeFor(acts, 'waiting', waiting.make))
+  add(finished.kind, madeFor(acts, 'finished', finished.make))
+  add(arriving.kind, madeFor(acts, 'arriving', arriving.make))
+  add(thinking.kind, madeFor(acts, 'thinking', thinking.make))
+}
 
 /** Has him do these besides what he always could, by their ids. With `isKept` he may be in the middle of one that he had before. */
-export const teach = (acts: Readonly<Record<string, Act>>, isKept = false): void => {
-  const all = Object.entries(acts)
-  const { waiting, finished } = KINDS
-  addOwn(waiting.kind, all.flatMap(([id, act]) => (act.when === 'waiting' ? [waiting.make(id, act)] : [])), isOwn, isKept)
-  addOwn(finished.kind, all.flatMap(([id, act]) => (act.when === 'finished' ? [finished.make(id, act)] : [])), isOwn, isKept)
+export const teach = (acts: Acts, isKept = false): void => {
+  const { waiting, finished, arriving, thinking } = KINDS
+  addOwn(waiting.kind, madeFor(acts, 'waiting', waiting.make), isOwn, isKept)
+  addOwn(finished.kind, madeFor(acts, 'finished', finished.make), isOwn, isKept)
+  addOwn(arriving.kind, madeFor(acts, 'arriving', arriving.make), isOwn, isKept)
+  addOwn(thinking.kind, madeFor(acts, 'thinking', thinking.make), isOwn, isKept)
 }

@@ -13,8 +13,8 @@ export { everyoneFrom, isSameEveryone } from './wardrobe'
 
 /** What everyone wears, and the favourites. */
 
-const closet = atom({ plugin: 'busy-clawd', key: 'outfit' } as const, null as Picked | null)
-const favourites = atom({ plugin: 'busy-clawd', key: 'favourites' } as const, null as readonly Everyone[] | null)
+const closet = atom({ plugin: 'busy-clawd-games', key: 'outfit' } as const, null as Picked | null)
+const favourites = atom({ plugin: 'busy-clawd-games', key: 'favourites' } as const, null as readonly Everyone[] | null)
 /** What there is until the first pick of all, and what he has on in December then. That was nobody's choice, so it is kept nowhere. */
 const UNPICKED: Picked = { ...NOBODY, isUnpicked: true }
 export const SEASONAL: Everyone = { ...NOBODY, him: { hat: 'santa' } }
@@ -32,7 +32,7 @@ const saved = keeper<readonly Everyone[], Change>({
 })
 
 /** What isn't in the store yet of the two, which was written down like this before anything else was. Each only sees to its own. */
-const unkept = atom({ plugin: 'busy-clawd', key: 'unkept' } as const, null as Unkept | null)
+const unkept = atom({ plugin: 'busy-clawd-games', key: 'unkept' } as const, null as Unkept | null)
 function heldWorn($: EngineInterface): Access<Picked, Everyone> {
   return {
     ...holds<Picked, Everyone>($, 'outfit', () => read($, closet), latest => update($, closet, latest)),

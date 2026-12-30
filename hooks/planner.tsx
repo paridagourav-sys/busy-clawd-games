@@ -17,7 +17,7 @@ import { NOBODY } from './wardrobe'
  */
 
 /** What is being added or changed. It stays while another tab is looked at. */
-const draft = atom({ plugin: 'busy-clawd', key: 'draft' } as const, null as Draft | null)
+const draft = atom({ plugin: 'busy-clawd-games', key: 'draft' } as const, null as Draft | null)
 
 // ---- Ready-made ones ----
 

@@ -25,7 +25,7 @@ const kept = (...entries: Entry[]): { entries: Entry[]; skipped: [] } => ({ entr
 
 // ---- In the engine ----
 
-const beside = { plugin: 'busy-clawd', component: 'BesidePrompt', requestId: 'site:beside-prompt', props: { maxColumns: 12, floatRows: 14, floatColumns: 150, isWorking: false, view: {} }, surface: 'desktop' } as const
+const beside = { plugin: 'busy-clawd-games', component: 'BesidePrompt', requestId: 'site:beside-prompt', props: { maxColumns: 12, floatRows: 14, floatColumns: 150, isWorking: false, view: {} }, surface: 'desktop' } as const
 /** What stands in for Claude Code, and what was written: to the store, or to what a session holds. */
 const engine = (on: On, now: number, entries: Record<string, unknown> = {}) => {
   const written: string[] = []

@@ -68,7 +68,7 @@ export const sheetOfTeam = ({ him, minis }: Everyone): string => {
 export const sheetOfAct = (when: Act['when'], which: number): string => {
   const [SIZE, ACROSS, DOWN] = [3, 4, 3] as const
   const lasts = KIND_OF[when].turns[which]?.lasts ?? 0
-  const at = (t: number): Part[] => (when === 'waiting' ? frame('idle', 0, 0, undefined, undefined, 0, { which, t }) : frame('done', t, 0, undefined, undefined, 0, undefined, false, { cheer: which }))
+  const at = (t: number): Part[] => (when === 'arriving' ? frame('idle', 0, 0, undefined, undefined, 0, undefined, false, { arriving: { which, t } }) : when === 'thinking' ? frame('ponder', t, 0, undefined, undefined, 0, undefined, false, { silly: { which, t, into: 1 } }) : when === 'waiting' ? frame('idle', 0, 0, undefined, undefined, 0, { which, t }) : frame('done', t, 0, undefined, undefined, 0, undefined, false, { cheer: which }))
   const cell = (n: number): string[][] => dotsOf(at((lasts * (n + 0.5)) / (ACROSS * DOWN)), [0, 0, 76, HEIGHT], SIZE, n % 2 === (Math.floor(n / ACROSS) % 2) ? DARK : '#2a2927')
 
   return png(Array.from({ length: DOWN }, (_, row) => beside(Array.from({ length: ACROSS }, (_, i) => cell(row * ACROSS + i)))).flat())

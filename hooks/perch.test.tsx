@@ -83,7 +83,7 @@ test('holding still he is simply where he should be, after the same moment', () 
   expect(new Set(down)).toEqual(new Set([2, 0]))
 })
 
-const PLACE = { plugin: 'busy-clawd', component: 'BesidePrompt', requestId: 'site:beside-prompt', props: { maxColumns: 50, floatRows: 8, floatColumns: 40, isWorking: false, view: {} } } as const
+const PLACE = { plugin: 'busy-clawd-games', component: 'BesidePrompt', requestId: 'site:beside-prompt', props: { maxColumns: 50, floatRows: 8, floatColumns: 40, isWorking: false, view: {} } } as const
 const quiet = (on: On): ReturnType<typeof mock.clock> => {
   mock.env(on, { TERM: 'xterm-256color' })
   mock.store(on)

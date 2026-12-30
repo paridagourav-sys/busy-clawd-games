@@ -37,7 +37,7 @@ const engine = (on: On, which: Which, kept = new Map<string, unknown>()): Map<st
 type Ui = Pick<Mounted<'desktop', 'Pane'>, 'find' | 'findAll' | 'press' | 'unmount'> & { drawn: () => Promise<unknown> }
 const open = async ($: Engine, which: Which, bodyColumns = which === 'terminal' ? 38 : 67, placement: 'dock' | 'inline' = 'dock'): Promise<Ui> => {
   const ui: Ui = await $.ui.mount({
-    plugin: 'busy-clawd',
+    plugin: 'busy-clawd-games',
     component: 'Pane',
     requestId: 'wardrobe',
     props: { title: 'Clawd’s wardrobe', isFocused: which === 'terminal', bodyColumns, placement, scroll: { offset: 0, bodyRows: 40 }, view: {} },

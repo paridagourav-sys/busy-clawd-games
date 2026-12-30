@@ -275,7 +275,9 @@ const forAll = (tab: Shown['tab']): boolean => tab === 'favourites' || tab === '
 const teamsIn = (pack: string): [id: string, Crew][] => Object.entries(CREWS).filter(([id]) => packOfTeam(id) === pack)
 const thingsIn = (slot: Slot, pack: string): [id: string, { readonly name: string }][] => Object.entries(RACKS[slot]).filter(([id]) => packOfThing(slot, id) === pack)
 const titleFor = (tab: Shown['tab']): string => TABS.find(([id]) => id === tab)?.[1] ?? ''
-const shown = atom({ plugin: 'busy-clawd', key: 'window' } as const, { tab: 'crews', who: 0 } as Shown)
+/** With the games there are so many pictures that all kinds at once are more than the app may take. The one unfolded first folds again. */
+const MOST_OPEN = 4
+const shown = atom({ plugin: 'busy-clawd-games', key: 'window' } as const, { tab: 'crews', who: 0 } as Shown)
 
 /** Nothing is looked for any more. What was typed is only gone from the field if that is another one. */
 const cleared = ({ search }: Shown): Pick<Shown, 'search'> => ({ search: { typed: '', round: (search?.round ?? 0) + 1 } })
@@ -437,7 +439,7 @@ export function hangWardrobe(on: On): void {
     const isForAll = finds === undefined && forAll(tab)
     const mine = await ownNow($)
     const packs: readonly Pack[] = [...HIS, ...mine.packs.map(({ id, name }) => ({ id: ownPack(id), name }))]
-    const pack = packs.find(({ id }) => id === view.pack)?.id ?? 'basic'
+    const pack = packs.find(({ id }) => id === view.pack)?.id ?? HIS[0]?.id ?? 'basic'
     const show = (next: Partial<Shown>) => () => update($, shown, before => ({ ...before, ...next }))
     const goTo = (next: Partial<Shown>) => () => update($, shown, before => ({ ...before, ...next, ...(typed !== '' && cleared(before)) }))
     // What is typed isn't handed back to the field: it has it already, and a letter that was typed since would be gone again.
@@ -470,7 +472,7 @@ export function hangWardrobe(on: On): void {
     const undressAll = (): Promise<void> => (scope === 'all' ? wearOn($, NOBODY) : change($, scope, () => NOBODY))
     const own = stallFor($, mine, side === 'animations' ? 'animations' : side !== 'cosmetics' ? undefined : tab === 'crews' ? 'teams' : isForAll ? undefined : 'costumes', folderOf(pack), e.surface)
     const none = tab === 'favourites' ? 'None yet. Dress them up and press ☆ Save this look.' : `There are no ${titleFor(tab).toLowerCase()} in this pack.`
-    const turnOver = (kind: string) => update($, shown, ({ open = [], ...before }) => ({ ...before, open: open.includes(kind) ? open.filter(one => one !== kind) : [...open, kind] }))
+    const turnOver = (kind: string) => update($, shown, ({ open = [], ...before }) => ({ ...before, open: open.includes(kind) ? open.filter(one => one !== kind) : [...open, kind].slice(e.surface === 'desktop' ? -MOST_OPEN : 0) }))
     const folds = side === 'animations' ? await playbill($, view.open ?? [], turnOver) : undefined
     const settings = side === 'settings' ? await settingsNow($, e.surface === 'terminal') : undefined
     const found = finds === undefined ? undefined : await findAll($, finds, packs, now, who, isNarrow ? 4 / 3 : 2, kind => goTo({ side: 'animations', open: [kind] })(), e.surface === 'terminal')

@@ -1,6 +1,7 @@
 import type { ClientModule, ClientSurface, JsonValue, RenderElement } from 'claude-code'
 
 import type { Act, Costume } from './format'
+import './arcade'
 import { teach } from './puppet'
 import { hangUp } from './tailor'
 

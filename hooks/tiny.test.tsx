@@ -422,7 +422,7 @@ test('with motion turned down one that is done just goes, and doesn’t hop', as
     const [mini] = value.helpers
     return next({ ...e, value: { ...value, ...(has && mini !== undefined && { tiny: [{ id: 91, of: mini }] }) } } as never)
   })
-  const ui = await $.ui.mount({ plugin: 'busy-clawd', component: 'BesidePrompt', requestId: 'site:beside-prompt', props: { maxColumns: 12, floatRows: 14, floatColumns: 150, isWorking: false, view: {} }, surface: 'desktop' })
+  const ui = await $.ui.mount({ plugin: 'busy-clawd-games', component: 'BesidePrompt', requestId: 'site:beside-prompt', props: { maxColumns: 12, floatRows: 14, floatColumns: 150, isWorking: false, view: {} }, surface: 'desktop' })
   await ui.setMotionReduced(true)
   await $.turn.start({ text: 'hi', turnId: 't1' })
   await $.turn.start({ text: '', turnId: 'still-1', agentId: 'still-1' })

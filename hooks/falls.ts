@@ -8,7 +8,7 @@ import type { Stage } from '../types'
  * error in its place. He steps out instead, and comes back after a while in a new frame.
  */
 const FIRST: Stage = { take: 0, isOff: false }
-const stage = atom({ plugin: 'busy-clawd', key: 'stage' } as const, FIRST)
+const stage = atom({ plugin: 'busy-clawd-games', key: 'stage' } as const, FIRST)
 /** Which try at drawing him this is, and whether he is away. */
 export async function stageNow($: EngineInterface): Promise<Stage> {
   return read($, stage)

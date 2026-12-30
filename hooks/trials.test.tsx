@@ -25,7 +25,7 @@ const open = async ($: Engine, on: On, which: (typeof WINDOWS)[number], kept = n
     return { value: undefined, ...(e.ifVersion !== undefined && { value: { isSet: true, version: 1 } }) } as never
   })
   const ui = await $.ui.mount({
-    plugin: 'busy-clawd',
+    plugin: 'busy-clawd-games',
     component: 'Pane',
     requestId: 'wardrobe',
     props: { title: 'Clawd’s wardrobe', isFocused: which === 'terminal', bodyColumns: which === 'terminal' ? 38 : 67, placement: 'dock', scroll: { offset: 0, bodyRows: 40 }, view: {} },

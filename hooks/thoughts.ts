@@ -375,6 +375,12 @@ const blows: Silly = {
   },
 }
 
+/** His thought with something in it that isn't his dots: `draw` gets the lower left corner of the space there is, 20 wide and 10 high. */
+export const thinksOf = ({ x, y, size, into, plain }: Spot, draw: (left: number, low: number) => void): void => {
+  if (into < 0.5) return thought(x, y, plain, size)
+  bubble(x, y, size, () => within(x + 8, y - 20, x + 28, y - 10, () => draw(x + 8, y - 10)))
+}
+
 /** Where drops fall, from the left of his thought, and when each begins. */
 const DROPS = [[9, 0], [25, 3], [15, 5], [5, 7], [21, 9], [29, 2], [11, 6]] as const
 const FALLS = 11

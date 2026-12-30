@@ -15,7 +15,7 @@ export const MATERIALS = [
   ['blocks', 'Blocks'],
   ['quarters', 'Quarters'],
 ] as const
-const style = atom({ plugin: 'busy-clawd', key: 'style' } as const, null as Material | null)
+const style = atom({ plugin: 'busy-clawd-games', key: 'style' } as const, null as Material | null)
 
 /** Which it is, whatever was kept or sent. */
 export const materialFrom: (kept: unknown) => Material = oneOf<Material>(MATERIALS)

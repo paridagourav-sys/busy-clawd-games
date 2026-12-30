@@ -1202,7 +1202,7 @@ test('before he has sat down he compacts on his feet, and nothing keeps him on i
 test('all of it is really drawn on the message box, moving or not', async ($, on) => {
   const { ask, fails, runs, ends, has, clock, last } = session($, on)
   const ui = await $.ui.mount({
-    plugin: 'busy-clawd',
+    plugin: 'busy-clawd-games',
     component: 'BesidePrompt',
     requestId: 'site:beside-prompt',
     props: { maxColumns: 12, floatRows: 14, floatColumns: 150, isWorking: false, view: {} },

@@ -13,7 +13,7 @@ import { sillyFor } from './thoughts'
 
 const beside = ({ floatColumns = 40, floatRows = 8 } = {}) =>
   ({
-    plugin: 'busy-clawd',
+    plugin: 'busy-clawd-games',
     component: 'BesidePrompt',
     requestId: 'site:beside-prompt',
     props: { maxColumns: 50, floatRows, floatColumns, isWorking: false, view: {} },
@@ -418,7 +418,7 @@ test('where a right-click may not open anything it says what to type', async ($,
 
 const pane = (placement: 'dock' | 'inline', isFocused = true) =>
   ({
-    plugin: 'busy-clawd',
+    plugin: 'busy-clawd-games',
     component: 'Pane',
     requestId: 'wardrobe',
     props: { title: 'Clawd’s wardrobe', isFocused, bodyColumns: 38, placement, scroll: { offset: 0, bodyRows: 30 }, view: {} },
@@ -491,7 +491,7 @@ test('without the variables, or without a way to add a command, he is there all 
 
 /** Has Claude Code draw its line with such a working word, and gives back what of it came through to where that is done. */
 const spinner = (word: string, surface: 'terminal' | 'desktop' = 'terminal') =>
-  ({ plugin: 'busy-clawd', component: 'Spinner', requestId: 's1', props: { word, message: null, suffix: '…', mode: 'thinking' }, surface }) as const
+  ({ plugin: 'busy-clawd-games', component: 'Spinner', requestId: 's1', props: { word, message: null, suffix: '…', mode: 'thinking' }, surface }) as const
 /** Everything he is told, and one short think after another until one of them is a silly one. */
 const thinks = ($: Engine, on: On) => {
   const told: Doing[] = []
@@ -547,7 +547,7 @@ test('the working word there says which silly thing he does, whether it is known
 test('in the schedule the keys stay where they are of use, though what was pressed may be gone', async ($, on) => {
   const seen = engine(on)
   const focused: unknown[] = []
-  on('ui.focus', { plugin: 'busy-clawd' }, (_, e) => {
+  on('ui.focus', { plugin: 'busy-clawd-games' }, (_, e) => {
     focused.push(e.element)
     return {}
   })
@@ -584,7 +584,7 @@ test('in the schedule the keys stay where they are of use, though what was press
 test('a second Enter on what is at the end of the list undresses nobody else', async ($, on) => {
   const seen = engine(on)
   const focused: unknown[] = []
-  on('ui.focus', { plugin: 'busy-clawd' }, (_, e) => {
+  on('ui.focus', { plugin: 'busy-clawd-games' }, (_, e) => {
     focused.push(e.element)
     return {}
   })

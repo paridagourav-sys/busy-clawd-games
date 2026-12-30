@@ -13,7 +13,7 @@ export const MOVEMENT = [
   ['system', 'Follow the system'],
   ['always', 'Always'],
 ] as const
-const movement = atom({ plugin: 'busy-clawd', key: 'movement' } as const, null as Movement | null)
+const movement = atom({ plugin: 'busy-clawd-games', key: 'movement' } as const, null as Movement | null)
 
 /** Which it is, whatever was kept or sent: only this one word has him move. */
 export const movementFrom: (kept: unknown) => Movement = oneOf<Movement>(MOVEMENT)

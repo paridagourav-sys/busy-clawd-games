@@ -105,7 +105,10 @@ Each is the name of a costume file in the same pack (or `other-pack/name`), or o
 }
 ```
 
-- `when`: `waiting` (now and then while he has nothing to do, at most 104 tenths of a second in all) or `finished` (once an answer is done, at most 26).
+- `when`: `waiting` (now and then while he has nothing to do, at most 104 tenths of a second in all), `finished` (once an answer is done, at most 26), `arriving` (as he turns
+  up, at most 30) or `thinking` (in his thought bubble during a long think, at most 84).
+- `arriving`: he begins out of sight, below, or over the top with `"from": "above"` beside `when`. Bring him in with `"hidden": 0` (from below) or `"high": 0` (from above) in a step.
+- `thinking`: the things are inside his bubble, which is 20 wide and 10 high, and `move` counts from its lower left corner. Of his pose only `look`, `eyes`, `lean` and `dip` count.
 - **A step says how things are at its end.** All of it moves there smoothly in `takes` tenths of a second, and what a step leaves out stays as it was. He goes back to standing by himself at the end.
 - His pose: `look` (`open`, `shut`, `happy`), `eyes` [right, down] -3 to 3, `arms` [left, right] how far up, 0 to 9, `feet` four numbers 0 to 3 for how far up each is, `lean` -3 to 3,
   `dip` how much he crouches, -3 (stretched) to 4, `walk` how far he has gone to the side, -12 to 12, `mouth` how far open, 0 to 5, and `jump`: a hop so high (up to 12) that is over at the end of the step.

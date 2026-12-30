@@ -254,6 +254,10 @@ const RACKS: { hat: Racks; clothes: Racks; accessory: Racks } = { hat: [HATS, WA
 /** Has just these of one's own hang there, by their ids. Whatever hung there before and is gone is as if there was nothing in that slot. */
 export const hangUp = (costumes: Readonly<Record<string, Costume>>): void => {
   Object.values(RACKS).flat().forEach(rack => Object.keys(rack).filter(isOwn).forEach(id => delete rack[id]))
+  hang(costumes)
+}
+/** Has these hang there besides whatever does. */
+export const hang = (costumes: Readonly<Record<string, Costume>>): void => {
   for (const [id, { name, colors, hat, clothes, accessory }] of Object.entries(costumes)) {
     const put = (racks: Racks, thing: unknown): void => racks.forEach(rack => (rack[id] = thing))
     if (hat !== undefined) put(RACKS.hat, hatFrom(name, colors, hat))

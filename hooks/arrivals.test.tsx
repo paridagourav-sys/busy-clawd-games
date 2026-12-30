@@ -157,7 +157,7 @@ const engine = (on: On, kept: Map<string, unknown>): { clock: ReturnType<typeof 
   })
   return { clock }
 }
-const spot = { plugin: 'busy-clawd', component: 'BesidePrompt', requestId: 'site:beside-prompt', props: { maxColumns: 12, floatRows: 14, floatColumns: 150, isWorking: false, view: {} }, surface: 'desktop' } as const
+const spot = { plugin: 'busy-clawd-games', component: 'BesidePrompt', requestId: 'site:beside-prompt', props: { maxColumns: 12, floatRows: 14, floatColumns: 150, isWorking: false, view: {} }, surface: 'desktop' } as const
 
 test('he arrives the first time he is drawn after his session was started, and not when he is drawn again later or reloaded', async ($, on) => {
   // By its place in the list, as an older version kept it.

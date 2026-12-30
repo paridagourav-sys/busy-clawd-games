@@ -1,0 +1,19 @@
+{
+  "name": "Dreams of loot",
+  "when": "thinking",
+  "things": {
+    "gold": { "picture": [".oooo.", "ooYYoo", "oYooOo", "oYooOo", "ooOOoo", ".oooo."] },
+    "elixir": { "picture": ["..cc..", "..cc..", ".cccc.", "cwcccc", "cccccc", ".CCCC."] },
+    "gem": { "picture": [".GGGG.", "GLLGGg", "GLGGGg", ".GGgg.", "..gg.."] }
+  },
+  "steps": [
+    { "takes": 6, "eyes": [1, -2] },
+    { "takes": 6, "move": { "gold": [0, 2] } },
+    { "takes": 6 },
+    { "takes": 6, "eyes": [2, -2], "move": { "elixir": [7, 2] } },
+    { "takes": 6 },
+    { "takes": 6, "eyes": [3, -2], "move": { "gem": [14, 2] } },
+    { "takes": 14, "look": "happy" },
+    { "takes": 6, "look": "open", "eyes": [0, 0], "move": { "gold": "away", "elixir": "away", "gem": "away" } }
+  ]
+}

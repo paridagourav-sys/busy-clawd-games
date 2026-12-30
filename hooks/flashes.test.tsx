@@ -224,7 +224,7 @@ test('an agent that finished while there was no room for it does not shoot up on
 // ---- The same on a mounted drawing ----
 
 const beside = (floatColumns: number) =>
-  ({ plugin: 'busy-clawd', component: 'BesidePrompt', requestId: 'site:beside-prompt', props: { maxColumns: 12, floatRows: 14, floatColumns, isWorking: false, view: {} }, surface: 'desktop' }) as const
+  ({ plugin: 'busy-clawd-games', component: 'BesidePrompt', requestId: 'site:beside-prompt', props: { maxColumns: 12, floatRows: 14, floatColumns, isWorking: false, view: {} }, surface: 'desktop' }) as const
 const engine = (on: On): void => {
   mock.clock(on, { now: 1_000_000 })
   on('agent.list', () => ({ value: [] }))

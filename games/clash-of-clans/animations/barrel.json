@@ -1,0 +1,16 @@
+{
+  "name": "Arrives in a goblin barrel",
+  "when": "arriving",
+  "things": {
+    "barrel": { "comes": "above", "picture": ["..tttttttttttttt..", ".TTTTTTTTTTTTTTTT.", "TTTtTTTTTtTTTTtTTT", "yyyyyyyyyyyyyyyyyy", "TTTtTTTTTtTTTTtTTT", "TTTtTGGTTtTGGTtTTT", "TTTtTGGTTtTGGTtTTT", "TTTtTTTTTtTTTTtTTT", "TTTtTTTGGGGTTTtTTT", "yyyyyyyyyyyyyyyyyy", "TTTtTTTTTtTTTTtTTT", ".TTTTTTTTTTTTTTTT.", "..tttttttttttttt.."] },
+    "left": { "picture": ["TTTT", "yyTT", "TTTT"] },
+    "right": { "picture": ["TTTT", "TTyy", "TTTT"] }
+  },
+  "steps": [
+    { "takes": 6, "pace": "faster", "move": { "barrel": [3, 0] } },
+    { "takes": 4 },
+    { "takes": 1, "move": { "barrel": "away", "left": [2, 2], "right": [18, 2] } },
+    { "takes": 6, "pace": "slower", "hidden": 0, "look": "happy", "arms": [6, 6], "move": { "left": [-14, 0, 12], "right": [34, 0, 12] } },
+    { "takes": 5, "arms": [0, 0], "move": { "left": "away", "right": "away" } }
+  ]
+}

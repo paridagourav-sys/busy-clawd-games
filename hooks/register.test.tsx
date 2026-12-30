@@ -13,7 +13,7 @@ import type { Helper, Part, Scene } from './scenes'
 
 const beside = (floatColumns: number) =>
   ({
-    plugin: 'busy-clawd',
+    plugin: 'busy-clawd-games',
     component: 'BesidePrompt',
     requestId: 'site:beside-prompt',
     props: { maxColumns: 12, floatRows: 14, floatColumns, isWorking: false, view: {} },

@@ -11,9 +11,9 @@ import { everyoneFrom } from './wardrobe'
  * sessions is never touched by that. The closest one that is in use counts: this session's, then this folder's, and then what all
  * sessions have, which is in `closet.ts`. All of that is off until somebody ticks it, and until then nobody looks where he is.
  */
-const places = atom({ plugin: 'busy-clawd', key: 'places' } as const, null as Places | null)
+const places = atom({ plugin: 'busy-clawd-games', key: 'places' } as const, null as Places | null)
 /** Which folder and which session this is. */
-const here = atom({ plugin: 'busy-clawd', key: 'here' } as const, null as Here | null)
+const here = atom({ plugin: 'busy-clawd-games', key: 'here' } as const, null as Here | null)
 
 // ---- The rules ----
 

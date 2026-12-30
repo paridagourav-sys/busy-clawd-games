@@ -1,0 +1,20 @@
+{
+  "name": "Plans a three star attack",
+  "when": "thinking",
+  "things": {
+    "hall": { "picture": ["....rrrrrr....", "...rrrrrrrr...", "..rrrrrrrrrr..", "..tttttttttt..", "..ttttTTtttt..", "..ttttTTtttt.."] },
+    "one": { "comes": "above", "picture": ["..oo..", "oooooo", ".oooo.", ".o..o."] },
+    "two": { "comes": "above", "picture": ["..oo..", "oooooo", ".oooo.", ".o..o."] },
+    "three": { "comes": "above", "picture": ["..oo..", "oooooo", ".oooo.", ".o..o."] }
+  },
+  "steps": [
+    { "takes": 7, "eyes": [2, -2], "move": { "hall": [3, 1] } },
+    { "takes": 12 },
+    { "takes": 6, "pace": "faster", "move": { "hall": "away" } },
+    { "takes": 6, "eyes": [1, -2], "move": { "one": [0, 3] } },
+    { "takes": 6, "eyes": [2, -2], "move": { "two": [7, 4] } },
+    { "takes": 6, "eyes": [3, -2], "move": { "three": [14, 3] } },
+    { "takes": 14, "look": "happy" },
+    { "takes": 6, "look": "open", "eyes": [0, 0], "move": { "one": "away", "two": "away", "three": "away" } }
+  ]
+}

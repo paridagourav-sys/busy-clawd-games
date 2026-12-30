@@ -50,8 +50,9 @@ test('none of it goes by a name of somebody’s own, and it stays when theirs ch
   expect(count()).toEqual(before)
 })
 
-test('every animation is there once, and stays inside his space whatever he has on', () => {
-  for (const [id, { when }] of ACTS) {
+// Each by itself, as all of them at once take a slow computer longer than a test may.
+for (const [id, { when }] of ACTS) {
+  test(`${id} is there once, and stays inside his space whatever he has on`, () => {
     const { turns } = KIND_OF[when]
     expect([id, turns.filter(turn => turn.id === id).length]).toEqual([id, 1])
     const which = turns.findIndex(turn => turn.id === id)
@@ -66,8 +67,8 @@ test('every animation is there once, and stays inside his space whatever he has 
         expect([id, t, isInside(parts)]).toEqual([id, t, true])
       }
     }
-  }
-})
+  })
+}
 
 test('he turns up from out of sight, and ends just standing there', () => {
   const standing = JSON.stringify(drawn('idle', 0, {}))

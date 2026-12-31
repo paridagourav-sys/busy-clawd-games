@@ -1,0 +1,54 @@
+{
+  "name": "Absorbs a spirit",
+  "when": "finished",
+  "things": {
+    "gourd": { "picture": [
+      "...kk...",
+      "...TT...",
+      "..aaaa..",
+      ".aahaaa.",
+      ".aahaaa.",
+      "..aaaa..",
+      "..rrrr..",
+      ".aaaaaa.",
+      "aahaaaaa",
+      "aahaaaaa",
+      "aaaaaaaa",
+      ".aaaaaa."
+    ] },
+    "spirit": { "comes": "grows", "picture": [
+      "......ff......",
+      "...ffffffff...",
+      "..ffffffffff..",
+      ".ffffffffffff.",
+      ".ffnnffffnnff.",
+      ".ffnnffffnnff.",
+      ".ffffffffffff.",
+      ".fffffnnfffff.",
+      ".ffffffffffff.",
+      "..ffffffffff..",
+      "..fff.ff.fff..",
+      "...f...f..f..."
+    ] },
+    "wisp": { "comes": "grows", "picture": [
+      "....ff",
+      "..ffff",
+      "ffffff",
+      ".fffff",
+      "...fff"
+    ] },
+    "shine": { "comes": "grows", "picture": [
+      "Y..YY..Y",
+      ".Y.YY.Y."
+    ] }
+  },
+  "steps": [
+    {"takes":4,"look":"open","eyes":[3,0],"arms":[0,3],"move":{"gourd":[25,10],"spirit":[35,11]}},
+    {"takes":4,"move":{"spirit":[35,14]}},
+    {"takes":1,"move":{"spirit":"away","wisp":[38,19]}},
+    {"takes":4,"pace":"faster","move":{"wisp":[27,20]}},
+    {"takes":1,"move":{"wisp":"away","shine":[25,23]}},
+    {"takes":3,"arms":[0,5],"move":{"gourd":[25,12]}},
+    {"takes":6,"look":"happy","eyes":[0,0],"arms":[6,6],"jump":5,"move":{"gourd":[25,13],"shine":"away"}}
+  ]
+}

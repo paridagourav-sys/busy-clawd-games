@@ -1,0 +1,71 @@
+{
+  "name": "Drinks from his gourd",
+  "when": "waiting",
+  "things": {
+    "gourd": { "comes": "grows", "picture": [
+      "...kk...",
+      "...TT...",
+      "..aaaa..",
+      ".aahaaa.",
+      ".aahaaa.",
+      "..aaaa..",
+      "..rrrr..",
+      ".aaaaaa.",
+      "aahaaaaa",
+      "aahaaaaa",
+      "aaaaaaaa",
+      ".aaaaaa."
+    ] },
+    "tip": { "comes": "grows", "picture": [
+      "......aaaa..",
+      ".....aaaaaa.",
+      ".aaaraaahhaa",
+      "kaaaraaaaaaa",
+      "kaaaraaaaaaa",
+      ".aaaraaaaaaa",
+      ".....aaaaaa.",
+      "......aaaa.."
+    ] },
+    "a": { "comes": "grows", "picture": [
+      ".L.",
+      "LLL",
+      ".L."
+    ] },
+    "b": { "comes": "grows", "picture": [
+      ".L.",
+      "LLL",
+      ".L."
+    ] },
+    "c": { "comes": "grows", "picture": [
+      ".L.",
+      "LLL",
+      ".L."
+    ] },
+    "d": { "comes": "grows", "picture": [
+      ".L.",
+      "LLL",
+      ".L."
+    ] }
+  },
+  "steps": [
+    {"takes":5,"eyes":[3,1]},
+    {"takes":7,"arms":[0,3],"move":{"gourd":[26,10]}},
+    {"takes":6,"eyes":[3,0]},
+    {"takes":5,"eyes":[2,2],"arms":[0,5],"move":{"gourd":[23,8]}},
+    {"takes":1,"look":"shut","move":{"gourd":"away","tip":[17,6]}},
+    {"takes":3,"mouth":4,"move":{"tip":[15,6]}},
+    {"takes":4,"mouth":3,"move":{"tip":[15,7]}},
+    {"takes":4,"mouth":5,"move":{"tip":[15,6]}},
+    {"takes":4,"mouth":3,"move":{"tip":[15,7]}},
+    {"takes":4,"mouth":5,"move":{"tip":[15,6]}},
+    {"takes":3,"mouth":0,"move":{"tip":[19,6]}},
+    {"takes":1,"look":"open","move":{"tip":"away","gourd":[25,9]}},
+    {"takes":4,"eyes":[0,0],"arms":[0,3],"move":{"gourd":[26,10]}},
+    {"takes":6,"look":"happy","move":{"a":[-10,6],"b":[36,8]}},
+    {"takes":7,"move":{"a":[-11,18],"b":[38,20],"c":[-7,8],"d":[41,6]}},
+    {"takes":7,"arms":[5,5],"jump":5,"move":{"a":"away","b":"away","c":[-9,20],"d":[42,18]}},
+    {"takes":5,"arms":[0,3],"move":{"c":"away","d":"away"}},
+    {"takes":7,"look":"open","eyes":[3,1],"arms":[0,0],"move":{"gourd":"away"}},
+    {"takes":3,"eyes":[0,0]}
+  ]
+}

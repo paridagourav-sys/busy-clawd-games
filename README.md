@@ -1,6 +1,6 @@
 # busy-clawd-games
 
-Clawd on your Claude Code message box, dressed as your favourite game characters. He acts out what Claude is doing, and in between he ducks a Hog Rider, dodges Margit's hammer and rests at a Site of Grace.
+Clawd on your Claude Code message box, dressed as your favourite game characters. He acts out what Claude is doing, and in between he ducks a Hog Rider, dodges Margit's hammer and loses his peach to Pigsy.
 
 ![Four teams of six pixel-art Clawds: Black Myth: Wukong, ARC Raiders, Elden Ring and Clash of Clans](docs/games/teams.png)
 
@@ -32,7 +32,7 @@ To dress him, right-click Clawd or type `/clawd`, open **Teams** and pick a game
 |---|---|---|---|
 | Clash of Clans | P.E.K.K.A | Golem, Electro Dragon, Wizard, Barbarian, Archer | 17 |
 | Elden Ring | Tarnished | Ranni, Malenia, Alexander, Blaidd, Let Me Solo Her | 17 |
-| Black Myth: Wukong | Destined One | Wolf Guai, Pigsy, Erlang, Yellowbrow, Keeper | Next |
+| Black Myth: Wukong | Destined One | Wolf Guai, Pigsy, Erlang, Yellowbrow, Keeper | 17 |
 | ARC Raiders | Raider | Scrappy, Wasp, Snitch, Pop, Leaper | Next |
 
 ### Clash of Clans
@@ -48,6 +48,13 @@ To dress him, right-click Clawd or type `/clawd`, open **Teams** and pick a game
 |:---:|:---:|:---:|
 | ![Clawd dozes beside a golden light as sparks rise](docs/games/site-of-grace.gif)<br>Rests at a Site of Grace | ![Clawd dodges a golden hammer, first to one side and then to the other](docs/games/margits-hammer.gif)<br>Dodges Margit's hammer | ![A tortoise in a bishop's hat peeks out of its shell and Clawd pats it](docs/games/miriel.gif)<br>Meets Pastor Miriel |
 | ![Clawd feeds a horned horse a raisin and gets a heart](docs/games/torrent.gif)<br>Feeds Torrent | ![A golden tree grows up behind Clawd](docs/games/erdtree.gif)<br>The Erdtree, when an answer is done | ![A boss runs out of health in Clawd's thoughts, and then its bar fills up again](docs/games/phase-two.gif)<br>Remembers phase two |
+
+### Black Myth: Wukong
+
+| | | |
+|:---:|:---:|:---:|
+| ![Clawd dozes beside a small shrine as incense smoke rises](docs/games/keepers-shrine.gif)<br>Rests at a Keeper's Shrine | ![A robed monk with no head plays a lute and Clawd sways along](docs/games/headless-monk.gif)<br>Listens to the headless monk | ![Pigsy pops up and eats Clawd's peach](docs/games/pigsys-snack.gif)<br>Loses his peach to Pigsy |
+| ![A leaping wolf turns to gold in mid-air](docs/games/immobilize.gif)<br>Immobilize, when an answer is done | ![Clawd comes down on a golden cloud](docs/games/cloud-somersault.gif)<br>Rides in on a cloud | ![A tiger boss almost runs out of health in Clawd's thoughts, and then there is a shrine](docs/games/one-more-try.gif)<br>One more try |
 
 The animations play whatever he has on. In `/clawd`, under **Animations**, you can untick any of them, or pick one with **Only this one**.
 

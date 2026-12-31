@@ -1,0 +1,53 @@
+{
+  "name": "Casts Immobilize",
+  "when": "finished",
+  "things": {
+    "wolf": { "picture": [
+      ".y.y.................",
+      ".yyyy................",
+      ".yykyy...............",
+      "yyyyyyy.............y",
+      "kkppyyyyyyyyyyyyy..yy",
+      "..ppyyyyyyyyyyyyyyyy.",
+      "....yyyyyyyyyyyyyyy..",
+      ".....yyyyyyyyyyyyy...",
+      "...yyyyyyyy.....yyy..",
+      "..yyy..yyy........yyy",
+      "...................yy"
+    ] },
+    "gold": { "comes": "grows", "picture": [
+      ".o.o.................",
+      ".oooo................",
+      ".ooOoo...............",
+      "ooooooo.............o",
+      "OOooooooooooooooo..oo",
+      "..oooooooooooooooooo.",
+      "....ooooooooooooooo..",
+      ".....ooooooooooooo...",
+      "...oooooooo.....ooo..",
+      "..ooo..ooo........ooo",
+      "...................oo"
+    ] },
+    "ding": { "comes": "grows", "picture": [
+      ".....YY.....",
+      "YYYYYYYYYYYY",
+      "Y..........Y",
+      "Y.YYYYYYYY.Y",
+      ".....YY.....",
+      "..Y..YYYYY..",
+      "..Y..YY.....",
+      ".YYY.YY.....",
+      ".Y.YYYY.....",
+      "YY...YYYYYYY"
+    ] }
+  },
+  "steps": [
+    {"takes":4,"pace":"slower","eyes":[3,0],"move":{"wolf":[29,8]}},
+    {"takes":2,"look":"open","arms":[0,9]},
+    {"takes":1,"move":{"wolf":"away","gold":[29,8]}},
+    {"takes":3,"pace":"slower","move":{"ding":[33,22]}},
+    {"takes":6},
+    {"takes":5,"look":"happy","eyes":[0,0],"arms":[6,9],"jump":4},
+    {"takes":4,"arms":[0,3]}
+  ]
+}

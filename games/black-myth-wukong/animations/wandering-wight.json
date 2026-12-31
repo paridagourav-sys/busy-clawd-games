@@ -1,0 +1,78 @@
+{
+  "name": "Dodges the Wandering Wight",
+  "when": "waiting",
+  "things": {
+    "wight": { "picture": [
+      ".....bbbbbbbbbb.....",
+      "...bbfffffffbbbbb...",
+      "..bbffffffffbbbbbb..",
+      ".bbbffffffbbbbbbbbb.",
+      ".bbbbbbbbbbbbbbbbbb.",
+      "bbbbbbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbbbbbb",
+      "bbbkkkbbbbbbkkkbbbbb",
+      "bbbwkkbbbbbbwkkbbbbb",
+      "bbbkkkbbbbbbkkkbbbbb",
+      "bbbbbbbbbbbbbbbbbbbb",
+      ".bbbbbkkkkkkbbbbbbb.",
+      ".bbbbbbbbbbbbbbbbbb.",
+      "..bbbbbbbbbbbbbbbb..",
+      ".....tttttttttt.....",
+      "....tttttttttttt....",
+      "...ttRtttttttRttt...",
+      "...ttttRRRRRttttt...",
+      "...tttttttttttttt...",
+      "....tttttttttttt....",
+      "....tt.tt.tt.tt....."
+    ] },
+    "butt": { "picture": [
+      ".....bbbbbbbbbb.....",
+      "...bbbbbbbbbbbbbb...",
+      "..bbbbbbbbbbbbbbbb..",
+      ".bbbbbbbbbbbbbbbbbb.",
+      ".bbbkbbkbbbbkbbkbbb.",
+      "bbbbbkkbbbbbbkkbbbbb",
+      "bbbbkbbkbbbbkbbkbbbb",
+      "bbbbbbbbbbbbbbbbbbbb",
+      "bbbbbbkkkkkkbbbbbbbb",
+      ".bbbbbbbbbbbbbbbbbb.",
+      ".bbbbbbbbbbbbbbbbbb.",
+      "..bbbbbbbbbbbbbbbb.."
+    ] },
+    "dust": { "comes": "grows", "picture": [
+      ".pp................pp.",
+      "pppp..............pppp",
+      "pppppppp......pppppppp"
+    ] },
+    "s": { "comes": "grows", "picture": [
+      ".Y.",
+      "YYY",
+      ".Y."
+    ] },
+    "z": { "comes": "grows", "picture": [
+      ".Y.",
+      "YYY",
+      ".Y."
+    ] }
+  },
+  "steps": [
+    {"takes":5,"eyes":[3,-1]},
+    {"takes":9,"pace":"slower","move":{"wight":[30,0]}},
+    {"takes":4,"eyes":[3,-2],"mouth":3},
+    {"takes":4,"dip":2,"mouth":0},
+    {"takes":3,"pace":"slower","move":{"wight":[30,6]}},
+    {"takes":5,"pace":"faster","arms":[5,5],"jump":5,"dip":0,"walk":-10,"move":{"wight":[19,0]}},
+    {"takes":1,"move":{"wight":"away","butt":[19,0],"dust":[18,0]}},
+    {"takes":4,"eyes":[3,1],"arms":[2,2],"dip":3},
+    {"takes":4,"arms":[0,0],"dip":0,"move":{"dust":"away"}},
+    {"takes":5,"move":{"s":[21,14],"z":[34,14]}},
+    {"takes":5,"move":{"s":[27,16],"z":[28,12]}},
+    {"takes":5,"move":{"s":[34,14],"z":[21,14]}},
+    {"takes":5,"move":{"s":[28,12],"z":[27,16]}},
+    {"takes":3,"move":{"s":"away","z":"away"}},
+    {"takes":8,"move":{"butt":"away"}},
+    {"takes":6,"eyes":[2,0],"walk":0},
+    {"takes":6,"look":"happy","eyes":[0,0],"arms":[6,6],"jump":5},
+    {"takes":5,"arms":[0,0]}
+  ]
+}

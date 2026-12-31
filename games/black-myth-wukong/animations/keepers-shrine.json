@@ -1,0 +1,59 @@
+{
+  "name": "Rests at a Keeper’s Shrine",
+  "when": "waiting",
+  "things": {
+    "shrine": { "comes": "grows", "picture": [
+      "......oo......",
+      "...RRRRRRRR...",
+      ".RRrrrrrrrrRR.",
+      "RRRRRRRRRRRRRR",
+      "..yy......yy..",
+      "..yy..YY..yy..",
+      "..yy.YooY.yy..",
+      "..yy.YooY.yy..",
+      "..yy..oo..yy..",
+      "..yy.oooo.yy..",
+      ".llllllllllll.",
+      "llllllllllllll",
+      "yyyyyyyyyyyyyy"
+    ] },
+    "incense": { "comes": "grows", "picture": [
+      "a.a.a",
+      "r.r.r",
+      "r.r.r",
+      "r.r.r",
+      "TTTTT",
+      ".TTT.",
+      "TTTTT"
+    ] },
+    "a": { "comes": "grows", "picture": [
+      "pp",
+      "pp"
+    ] },
+    "b": { "comes": "grows", "picture": [
+      "pp",
+      "pp"
+    ] },
+    "c": { "comes": "grows", "picture": [
+      "pp",
+      "pp"
+    ] }
+  },
+  "steps": [
+    {"takes":5,"eyes":[3,2]},
+    {"takes":8,"pace":"slower","move":{"shrine":[36,0]}},
+    {"takes":5,"eyes":[3,2],"arms":[0,3],"move":{"incense":[30,0]}},
+    {"takes":5,"eyes":[2,1],"arms":[0,0]},
+    {"takes":6,"eyes":[0,1],"dip":4,"move":{"a":[30,9]}},
+    {"takes":4,"look":"shut"},
+    {"takes":9,"move":{"a":[32,20],"b":[33,9]}},
+    {"takes":9,"dip":3,"move":{"a":[29,31],"b":[31,20],"c":[31,9]}},
+    {"takes":9,"dip":4,"move":{"a":"away","b":[33,31],"c":[33,20]}},
+    {"takes":7,"move":{"b":"away","c":[31,31]}},
+    {"takes":4,"move":{"c":"away"}},
+    {"takes":6,"look":"happy","eyes":[0,0],"arms":[6,6],"jump":4,"dip":0},
+    {"takes":6,"arms":[0,0]},
+    {"takes":6,"look":"open","eyes":[3,2],"move":{"shrine":"away","incense":"away"}},
+    {"takes":3,"eyes":[0,0]}
+  ]
+}

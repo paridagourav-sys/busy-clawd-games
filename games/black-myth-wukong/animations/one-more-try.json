@@ -1,0 +1,57 @@
+{
+  "name": "One more try",
+  "when": "thinking",
+  "things": {
+    "boss": { "picture": [
+      "a........a",
+      "aaakaakaaa",
+      "aaaakkaaaa",
+      "aYYaaaaYYa",
+      "akaaaaaaka",
+      ".aawwwwaa.",
+      "..wwkkww.."
+    ] },
+    "bar": { "picture": [
+      "kkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkk"
+    ] },
+    "a": { "picture": [
+      "rrrrrrrrr",
+      "rrrrrrrrr"
+    ] },
+    "b": { "picture": [
+      "rrrrr",
+      "rrrrr"
+    ] },
+    "c": { "picture": [
+      "rr",
+      "rr"
+    ] },
+    "shrine": { "picture": [
+      "....oo....",
+      ".RRrrrrRR.",
+      "RRRRRRRRRR",
+      ".yy.YY.yy.",
+      ".yy.oo.yy.",
+      ".yy.oo.yy.",
+      "llllllllll"
+    ] }
+  },
+  "steps": [
+    {"takes":5,"eyes":[1,-2]},
+    {"takes":6,"move":{"bar":[1,0],"a":[8,0],"b":[3,0],"c":[1,0],"boss":[5,3]}},
+    {"takes":8},
+    {"takes":1,"move":{"a":"away"}},
+    {"takes":7,"eyes":[2,-3]},
+    {"takes":1,"move":{"b":"away"}},
+    {"takes":9,"look":"happy","dip":0},
+    {"takes":3,"look":"open","eyes":[2,-3]},
+    {"takes":5,"move":{"boss":"away","bar":"away","c":"away"}},
+    {"takes":1},
+    {"takes":6,"move":{"shrine":[5,1]}},
+    {"takes":8,"look":"shut","dip":3},
+    {"takes":5,"look":"open","eyes":[1,-2],"dip":0},
+    {"takes":6,"look":"happy"},
+    {"takes":6,"look":"open","eyes":[0,0],"move":{"shrine":"away"}}
+  ]
+}

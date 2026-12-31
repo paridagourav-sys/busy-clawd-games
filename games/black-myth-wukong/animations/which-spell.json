@@ -1,0 +1,46 @@
+{
+  "name": "Wonders which spell to use",
+  "when": "thinking",
+  "things": {
+    "fire": { "picture": [
+      "...rr...",
+      "..rrr.r.",
+      ".rraarrr",
+      "rraaaarr",
+      "raaYYaar",
+      "raYYYYar",
+      ".raYYar.",
+      "..rrrr.."
+    ] },
+    "cloud": { "picture": [
+      "...fff......",
+      ".ffffff.ff..",
+      "ffffffffffff",
+      "ffffffffffff",
+      "bbbbbbbbbbbb",
+      "..bbbb.bbb.."
+    ] },
+    "monkey": { "picture": [
+      "...oooo...",
+      ".TTTTTTTT.",
+      "TTttTTttTT",
+      "TTtkttktTT",
+      ".TttttttT.",
+      "..TtkktT..",
+      "...tttt..."
+    ] }
+  },
+  "steps": [
+    {"takes":5,"eyes":[1,-2]},
+    {"takes":6,"move":{"fire":[6,1]}},
+    {"takes":12},
+    {"takes":5,"eyes":[2,-3],"move":{"fire":"away"}},
+    {"takes":6,"move":{"cloud":[4,2]}},
+    {"takes":12,"lean":1},
+    {"takes":5,"eyes":[1,-3],"move":{"cloud":"away"}},
+    {"takes":6,"lean":0,"move":{"monkey":[5,1]}},
+    {"takes":8},
+    {"takes":8,"look":"happy","dip":1},
+    {"takes":6,"look":"open","eyes":[0,0],"dip":0,"move":{"monkey":"away"}}
+  ]
+}

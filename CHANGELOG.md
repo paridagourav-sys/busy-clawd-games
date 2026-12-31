@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.0
+
+17 Black Myth: Wukong animations:
+
+- While he waits: rests at a Keeper's Shrine, stands on his staff, listens to the headless monk, dodges the Wandering Wight, drinks from his gourd, twirls his staff and loses his peach to Pigsy.
+- When an answer is done: A Pluck of Many, a smash with his staff, a spirit absorbed, Immobilize, the golden circlet and a peach.
+- As he turns up: on a cloud, or out of a stone.
+- In his thoughts: one more try, and which spell to use.
+
 ## 1.2.0
 
 Brings in busy-clawd 3.4.0 by samyin999 and everyone who worked on it. Most of what is new:

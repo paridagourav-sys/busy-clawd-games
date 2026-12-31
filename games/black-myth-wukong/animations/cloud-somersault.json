@@ -1,0 +1,22 @@
+{
+  "name": "Rides in on a cloud",
+  "when": "arriving",
+  "from": "above",
+  "things": {
+    "cloud": { "comes": "above", "behind": true, "picture": [
+      "......YYYYY..................",
+      "....YYYYYYYYY....YYYYYY......",
+      ".YYYYYYYYYYYYYYYYYYYYYYYY....",
+      "YYYYYYYYYYYYYYYYYYYYYYYYYYYY.",
+      "YYYYYYYYYYYYYYYYYYYYYYYYYYYYY",
+      ".oooooooooooooooooooooooooo..",
+      "...oooooooo...oooooooooo....."
+    ] }
+  },
+  "steps": [
+    {"takes":11,"pace":"slower","arms":[3,3],"high":4,"move":{"cloud":[-2,0]}},
+    {"takes":4,"lean":2},
+    {"takes":6,"look":"happy","arms":[7,7],"jump":6,"lean":0,"high":0,"move":{"cloud":[10,2]}},
+    {"takes":6,"arms":[0,0],"move":{"cloud":"away"}}
+  ]
+}

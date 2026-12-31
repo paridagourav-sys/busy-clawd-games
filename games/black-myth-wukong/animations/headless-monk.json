@@ -1,0 +1,63 @@
+{
+  "name": "Listens to the headless monk",
+  "when": "waiting",
+  "things": {
+    "monk": { "picture": [
+      ".......rrrr.........",
+      ".......tttt.......dd",
+      "......tttttt.....ddd",
+      "....RRRRRRRRRR..dd..",
+      "..qqqRRRRRRqqqqtt...",
+      ".qqqqqRRRRqqqqttt...",
+      "qqqqqqqRRqqqqddqqq..",
+      "qqqqqqqqqqqqddqqqqq.",
+      "qqqqqqqqqqqddqqqqqq.",
+      "qqqqqhhhhhddqqqqqqq.",
+      "qqqqhhhhhhhhqqqqqqq.",
+      ".qqhhhddddhhhqqqqq..",
+      ".qtthhddddhhhqqqqq..",
+      ".qtthhhhhhhhhqqqq...",
+      "...qhhhhhhhhqqqqq...",
+      "...qqhhhhhhqqqqqq...",
+      "...RRRRRRRRRRRRRR...",
+      "...qqqqqqqqqqqqqq...",
+      "...qqqqqqqqqqqqqq...",
+      "..qqqqqqqqqqqqqqqq..",
+      "..qqqqqqqqqqqqqqqq..",
+      "..qqqqqqqqqqqqqqqq..",
+      ".qqqqqqqqqqqqqqqqqq."
+    ] },
+    "n": { "comes": "grows", "picture": [
+      "..fff",
+      "..f.f",
+      "..f..",
+      "fff..",
+      "fff.."
+    ] },
+    "m": { "comes": "grows", "picture": [
+      "..YYY",
+      "..Y.Y",
+      "..Y..",
+      "YYY..",
+      "YYY.."
+    ] }
+  },
+  "steps": [
+    {"takes":5,"eyes":[3,1]},
+    {"takes":9,"pace":"slower","move":{"monk":[30,0]}},
+    {"takes":3,"eyes":[3,-1],"mouth":3},
+    {"takes":5,"mouth":0},
+    {"takes":5,"look":"happy","arms":[3,1],"lean":1,"move":{"n":[29,25]}},
+    {"takes":5,"arms":[1,3],"lean":-3,"move":{"n":[26,34],"m":[44,25]}},
+    {"takes":5,"arms":[3,1],"lean":1,"move":{"n":"away","m":[45,34]}},
+    {"takes":5,"arms":[1,3],"lean":-3,"move":{"m":"away","n":[29,25]}},
+    {"takes":5,"arms":[3,1],"lean":1,"move":{"n":[26,34],"m":[44,25]}},
+    {"takes":5,"arms":[1,3],"lean":-3,"move":{"n":"away","m":[45,34]}},
+    {"takes":5,"arms":[0,0],"lean":0,"move":{"m":"away"}},
+    {"takes":4,"look":"open","eyes":[3,-1]},
+    {"takes":4,"arms":[0,7]},
+    {"takes":3,"arms":[0,4]},
+    {"takes":3,"arms":[0,7]},
+    {"takes":8,"eyes":[3,1],"arms":[0,0],"move":{"monk":"away"}}
+  ]
+}

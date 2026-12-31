@@ -43,7 +43,7 @@ export const slugOf = (name: string): string =>
     .replace(/[^a-z\d]+/g, '-')
     .replace(/^-|-$/g, '')
 const named = (slot: Slot | 'team', id: string): string => slugOf((slot === 'team' ? CREWS[id]?.name : WARDROBE[slot][id]?.name) ?? id)
-const TAKING_TURNS = ['hat', 'clothes', 'accessory', 'team'] as const
+const TAKING_TURNS = ['hat', 'clothes', 'accessory', 'character', 'team'] as const
 /** Two of them may have the same name, such as a team and what it wears. Then the later one says what it is as well. */
 export const fileFor = (slot: Slot | 'team', id: string): string => {
   const name = named(slot, id)

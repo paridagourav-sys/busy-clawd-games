@@ -258,7 +258,8 @@ export const NOTICED = [5, 20] as const
  * twice, shrugs and shuts the lid. Only one that failed gets the cross and the smoke, since nothing went wrong otherwise.
  */
 export const gaveOut = (u: number, hasFailed: boolean, hat: string, isBlinking: boolean, worn?: Worn): void => {
-  const nudge = isIn(u, 5.5, 7) || isIn(u, 8.5, 10) ? 1 : 0
+  // A character doesn't tap it, but does whatever it does.
+  const nudge = worn?.character === undefined && (isIn(u, 5.5, 7) || isIn(u, 8.5, 10)) ? 1 : 0
   const shrug = during(u, 11.5, 18, 2)
   const isReaching = isIn(u, 4, 11)
   const top = 37 + Math.round(u < 1.5 ? -1 : -shrug)
@@ -274,6 +275,7 @@ export const gaveOut = (u: number, hasFailed: boolean, hat: string, isBlinking: 
     const size = v > 0.6 ? 1 : 2
     if (v > 0 && v < 1) r(27 + i * 2 + Math.sin(v * 5) * 1.5, 30 - v * 9, size, size, LINE)
   })
+  if (worn?.character !== undefined) return
   miniLegs(nudge)
   ;[
     [0, top + 4 - 3 * shrug],

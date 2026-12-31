@@ -1,5 +1,7 @@
 import type { Look } from '../types'
 import { CAPS } from './caps'
+import { characterOf } from './characters'
+import type { Acting } from './characters'
 import { ACCESSORIES, CLOTHES, HATS, inksOf, lineAround, lined, picture, pictureIn, sleeve, smallYearBand, SUITS, YEAR } from './costumes'
 import type { Suit } from './costumes'
 import { CLAY, drawnBy, dressed, HAND, INK, LINE, onMini, paint, PALE, PAPER, put, r, settled, STEP, within } from './pixels'
@@ -21,7 +23,10 @@ export type Worn = {
   body: (x: number, top: number, hem: number) => void
   /** What is on its face, by the left one of its eyes, just before they go over it. */
   face: (eye: number, y: number) => void
+  /** Somebody else in its place, as in `characters.ts`. Then nothing of the mini itself is drawn, nor any of the others here. */
+  character?: (x: number, floor: number, acting?: Acting) => void
 }
+const none = (): void => undefined
 
 // ---- Its own pictures ----
 
@@ -112,6 +117,8 @@ const coarselyWorn = ({ hat }: Look): Worn | undefined => {
 /** What a mini wears for a look, or nothing at all if there is nothing in it. */
 export const worn = (look: Look = {}): Worn | undefined => {
   if (paint.isCoarse) return coarselyWorn(look)
+  const character = characterOf(look)
+  if (character !== undefined) return { arm: none, side: none, body: none, face: none, character: character.draw }
   const [hatOf, smallHat] = [find(HATS, look.hat), find(SMALL_HATS, look.hat)]
   const [clothesOf, smallClothes] = [find(CLOTHES, look.clothes), find(SMALL_CLOTHES, look.clothes)]
   const [thing, smallThing] = [find(ACCESSORIES, look.accessory), find(SMALL_ACCESSORIES, look.accessory)]

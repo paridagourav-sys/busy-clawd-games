@@ -3,6 +3,7 @@ import type { Elements, EngineInterface } from 'claude-code'
 
 import type { Draft, Entry, Everyone, When } from '../types'
 import { CREWS } from './crews'
+import { framed } from './framed'
 import { asYours, yoursFirst } from './stall'
 import { CLAY } from './pixels'
 import { clockOf, dateAt, DAY_END, DAYS, fromText, HOURS, laterFrom, laterTo, MONTHS, MOST_ENTRIES, movedDates, untilText, WEEK, WEEKDAYS, weekdayOf, whenText, HERE } from './schedule'
@@ -424,7 +425,7 @@ export const drawPlanner = ({ Box, Button, Svg, Text }: Drawn, { photoOf, cardWi
   const card = ({ key, label, name, everyone, press }: Look, when?: string) => (
     <Button key={key} plain label={label} onPress={press}>
       <Box width={width} flexDirection="column" alignItems="center" borderStyle="round" borderColor={CLEAR} paddingX={0} paddingTop={0.8} paddingBottom={0.6}>
-        <Svg {...photoOf(everyone, isNarrow ? 4 / 3 : 2)} alt="" />
+        {framed({ Box, Svg }, photoOf(everyone, isNarrow ? 4 / 3 : 2))}
         <Box flexDirection="column" alignItems="center" marginTop={0.6}>
           {linesOf(name, width).map(line => (
             <Text size="caption" wrap="truncate-end">
@@ -494,7 +495,7 @@ export const drawPlanner = ({ Box, Button, Svg, Text }: Drawn, { photoOf, cardWi
   if (form !== undefined) {
     return (
       <Box flexDirection="column" alignItems="center" rowGap={1}>
-        <Svg {...photoOf(form.everyone, isNarrow ? 4 / 3 : 2)} alt="" />
+        {framed({ Box, Svg }, photoOf(form.everyone, isNarrow ? 4 / 3 : 2))}
         <Box flexDirection="column" alignItems="center">
           <Text weight="medium">{form.name}</Text>
           <Text dimColor>{form.when}</Text>
@@ -551,7 +552,7 @@ export const drawPlanner = ({ Box, Button, Svg, Text }: Drawn, { photoOf, cardWi
 
           return (
             <Box borderStyle="round" borderColor={isNow ? 'claude' : CLEAR} paddingX={1} paddingY={0.4} alignItems="center" columnGap={1.5}>
-              <Svg {...(isOn ? photo : faded(photo))} alt="" />
+              {framed({ Box, Svg }, isOn ? photo : faded(photo))}
               <Box flexDirection="column" flexGrow={1} flexShrink={1} minWidth={0}>
                 <Text weight="medium" dimColor={!isOn}>
                   {name}
@@ -571,7 +572,7 @@ export const drawPlanner = ({ Box, Button, Svg, Text }: Drawn, { photoOf, cardWi
               {/* Or in a narrow window it would be the switch that gives way. */}
               <Box flexShrink={0}>
                 <Button key={flip.key} plain label={flip.label} onPress={flip.press}>
-                  <Svg {...switchAt(isOn)} alt="" />
+                  {framed({ Box, Svg }, switchAt(isOn))}
                 </Button>
               </Box>
             </Box>

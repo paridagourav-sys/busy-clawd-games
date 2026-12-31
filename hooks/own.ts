@@ -8,7 +8,7 @@ import type { Act, Costume, Found, Surface, Team } from './format'
 import { plain } from './json'
 import { isAsking, stampOf } from './parcel'
 import type { Handed, Parcel } from './parcel'
-import { lettersOf, momentsOf, png, sheetOfTeam, viewsOf } from './proof'
+import { lettersOf, momentsOf, png, sheetOfCharacter, sheetOfTeam, viewsOf } from './proof'
 import { KIND_OF, teach } from './puppet'
 import { tickedOf } from './repertoire'
 import type { Chosen } from './repertoire'
@@ -153,7 +153,7 @@ async function readAll($: EngineInterface, folder: string, surface: Surface, { s
   /** The files they are from, for what is said about a team. */
   const fileOf: Record<string, string> = {}
   const packs = new Map<string, Pack>()
-  if (tooMany > 0) broken.push({ kind: 'costumes', file: `${tooMany} packs`, says: `only the first ${MOST_PACKS} by name are looked at` })
+  if (tooMany > 0) broken.push({ kind: 'costumes', file: `${tooMany} collections`, says: `only the first ${MOST_PACKS} by name are looked at` })
   for (const { kind, pack, at, files } of shelves) {
     if (pack !== '' && !isOwn(ownId(pack))) {
       broken.push({ kind, file: called(pack), says: WELL_NAMED })
@@ -249,7 +249,7 @@ export async function ownNow($: EngineInterface): Promise<Own> {
 
 /** The most that is handed over, in characters. The app takes 100,000 with everything else. */
 const MOST_HANDED = 60_000
-const SLOTS = ['hat', 'clothes', 'accessory'] as const
+const SLOTS = ['hat', 'clothes', 'accessory', 'character'] as const
 const rackHere = (slot: keyof Look): object => (surfaceHere() === 'cli' ? (slot === 'hat' ? CAPS : {}) : WARDROBE[slot])
 /** Only what hangs there. What somebody picked stays picked, but there is nothing to draw while its file is away. */
 const withoutMissing = (look: Look): Look =>
@@ -297,6 +297,9 @@ const FINE = 'busy-clawd has it, and nothing is wrong with it.'
 /** What there is to say about one of these, and how it looks. */
 const describe = ({ costumes, teams, acts }: Own, kind: KindOfFile, surface: Surface, id: string, about: readonly Broken[]): { says: readonly string[]; bytes: string; shows: string } | undefined => {
   const [costume, team, act] = [costumes[id], teams[id], acts[id]]
+  if (kind === 'costumes' && costume?.character !== undefined) {
+    return { says: [FINE, ...hintsFor(costume), `It takes the place of ${[costume.character.animations && 'a mini', costume.character.clawd && 'Clawd himself'].filter(Boolean).join(', or of ')}, and is under Characters in his wardrobe once ${costume.character.animations ? (costume.character.clawd ? 'he or a mini' : 'a mini') : 'he'} is selected there.`], bytes: png(sheetOfCharacter(id)), shows: 'a row for each of its moments, four pictures of each, with a mini beside it to see how large it is' }
+  }
   if (kind === 'costumes' && costume !== undefined) {
     const look: Look = surface === 'cli' ? { hat: id } : Object.fromEntries(SLOTS.filter(slot => costume[slot] !== undefined).map(slot => [slot, id]))
     const letters = surface === 'cli' ? 'This is him in it, a letter for each dot of the terminal' : 'This is him in it, a letter for each of his pixels'

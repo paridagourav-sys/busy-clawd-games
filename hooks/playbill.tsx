@@ -4,6 +4,8 @@ import type { Movement } from '../types'
 import { choose, chosenNow } from './choices'
 import { filmOf, stillOf } from './film'
 import type { Film } from './film'
+import { COLUMN, framed } from './framed'
+import type { Picture } from './framed'
 import { movementNow } from './movement'
 import { CLAY } from './pixels'
 import { SHELVES } from './reels'
@@ -125,7 +127,6 @@ export const listPlaybill = ({ Box, Button, Text }: Plain, folds: Playbill, isNa
 
 // ---- With pictures ----
 
-type Picture = { source: string; width: number; height: number }
 /** What the window lends: how wide its cards are, and a long name on two lines. */
 export type Lent = {
   cardWidth: (columns: number, least: number) => number
@@ -142,8 +143,8 @@ const icon = (size: number, inside: string): Picture => ({ source: `<svg xmlns="
 export const boxAt = (isOn: boolean): Picture =>
   icon(14, isOn ? `<rect width="16" height="16" rx="4" fill="${CLAY}"/><path d="M4 8.4 7 11.3 12.2 5" fill="none" stroke="#ffffff" stroke-width="2.2"/>` : `<rect x="1" y="1" width="14" height="14" rx="3.5" fill="none" stroke="${EDGE}" stroke-width="1.6"/>`)
 const arrowAt = (isOpen: boolean): Picture => icon(12, `<path d="${isOpen ? 'M3 5.5 8 10.5 13 5.5' : 'M5.5 3 10.5 8 5.5 13'}" fill="none" stroke="${EDGE}" stroke-width="2"/>`)
-/** How wide a column is, in pixels, and what a card has besides its picture. */
-const [COLUMN, AROUND] = [8, 0.4] as const
+/** What a card has besides its picture, in columns. */
+const AROUND = 0.4
 /** What the tick takes of the room for a name, how many letters go in a column, and the most room that is made for a name. */
 const [TICK, LETTERS, MOST_FOR_NAMES] = [2.4, 1.3, 14] as const
 /** How wide a card has to be for the longest name of them to go on two lines. */
@@ -197,10 +198,10 @@ export const drawPlaybill = ({ Box, Button, Svg, Text }: Drawn, { cardWidth, lin
           <Box flexDirection="column" borderStyle="round" borderColor={isOpen ? 'inactive' : 'subtle'} paddingX={1} paddingY={0.4}>
             <Button key={fold.key} plain label={`${title}, ${count}, ${isOpen ? 'unfolded' : 'folded'}`} onPress={fold.press}>
               <Box width={inside} alignItems="center" columnGap={1.25}>
-                <Svg {...arrowAt(isOpen)} alt="" />
+                {framed({ Box, Svg }, arrowAt(isOpen))}
                 {small !== undefined && (
                   <Box width={12} justifyContent="center">
-                    <Svg {...(cards.some(({ isOn }) => isOn) ? small : faded(small))} alt="" />
+                    {framed({ Box, Svg }, cards.some(({ isOn }) => isOn) ? small : faded(small))}
                   </Box>
                 )}
                 <Box flexDirection="column" flexGrow={1} flexShrink={1} minWidth={0}>
@@ -240,9 +241,9 @@ export const drawPlaybill = ({ Box, Button, Svg, Text }: Drawn, { cardWidth, lin
                     <Box width={width} flexDirection="column" alignItems="center" borderStyle="round" borderColor={isOnly ? 'claude' : CLEAR} paddingX={0} paddingTop={0.5} paddingBottom={0.4}>
                       <Button key={flip.key} plain label={isOn ? `${name}, ticked` : name} onPress={flip.press}>
                         <Box width={width - 0.5} flexDirection="column" alignItems="center">
-                          <Svg {...(isOn ? film : faded(film))} alt="" />
+                          {framed({ Box, Svg }, isOn ? film : faded(film))}
                           <Box marginTop={0.5} alignItems="center" columnGap={0.7}>
-                            <Svg {...boxAt(isOn)} alt="" />
+                            {framed({ Box, Svg }, boxAt(isOn))}
                             <Box flexDirection="column">
                               {linesOf(name, width - TICK).map(line => (
                                 <Text size="caption" dimColor={!isOn}>

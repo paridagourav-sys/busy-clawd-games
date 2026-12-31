@@ -70,8 +70,10 @@ export type Doing = {
   isPlanning?: true
 }
 
-/** What someone has on: a thing in each slot, by the name it has in `wardrobe.ts`, or nothing in it. */
-export type Look = { hat?: string; clothes?: string; accessory?: string }
+/** What there is a slot for on him and on a mini. */
+export type Slot = 'hat' | 'clothes' | 'accessory'
+/** What someone has on: a thing in each slot, by the name it has in `wardrobe.ts`, or nothing in it. A mini may have a `character` in its place instead, which wears nothing. */
+export type Look = { [slot in Slot | 'character']?: string }
 /** What everyone has on: he himself, and the five looks his helpers go by. */
 export type Everyone = { him: Look; minis: readonly [Look, Look, Look, Look, Look] }
 /** For whom a costume is picked: for all sessions, for those in one folder, or for one session. */
@@ -136,7 +138,7 @@ export type Shown = {
   side?: 'cosmetics' | 'animations' | 'settings'
   isActing?: boolean
   open?: readonly string[]
-  tab: 'favourites' | 'crews' | 'sets' | 'hat' | 'clothes' | 'accessory' | 'schedule'
+  tab: 'favourites' | 'crews' | 'sets' | 'hat' | 'clothes' | 'accessory' | 'character' | 'schedule'
   who: number
   pack?: string
   search?: { typed: string; round: number }

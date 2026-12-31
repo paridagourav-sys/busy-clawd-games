@@ -160,6 +160,8 @@ Just ask Claude, and a few seconds later it is in his wardrobe:
 
 > make busy-clawd an animation in which he flies a kite
 
+> make busy-clawd a character: a small robot in the place of Clawd and his minis
+
 Each one is a small file in `~/.claude/busy-clawd`, which has a folder for each kind: `costumes-desktop`, `costumes-cli`, `animations-desktop` and `animations-cli`. Every costume he comes with is a file there too: open one and change it, and he wears it your way. Send a file to a friend, and they have it too. Making one for others? Here is [what a good one lives up to](https://github.com/samyin999/busy-clawd-marketplace/blob/main/making/STANDARDS.md).
 
 <a href="https://samyin999.github.io/busy-clawd-marketplace/"><picture><source media="(prefers-color-scheme: light)" srcset="docs/marketplace-light.gif"><img src="docs/marketplace-dark.gif" width="760" alt="The busy-clawd marketplace is open! Costumes and animations from other people, all free. Post yours too!"></picture></a>
@@ -268,8 +270,9 @@ claude plugin test .                  # all his tests, in a few minutes
 | `hooks/clicks.ts` | how he and the minis answer a click |
 | `hooks/wardrobe.ts` | everything there is to wear, and how it goes on him |
 | `hooks/costumes.ts` | the hats, clothes and accessories themselves |
+| `hooks/characters.ts` | somebody else in the place of a mini or of Clawd, with animations of its own |
 | `hooks/crews.ts` | who wears what in each team |
-| `hooks/packs.ts` | which pack each of those is in: Basic, Extra, or a folder of your own |
+| `hooks/packs.ts` | which collection each of those is in: Basic, Extra, or a folder of your own |
 | `hooks/shelf.ts` | makes the four folders for costumes and animations, puts in what he comes with, and notices what you change or throw away there |
 | `hooks/minis.ts` | how it all looks on a mini |
 | `hooks/tiny.ts` | the tiny ones: agents of an agent |
@@ -284,6 +287,7 @@ claude plugin test .                  # all his tests, in a few minutes
 | `hooks/places.ts` | costumes for one folder or one session, and which of them counts |
 | `hooks/scopes.tsx` | the panel for that |
 | `hooks/window.tsx` | the wardrobe's window |
+| `hooks/framed.tsx` | the frame around each picture in it, so that the page doesn't jump as you scroll |
 | `hooks/search.ts` | finds what you type in it |
 | `hooks/planner.tsx` | its Schedule tab |
 | `hooks/schedule.ts` | the rules about time: what they wear when |

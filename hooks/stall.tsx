@@ -40,7 +40,7 @@ export function stallFor($: EngineInterface, { folder, at, packs, costumes, team
   const isAny = Object.keys(kind === 'costumes' ? { ...costumes, ...teams } : acts).length > 0
 
   return {
-    says: pack !== undefined ? 'This pack is in' : kind === 'costumes' && shown === null && packs.length > 0 ? 'Your packs are in' : isAny || its.length > 0 ? 'Yours are in' : `Make your own: ask Claude for ${kind === 'costumes' ? 'a costume' : 'an animation'} for busy-clawd, or put a file in`,
+    says: pack !== undefined ? 'This collection is in' : kind === 'costumes' && shown === null && packs.length > 0 ? 'Your collections are in' : isAny || its.length > 0 ? 'Yours are in' : `Make your own: ask Claude for ${kind === 'costumes' ? 'a costume' : 'an animation'} for busy-clawd, or put a file in`,
     path,
     broken: its.length > MOST_SHOWN ? [...its.slice(0, MOST_SHOWN - 1), `and ${its.length - MOST_SHOWN + 1} more`] : its,
     press: () => copyPath($, path, surface),

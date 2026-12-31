@@ -1,5 +1,6 @@
-import type { Everyone, Look } from '../types'
+import type { Everyone, Look, Slot } from '../types'
 import { CAPS } from './caps'
+import { characterOf, CHARACTERS, hisCharacterOf } from './characters'
 import { ACCESSORIES, CLOTHES, HATS, lineAround, lined } from './costumes'
 import { isOwn } from './format'
 import { tipping } from './held'
@@ -90,13 +91,15 @@ type Extra = {
 type Named<T> = Readonly<Record<string, T>>
 type Hung = { name: string; draw: Hat; view?: View; isSealed?: boolean; tall?: number }
 /** Everything for each slot by its name, in the order it is offered in. */
-export const WARDROBE: { hat: Named<Hung>; clothes: Named<Garment>; accessory: Named<Extra> } = {
+export const WARDROBE: { hat: Named<Hung>; clothes: Named<Garment>; accessory: Named<Extra>; character: Named<{ name: string }> } = {
   hat: { santa: { name: 'Santa hat', draw: santa }, ...Object.fromEntries(Object.entries(HATS).map(([key, { draw, ...rest }]) => [key, { ...rest, draw: (x: number, y: number) => draw(x, y, 0) }])) },
   clothes: { suit: { name: 'Suit', body: suit, arm: sleeve }, ...CLOTHES },
   accessory: ACCESSORIES,
+  character: CHARACTERS,
 }
-const SLOTS: readonly (keyof Look)[] = ['hat', 'clothes', 'accessory']
-export const THERE_IS: Readonly<Record<keyof Look, readonly string[]>> = { hat: Object.keys(WARDROBE.hat), clothes: Object.keys(WARDROBE.clothes), accessory: Object.keys(WARDROBE.accessory) }
+const SLOTS = ['hat', 'clothes', 'accessory', 'character'] as const
+/** What there is to wear. */
+export const THERE_IS: Readonly<Record<Slot, readonly string[]>> = { hat: Object.keys(WARDROBE.hat), clothes: Object.keys(WARDROBE.clothes), accessory: Object.keys(WARDROBE.accessory) }
 
 export const NOTHING: Look = {}
 const lookFrom = (kept: unknown): Look => {
@@ -106,13 +109,23 @@ const lookFrom = (kept: unknown): Look => {
 
   return worn.length === 0 ? NOTHING : (Object.assign({}, ...worn) as Look)
 }
+/** Somebody else in their place has nothing on, and is only there if it can be: one that is for a mini is never him, nor the other way round. With its file away it stays picked. */
+const placed = (kept: unknown, isThere: (look: Look) => boolean): Look => {
+  const { character, ...look } = lookFrom(kept)
+  if (character === undefined) return look
+  if (!Object.hasOwn(CHARACTERS, character) || isThere({ character })) return { character }
+
+  return Object.keys(look).length > 0 ? look : NOTHING
+}
+const hisFrom = (kept: unknown): Look => placed(kept, look => hisCharacterOf(look) !== undefined)
+const minisFrom = (kept: unknown): Look => placed(kept, look => characterOf(look) !== undefined)
 /** Only what there is to wear, whatever was kept or sent, and always for all of them. */
 export const everyoneFrom = (kept: unknown): Everyone => {
   const { him, minis } = Object(kept) as { [who: string]: unknown }
   const [a, b, c, d, e] = Array.isArray(minis) ? (minis as unknown[]) : []
 
   // It was once kept for him alone.
-  return { him: lookFrom(him ?? (minis === undefined ? kept : undefined)), minis: [lookFrom(a), lookFrom(b), lookFrom(c), lookFrom(d), lookFrom(e)] }
+  return { him: hisFrom(him ?? (minis === undefined ? kept : undefined)), minis: [minisFrom(a), minisFrom(b), minisFrom(c), minisFrom(d), minisFrom(e)] }
 }
 export const NOBODY: Everyone = { him: NOTHING, minis: [NOTHING, NOTHING, NOTHING, NOTHING, NOTHING] }
 export const isSameLook = (one: Look, other: Look): boolean => one === other || SLOTS.every(slot => one[slot] === other[slot])

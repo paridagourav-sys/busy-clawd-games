@@ -1,8 +1,9 @@
 import { cap as capFrom, CAPS, inCapitals } from './caps'
+import { characterFrom, CHARACTERS } from './characters'
 import { ACCESSORIES, CLOTHES, HATS, inkOf, NECK, onFront, piecesIn, pictureIn, sleeve } from './costumes'
 import type { Accessory, Clothes, Hat } from './costumes'
 import { COLLAR, isOwn, WIDE } from './format'
-import type { Costume, OwnAccessory, OwnClothes, OwnEyes, OwnHat, Rows } from './format'
+import type { Costume, OwnAccessory, OwnCharacter, OwnClothes, OwnEyes, OwnHat, OwnStep, Rows } from './format'
 import { CLAY, INK, isBack, LINE, paint, PAPER, put, thin, within } from './pixels'
 import type { View } from './pixels'
 import { refit, WARDROBE } from './wardrobe'
@@ -226,9 +227,29 @@ const seenIn = ({ colors, hat, clothes, accessory }: Costume): ((x: number, y: n
 }
 /** Beside anything darker than this his eyes are hard to make out: near black, dark brown and navy, but not blue or green. */
 const DARK = 85
+/** A mini is about so high and so wide, in halves of his pixels. */
+const MINI = { wide: 24, high: 22 } as const
+const hintsForCharacter = (colors: Colors, { pictures, animations, clawd }: OwnCharacter): string[] => {
+  const shown = new Set([animations ?? {}, clawd ?? {}].flatMap(its => Object.values<readonly OwnStep[] | undefined>(its).flatMap(steps => steps?.map(({ show }) => show) ?? [])))
+  // The first one is how the wardrobe shows it.
+  const unused = Object.keys(pictures).slice(1).filter(name => !shown.has(name))
+  const [its = []] = Object.values(pictures)
+  const [wide, high] = [wideOf(its), its.length]
+  const all = its.join('').replaceAll('.', '')
+  /** How much of it is still to be seen on a dark screen, as with a light face in black hair. */
+  const shows = [...all].filter(letter => light(inkOf(letter, colors) ?? INK) >= 45).length / all.length
+
+  return [
+    ...(high < MINI.high * 0.6 || wide < MINI.wide * 0.6 ? [`It is small next to the others: a mini is about ${MINI.wide} wide and ${MINI.high} high.`] : []),
+    ...(shows < 0.2 ? ['Nearly all of it is black, which is gone on a dark screen: "k" is dark and still shows.'] : []),
+    ...(unused.length > 0 ? [`${unused.map(name => `“${name}”`).join(', ')} ${unused.length === 1 ? 'is' : 'are'} never shown.`] : []),
+    ...(animations !== undefined && (animations.done === undefined || animations.failed === undefined) ? ['Nothing tells how its work ended: give it “done” and “failed”.'] : []),
+  ]
+}
 /** Nothing is wrong with these, but they are easily missed by whoever only sees the letters. */
 export const hintsFor = (costume: Costume): string[] => {
-  const { colors, hat, clothes, accessory } = costume
+  const { colors, hat, clothes, accessory, character } = costume
+  if (character !== undefined) return hintsForCharacter(colors, character)
   const at = seenIn(costume)
   // What is on his face goes along with his eyes, and what is around them says whether they can be seen: they cover what is right behind them.
   const isLost = ([from, to]: readonly [number, number]): boolean => {
@@ -254,12 +275,13 @@ type Racks = readonly Record<string, unknown>[]
 const RACKS: { hat: Racks; clothes: Racks; accessory: Racks } = { hat: [HATS, WARDROBE.hat], clothes: [CLOTHES, WARDROBE.clothes], accessory: [ACCESSORIES, WARDROBE.accessory] }
 /** Has just these of one's own hang there, by their ids. Whatever hung there before and is gone is as if there was nothing in that slot. */
 export const hangUp = (costumes: Readonly<Record<string, Costume>>): void => {
-  ;[...Object.values(RACKS).flat(), CAPS].forEach(rack => Object.keys(rack).filter(isOwn).forEach(id => delete rack[id]))
-  for (const [id, { name, colors, hat, clothes, accessory, cap }] of Object.entries(costumes)) {
+  ;[...Object.values(RACKS).flat(), CAPS, CHARACTERS].forEach(rack => Object.keys(rack).filter(isOwn).forEach(id => delete rack[id]))
+  for (const [id, { name, colors, hat, clothes, accessory, character, cap }] of Object.entries(costumes)) {
     const put = (racks: Racks, thing: unknown): void => racks.forEach(rack => (rack[id] = thing))
     if (hat !== undefined) put(RACKS.hat, hatFrom(name, colors, hat))
     if (clothes !== undefined) put(RACKS.clothes, clothesFrom(name, colors, clothes))
     if (accessory !== undefined) put(RACKS.accessory, accessoryFrom(name, colors, accessory))
+    if (character !== undefined) CHARACTERS[id] = characterFrom(name, colors, character)
     if (cap !== undefined) CAPS[id] = capFrom(name, cap.his, cap.mini, letter => inCapitals(inkOf(letter, colors) ?? CLAY))
   }
   refit()

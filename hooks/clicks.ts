@@ -1,7 +1,7 @@
 import type { ClientPointerEvent } from 'claude-code'
 
 import { IDLES } from './idles'
-import { FRAMES_PER_TICK, hasMoment, isAtNote, isAway, isNapping, timeOf, wake } from './motion'
+import { FRAMES_PER_TICK, hasMoment, isAtNote, isAway, isNapping, poke, pokeHim, timeOf, wake } from './motion'
 import type { Live } from './motion'
 import { coarseEyes, MINI_TOP } from './minis'
 import { LIES } from './nap'
@@ -109,6 +109,11 @@ const restOfMini = (id: number, now: number): number => {
 // ---- What a click does ----
 
 const greetHim = (live: Live, parts: readonly Part[], his: number): void => {
+  if (pokeHim(live)) {
+    // Fast asleep with nothing else to do, whoever it is gets up.
+    if (live.scene === 'sleep' && live.wanted === 'sleep') wake(live)
+    return
+  }
   const { him } = of(live)
   // Nor once there is something else for him to do: he is finishing off already.
   if (him.hello !== undefined || live.arriving !== undefined || live.swap !== undefined || live.finishing !== undefined || live.rung !== undefined || live.scene === 'done' || isAtNote(live) || isNoticing(live)) return
@@ -134,6 +139,7 @@ const greetHim = (live: Live, parts: readonly Part[], his: number): void => {
   if (isAsleep) him.hello.zs = parts.filter(([x, , , , color]) => x >= his + LEFT + 42 && x < his + WIDTH && color === LINE).sort(([, a], [, b]) => a - b)
 }
 const greetMini = (live: Live, helper: Live['helpers'][number]): void => {
+  if (poke(helper)) return
   const { minis } = of(live)
   const mini = minis.get(helper.id) ?? { rested: 0 }
   // Not one that is off, still on its way up, changing or reading a message.

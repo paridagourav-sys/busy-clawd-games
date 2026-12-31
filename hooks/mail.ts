@@ -691,6 +691,7 @@ const leansOut = ({ u, read, g, away }: Moment, place: Place): Staged => {
 export type Known = { color: string; worn: Worn | undefined }
 /** Someone's picture on a screen. */
 const portrait = (x: number, floor: number, { color, worn }: Known, isShut: boolean): void => {
+  if (worn?.character !== undefined) return pictured(() => worn.character?.(x - 7, floor))
   r(x - 6, floor - 8, 12, 8, CLAY)
   pictured(() => (worn === undefined ? ownHat(x - 6, floor - 8, color) : worn.body(x - 6, floor - 8, floor)))
   worn?.face(x - 4, floor - 6)

@@ -1,13 +1,16 @@
 import type { Everyone, Look } from '../types'
 import { inCapitals } from './caps'
 import { boxesOf, cells, marginFor, NIGHT } from './cells'
+import { characterOf, hisCharacterOf } from './characters'
 import { inkOf } from './costumes'
-import type { Act, Surface } from './format'
+import { HIS_MOMENTS, MOMENTS } from './format'
+import type { Act, HisMoment, Moment, Surface } from './format'
 import { IDLES } from './idles'
 import { CLAY, HEIGHT, HELPER_WIDTH, INK, LEFT, paint, WIDTH } from './pixels'
 import type { Part } from './pixels'
 import { KIND_OF } from './puppet'
 import { frame } from './scenes'
+import type { Scene } from './scenes'
 
 /** Shows Claude what it has just made for him: in letters, as it was written, and as a real picture, which it can look at. */
 
@@ -82,6 +85,32 @@ export const sheetOfTeam = ({ him, minis }: Everyone, surface: Surface = 'deskto
 
   return png([DARK, LIGHT].flatMap(back => dotsOf(parts, [0, 2, WIDTH + ROOM * HELPER_WIDTH, HEIGHT - 2], SIZE, back)))
 }
+/**
+ * A character at all it has something of its own for, a row for each, four pictures of that from its beginning to its end. A mini stands beside it, and he does if it is
+ * in his place. These are rows of dots as well.
+ */
+export const sheetOfCharacter = (id: string): string[][] => {
+  const [SIZE, TIMES] = [3, 4] as const
+  const wears = { character: id }
+  const [its, his] = [characterOf(wears), hisCharacterOf(wears)]
+  const at = (is: Moment, t: number): Part[] =>
+    frame('code', 45, 0, WORK, { helpers: [{ id: 0, age: 60, place: 0, wears, acts: { is, t, from: [0, 0] }, ...(is === 'done' && { leaving: 0 }), ...(is === 'failed' && { leaving: t, cut: 'failed' as const }) }, { id: 1, age: 60, place: 1 }], room: 2 }, 0, undefined, false, { isResting: true })
+  /** Him with a mini beside him, at whatever has him do that. */
+  const inHisPlace = (is: HisMoment, t: number): Part[] =>
+    frame(SCENE_FOR[is] ?? 'idle', 45, 0, WORK, { helpers: [{ id: 0, age: 60, place: 0 }], room: 1 }, 0, undefined, false, { isResting: true, outfit: wears, acts: { is, t, from: [0, 0] } })
+  const rows = [
+    ...MOMENTS.filter(is => its?.has(is)).map(is => ({ lasts: its?.lasts(is) ?? 0, wide: HELPER_WIDTH * 2, draw: (t: number) => at(is, t) })),
+    ...HIS_MOMENTS.filter(is => his?.has(is)).map(is => ({ lasts: his?.lasts(is) ?? 0, wide: HELPER_WIDTH + WIDTH, draw: (t: number) => inHisPlace(is, t) })),
+  ]
+
+  const all = rows.flatMap(({ lasts, wide, draw }, row) => beside(Array.from({ length: TIMES }, (_, i) => dotsOf(draw((lasts * (i + 0.5)) / TIMES), [0, 2, wide, HEIGHT - 2], SIZE, (row + i) % 2 === 0 ? DARK : LIGHT))))
+  const widest = Math.max(0, ...all.map(({ length }) => length))
+
+  // He takes more room than a mini does, and a picture is as wide everywhere.
+  return all.map(dots => [...dots, ...Array<string>(widest - dots.length).fill(DARK)])
+}
+/** What he is at as somebody in his place does each of these. */
+const SCENE_FOR: Partial<Record<HisMoment, Scene>> = { working: 'code', thinking: 'think', stuck: 'stuck', message: 'code' }
 /** Twelve moments of an animation, four to a row, the first just as it has begun. These are rows of dots as well. */
 export const momentsOf = (when: Act['when'], which: number, surface: Surface = 'desktop'): string[][] => {
   const [SIZE, ACROSS, DOWN] = [3, 4, 3] as const

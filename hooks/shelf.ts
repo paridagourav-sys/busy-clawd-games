@@ -132,7 +132,7 @@ export const compare = ({ files }: Laid, there: ReadonlyMap<string, boolean>, su
 export const isAsItWas = (slot: Slot | 'team', id: string): boolean => !changed.has(`${slot}/${id}`)
 /** What someone really has on, now that some of it may have been changed or thrown away. The same object if none of it was. */
 export const asChanged = (look: Look): Look =>
-  SLOTS.every(slot => look[slot] === undefined || isAsItWas(slot, look[slot]))
+  look.character !== undefined || SLOTS.every(slot => look[slot] === undefined || isAsItWas(slot, look[slot]))
     ? look
     : Object.fromEntries(
         SLOTS.flatMap(slot => {

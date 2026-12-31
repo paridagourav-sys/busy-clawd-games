@@ -62,8 +62,10 @@ const go = async (ui: Ui, ...keys: string[]): Promise<void> => {
 }
 /** Everything marked as on, by its key. */
 const marked = async (ui: Ui): Promise<string[]> => (await ui.findAll({ type: 'Button' })).filter(one => labelOf(one).endsWith(', on now')).map(({ key }) => key ?? '')
+/** The six at the top, him first and then his minis, wherever each of them stands. */
+const people = async (ui: Ui) => (await buttons(ui, 'who')).sort(({ key: one = '' }, { key: other = '' }) => (one < other ? -1 : 1))
 /** What each of them is said to wear, as the six at the top say it. */
-const worn = async (ui: Ui): Promise<string[]> => (await buttons(ui, 'who')).map(one => labelOf(one).replace(', being dressed', '').replace(/^[^,]*, /, ''))
+const worn = async (ui: Ui): Promise<string[]> => (await people(ui)).map(one => labelOf(one).replace(', being dressed', '').replace(/^[^,]*, /, ''))
 const saysOf = (look: Look): string => SLOTS.flatMap(slot => RACKS[slot][look[slot] ?? '']?.name ?? []).join(', ') || 'nothing on'
 const sayAll = (everyone: Everyone): string[] => PEOPLE.map(who => saysOf(lookOf(everyone, who)))
 const starOf = async (ui: Ui): Promise<string | undefined> => {
@@ -166,7 +168,7 @@ test('only the one who is selected is dressed and undressed, and is marked', asy
   await go(ui, 'tab-hat')
   for (const who of PEOPLE) {
     await go(ui, `who-${who}`)
-    expect((await buttons(ui, 'who')).map(one => labelOf(one).endsWith(', being dressed'))).toEqual(PEOPLE.map(one => one === who))
+    expect((await people(ui)).map(one => labelOf(one).endsWith(', being dressed'))).toEqual(PEOPLE.map(one => one === who))
     expect(await marked(ui)).toEqual([])
     expect(await ui.find({ key: 'undress' })).toBeUndefined()
     await go(ui, `hat-${hat}`)
@@ -204,7 +206,7 @@ test('a crew is for everyone, and is marked once all six match it', async ($, on
 test('where there are whole looks all six are selected, and a click on one of them goes on to what there is for that one', async ($, on) => {
   engine(on)
   const ui = await $.ui.mount(window('desktop'))
-  const selected = async (): Promise<number[]> => (await buttons(ui, 'who')).flatMap((one, who) => (labelOf(one).endsWith(', being dressed') ? [who] : []))
+  const selected = async (): Promise<number[]> => (await people(ui)).flatMap((one, who) => (labelOf(one).endsWith(', being dressed') ? [who] : []))
   /** The bars under them, as wide as they are. */
   const bars = async (): Promise<number> => (await ui.findAll({ type: 'Box' })).filter(({ props }) => props.height === 0.1 && props.marginTop === 0.8 && props.backgroundColor === 'claude').length
   const says = async (text: string): Promise<boolean> => JSON.stringify(await ui.findAll({ type: 'Text' })).includes(text)
@@ -550,4 +552,17 @@ test('it always opens at Basic, whatever they have on and wherever it was left, 
   await go(ui, 'undress-all')
   await him.unmount()
   await ui.unmount()
+})
+
+test('they stand there as they do on the message box: he is at the right end, with the first of them next to him', async ($, on) => {
+  engine(on)
+  const order = async (columns: number): Promise<(string | undefined)[]> => {
+    const ui = await $.ui.mount(window('desktop', columns))
+    const keys = (await buttons(ui, 'who')).map(({ key }) => key)
+    await ui.unmount()
+    return keys
+  }
+  expect(await order(67)).toEqual(['who-5', 'who-4', 'who-3', 'who-2', 'who-1', 'who-0'])
+  // In two rows he is on top.
+  expect(await order(39)).toEqual(['who-0', 'who-5', 'who-4', 'who-3', 'who-2', 'who-1'])
 })

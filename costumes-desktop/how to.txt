@@ -1,7 +1,7 @@
 Put costumes for the desktop app and VS Code in this folder. Those for a terminal go in costumes-cli. Each is one file that ends in .json, and he has it within a few seconds.
 
 The easiest way is to ask Claude Code: "make busy-clawd a costume of a beekeeper". To give one to a friend, send the file.
-A folder in here is a pack, and goes by the folder's name in the wardrobe. A friend's pack goes in here just as it is.
+A folder in here is a collection, as Basic and Extra are, and goes by the folder's name in the wardrobe. A friend's collection goes in here just as it is.
 By hand: a letter for each of his pixels, a dot for none. Save this as party.json, and it is under Hats:
 
 {

@@ -9,12 +9,14 @@ import { favouritesNow, forgetLook, isSameEveryone, pickedNow, saveLook, SEASONA
 import { drawSettings, listSettings } from './controls'
 import { CREWS } from './crews'
 import type { Crew } from './crews'
+import { framed } from './framed'
 import { wearInTerminal, wornInTerminal } from './hatstand'
 import { dressPlace, standingNow } from './places'
 import { drawLines, drawPlanner, listLines, listPlanner, planner } from './planner'
 import { amongFolds, drawPlaybill, listPlaybill, marked, playbill } from './playbill'
 import type { Playbill } from './playbill'
-import { BLUE, body, CLAY, eyes, GOLD, GREEN, INK, LEFT, legs, miniEyes, paint, pick, r, RED, stub } from './pixels'
+import { characterOf, hisCharacterOf } from './characters'
+import { BLUE, body, CLAY, eyes, GOLD, GREEN, HEIGHT, INK, LEFT, legs, miniEyes, paint, pick, r, RED, stub } from './pixels'
 import type { Part } from './pixels'
 import { coarseEyes, coarseMini, MINI_TOP, miniLegs, ownHat, worn } from './minis'
 import { lookAtOwn, ownNow } from './own'
@@ -22,7 +24,7 @@ import { folderOf, HIS, ownPack, packOfTeam, packOfThing } from './packs'
 import type { Pack } from './packs'
 import { asChanged, isAsItWas } from './shelf'
 import { SHELVES } from './reels'
-import { frame } from './scenes'
+import { frame, INSTEAD_AT } from './scenes'
 import { BESIDE, drawScopes, editedFrom, listScopes, PANEL, scopesOf } from './scopes'
 import { finder, sorted } from './search'
 import type { Finds } from './search'
@@ -94,7 +96,7 @@ async function change($: EngineInterface, isTerminal: boolean, scope: Scope, how
 type Slot = keyof Look
 /** Every single thing by slot, in the order it hangs in. */
 export const RACKS: { readonly [slot in Slot]-?: { readonly [id: string]: { readonly name: string } } } = WARDROBE
-const SLOTS = ['hat', 'clothes', 'accessory'] as const
+const SLOTS = ['hat', 'clothes', 'accessory', 'character'] as const
 /** What there is of a look. Something kept by another version may not be there any more. */
 const partsOf = (look: Look): { slot: Slot; id: string; name: string }[] =>
   SLOTS.flatMap((slot, i) => {
@@ -107,7 +109,7 @@ const partsOf = (look: Look): { slot: Slot; id: string; name: string }[] =>
   })
 const namesOf = (look: Look): string[] => partsOf(look).map(({ name }) => name)
 /** The same for two that are the same, whatever order they were put on in. */
-const idOf = (look: Look): string => SLOTS.map(slot => look[slot] ?? '').join('.')
+const idOf = ({ hat = '', clothes = '', accessory = '', character }: Look): string => [hat, clothes, accessory, ...(character === undefined ? [] : [character])].join('.')
 const idOfAll = ({ him, minis }: Everyone): string => [him, ...minis].map(idOf).join('/')
 const NOTHING = idOf({})
 
@@ -122,7 +124,9 @@ const withLook = ({ him, minis }: Everyone, who: number, look: Look): Everyone =
 }
 /** A look with this in its slot instead of what was there, or without it if it is what was there. */
 const withThis = (look: Look, slot: Slot, id: string): Look => {
-  const { [slot]: before, ...rest } = look
+  const { [slot]: before, ...others } = look
+  // Whoever is a character wears nothing, and whoever puts something on is a mini again.
+  const { character: _, ...rest } = slot === 'character' ? {} : (others as Look)
 
   return before === id ? rest : { ...rest, [slot]: id }
 }
@@ -132,6 +136,11 @@ const withThis = (look: Look, slot: Slot, id: string): Look => {
 /** Him, standing, with this on. */
 const standing = (look: Look): readonly Part[] => {
   Object.assign(paint, { parts: [], origin: LEFT, drop: 0, isBlinking: false, window: undefined, into: 1, lean: 0, shrug: 0, turned: 0 })
+  const instead = hisCharacterOf(look)
+  if (instead !== undefined) {
+    instead.draw(INSTEAD_AT, HEIGHT)
+    return paint.parts
+  }
   dress(look)
   legs(12, 44)
   stub(8, 36)
@@ -209,6 +218,10 @@ const himIn = (look: Look): Figure => once(idOf(look), () => figureOf(standing(l
 const miniStanding = (look: Look, who: number, origin = 0): readonly Part[] => {
   Object.assign(paint, { parts: [], origin, drop: 0, isBlinking: false, window: undefined, into: 1, lean: 0, shrug: 0, turned: 0 })
   const has = worn(look)
+  if (has?.character !== undefined) {
+    has.character(0, FEET_Y)
+    return paint.parts
+  }
   const color = pick([GOLD, GREEN, BLUE, RED, '#ee8fb4'], who - 1)
   if (paint.isCoarse) {
     coarseMini(MINI_TOP, color, has)
@@ -267,11 +280,11 @@ const alone = (who: number, look: Look, [x, top, w, down]: View, size: number): 
   return svgOf(shapes, [x * by, y * by, w * by, h * by], size / by)
 }
 
-/** All six: him, and his minis in front of him. */
+/** All six: him, and his minis in front of him, the first of them on the right, as that is the one next to him in the app. */
 const ROOM = 17
 const PHOTO: View = [-44, -31.5, 88, 47.5]
 const photoOf = ({ him, minis }: Everyone, size: number): Picture =>
-  svgOf(`${himIn(him).shapes}${minis.map((look, i) => `<g transform="translate(${(i - 2) * ROOM * 2} 32)">${miniIn(look, i + 1).shapes}</g>`).join('')}`, PHOTO, size)
+  svgOf(`${himIn(him).shapes}${minis.map((look, i) => `<g transform="translate(${(2 - i) * ROOM * 2} 32)">${miniIn(look, i + 1).shapes}</g>`).join('')}`, PHOTO, size)
 
 // ---- What hangs in it ----
 
@@ -282,6 +295,7 @@ const TABS = [
   ['hat', 'Hats'],
   ['clothes', 'Clothes'],
   ['accessory', 'Accessories'],
+  ['character', 'Characters'],
   ['schedule', 'Schedule'],
 ] as const
 /** On these there are whole teams, so all six of them are being dressed, and on the others only the one who is selected. */
@@ -336,6 +350,12 @@ const setsFor = (who: number, pack: string): { key: string; name: string; also?:
     return looks.map((look, i) => ({ key: `set-${id}${isHis ? '-' : '/'}${i}`, name: looks.length > 1 ? `${name} ${i + 1}` : name, also, look }))
   }))
 }
+/** Whether a character may take the place of whoever this is: his, or that of a mini. */
+const mayBe = (id: string, who: number): boolean => (who === 0 ? hisCharacterOf : characterOf)({ character: id }) !== undefined
+/** Whether a pack has characters for whoever is selected. */
+const hasCharacters = (pack: string, who: number): boolean => thingsIn('character', pack).some(([id]) => mayBe(id, who))
+/** Whose characters are shown. With him selected and none for him, but some for a mini, those are for the first of them rather than nothing at all. */
+const whoFor = (tab: Shown['tab'], who: number, packs: readonly Pack[]): number => (tab === 'character' && who === 0 && !packs.some(({ id }) => hasCharacters(id, 0)) && packs.some(({ id }) => hasCharacters(id, 1)) ? 1 : who)
 const cardsOf = (now: Everyone, favourites: readonly Everyone[], { tab, who }: Pick<Shown, 'tab' | 'who'>, pack: string, photoSize: number): Card[] => {
   if (tab === 'favourites') return favourites.map(one => crewCard(`saved-${idOfAll(one)}`, nameOf(one), one, now, photoSize))
   if (tab === 'schedule') return []
@@ -352,13 +372,13 @@ const cardsOf = (now: Everyone, favourites: readonly Everyone[], { tab, who }: P
     }))
 
   // In a terminal some of what is somebody's own is only for him.
-  const all = thingsIn(tab, pack).filter(([id]) => pack !== HERE.id || who === 0 || CAPS[id]?.onMini !== undefined)
+  const all = thingsIn(tab, pack).filter(([id]) => (tab === 'character' ? mayBe(id, who) : pack !== HERE.id || who === 0 || CAPS[id]?.onMini !== undefined))
 
   return all.map(([id, { name }]) => ({
     key: `${tab}-${id}`,
     name,
     isOn: look[tab] === id,
-    picture: () => alone(who, { [tab]: id }, tab === 'hat' ? HEAD : REST, CARD_SIZE),
+    picture: () => alone(who, { [tab]: id }, tab === 'hat' ? HEAD : tab === 'character' ? ALL : REST, CARD_SIZE),
     wear: before => withLook(before, who, withThis(lookOf(before, who), tab, id)),
     isThing: true,
   }))
@@ -373,6 +393,7 @@ const KINDS = [
   ['hat', 'hat'],
   ['clothes', 'clothes'],
   ['accessory', 'accessory'],
+  ['character', 'character'],
 ] as const
 /** So many cards of a kind are shown at most: whoever finds more hasn't looked for much yet. */
 const MOST_FOUND = 24
@@ -380,7 +401,7 @@ type Found = { tab: Shown['tab']; title: string; cards: Card[]; more: number }
 /** Everything to put on that is called this, from all packs, by the tab it is on. */
 const foundIn = (finds: Finds, packs: readonly Pack[], now: Everyone, who: number, photoSize: number): Found[] =>
   KINDS.flatMap(([tab, word]) => {
-    const all = packs.flatMap(({ id, name: pack }) => cardsOf(now, [], { tab, who }, id, photoSize).map(card => ({ ...card, name: id === HERE.id || folderOf(id) === null ? card.name : `${card.name} (${pack})`, says: [card.name, card.also, word, titleFor(tab), pack] })))
+    const all = packs.flatMap(({ id, name: pack }) => cardsOf(now, [], { tab, who }, id, photoSize).map(card => ({ ...card, name: `${card.name}${id === HERE.id || folderOf(id) === null ? '' : ` (${pack})`}`, says: [card.name, card.also, word, titleFor(tab), pack] })))
     const cards = sorted(all.filter(({ says }) => finds(...says)), ({ says: [name] }) => finds(name))
 
     return cards.length === 0 ? [] : [{ tab, title: titleFor(tab), cards: cards.slice(0, MOST_FOUND), more: Math.max(0, cards.length - MOST_FOUND) }]
@@ -455,23 +476,26 @@ export function hangWardrobe(on: On): void {
     const now = await wornFor($, scope, isTerminal)
     const favourites = isTerminal ? [] : await favouritesNow($)
     const scopes = scopesOf($, places, scope, now, scope => update($, shown, before => ({ ...before, scope })))
-    const { who } = view
     const { typed, round } = view.search ?? { typed: '', round: 0 }
     const finds = finder(typed)
     // What was found takes the place of all three sides, and whichever of them is gone to ends that.
     const side = finds === undefined ? sideOf(view) : undefined
     const mine = await ownNow($)
     const packs: readonly Pack[] = isTerminal ? [HERE] : [...HIS, ...mine.packs.map(({ id, name }) => ({ id: ownPack(id), name }))]
-    const pack = packs.find(({ id }) => id === view.pack)?.id ?? (isTerminal ? HERE.id : 'basic')
     const tabs = isTerminal ? TABS.filter(([id]) => id === 'hat') : TABS
     const tab = tabs.find(([id]) => id === view.tab)?.[0] ?? 'hat'
+    // While something is looked for, whoever was selected stays that.
+    const who = isTerminal || view.search?.typed ? view.who : whoFor(tab, view.who, packs)
+    // He comes with no characters, so there it is only the packs that have some, or it would open with nothing on it.
+    const offered = tab === 'character' ? packs.filter(({ id }) => hasCharacters(id, who)) : packs
+    const pack = (offered.find(({ id }) => id === view.pack) ?? (tab === 'character' ? offered[0] : undefined))?.id ?? (isTerminal ? HERE.id : 'basic')
     const isForAll = finds === undefined && forAll(tab)
     const show = (next: Partial<Shown>) => () => update($, shown, before => ({ ...before, ...next }))
     const goTo = (next: Partial<Shown>) => () => update($, shown, before => ({ ...before, ...next, ...(typed !== '' && cleared(before)) }))
     // What is typed isn't handed back to the field: it has it already, and a letter that was typed since would be gone again.
     const lookFor = (typed: string) => update($, shown, before => ({ ...before, search: { typed: typed.slice(0, 200), round: before.search?.round ?? 0 } }))
     // Where everyone is selected, a click on one of them goes on to what there is for that one.
-    const select = (one: number) => show({ who: one, ...(isForAll && { tab: 'sets' }) })
+    const select = (one: number) => show({ who: one, ...((isForAll || (tab === 'character' && whoFor(tab, one, packs) !== one)) && { tab: 'sets' }) })
     const isSelected = (one: number): boolean => isForAll || one === who
     const look = lookOf(now, who)
     const isAnyoneDressed = [now.him, ...now.minis].some(one => idOf(one) !== NOTHING)
@@ -487,13 +511,13 @@ export function hangWardrobe(on: On): void {
     const cards = cardsOf(now, favourites, { tab, who }, pack, isNarrow ? 4 / 3 : 2)
     const isPlanning = tab === 'schedule'
     // What is saved or scheduled may be from any of them.
-    const choice = isPlanning || tab === 'favourites' || packs.length === 1 ? [] : packs.map(({ id, name }) => ({ key: `pack-${id}`, name, isShowing: id === pack, press: show({ pack: id }) }))
+    const choice = isPlanning || tab === 'favourites' || offered.length <= 1 ? [] : offered.map(({ id, name }) => ({ key: `pack-${id}`, name, isShowing: id === pack, press: show({ pack: id }) }))
     const plans = await planner($, now, favourites, nameOf)
     // The schedule is for all sessions, so what it says of today only goes with those.
     const lines = scope === 'all' && !isTerminal ? plans.lines : []
     const undressAll = (): Promise<void> => (scope === 'all' && !isTerminal ? wearOn($, NOBODY) : change($, isTerminal, scope, () => NOBODY))
     const own = stallFor($, mine, side === 'animations' ? 'animations' : side !== 'cosmetics' ? undefined : tab === 'crews' ? 'teams' : isForAll ? undefined : 'costumes', isTerminal ? '' : folderOf(pack), e.surface)
-    const none = tab === 'favourites' ? 'None yet. Dress them up and press ☆ Save this look.' : `There are no ${titleFor(tab).toLowerCase()} in this pack.`
+    const none = tab === 'favourites' ? 'None yet. Dress them up and press ☆ Save this look.' : tab === 'character' ? `None yet for ${who === 0 ? 'Clawd' : 'a mini'}. A character takes ${who === 0 ? 'his' : 'its'} place. Ask Claude to make one for busy-clawd.` : `There are no ${titleFor(tab).toLowerCase()} in this collection.`
     const turnOver = (kind: string) => update($, shown, ({ open = [], ...before }) => ({ ...before, open: open.includes(kind) ? open.filter(one => one !== kind) : [...open, kind] }))
     const folds = side === 'animations' ? await playbill($, view.open ?? [], turnOver) : undefined
     const settings = side === 'settings' ? await settingsNow($, e.surface) : undefined
@@ -652,7 +676,7 @@ export function hangWardrobe(on: On): void {
           onPress={select(one)}
         >
           <Box flexDirection="column" alignItems="center">
-            <Svg {...(one === 0 ? alone(0, wears, [-22, -31.5, 44, 31.5], size) : alone(one, wears, ALL, size / 2))} alt="" />
+            {framed({ Box, Svg }, one === 0 ? alone(0, wears, [-22, -31.5, 44, 31.5], size) : alone(one, wears, ALL, size / 2))}
             <Box width={one === 0 ? 8 : 4} height={0.1} marginTop={0.8} backgroundColor={isSelected(one) ? 'claude' : CLEAR} />
           </Box>
         </Button>
@@ -681,8 +705,10 @@ export function hangWardrobe(on: On): void {
       </Box>
     )
     const people = (
-      <Box flexWrap="wrap" justifyContent="center" alignItems="flex-end">{SEATS.slice(1).map(person)}</Box>
+      <Box flexWrap="wrap" justifyContent="center" alignItems="flex-end">{SEATS.slice(1).reverse().map(person)}</Box>
     )
+    // As they stand on the message box: he is at the right end, with the first of them next to him. Where they don't fit in one row he is on top.
+    const everybody = isNarrow ? [person(0), people] : [people, person(0)]
     const named = (
       <Box marginTop={1} justifyContent="center">
         <Text>
@@ -696,7 +722,7 @@ export function hangWardrobe(on: On): void {
         {cards.map(({ key, name, isOn, picture, wear, isThing }) => (
           <Button key={key} plain label={isOn ? `${name}, on now` : name} onPress={() => change($, false, scope, wear, isThing)}>
             <Box width={width} flexDirection="column" alignItems="center" borderStyle="round" borderColor={isOn ? 'claude' : CLEAR} paddingX={0} paddingTop={0.8} paddingBottom={0.6}>
-              <Svg {...picture()} alt="" />
+              {framed({ Box, Svg }, picture())}
               <Box flexDirection="column" alignItems="center" marginTop={0.6}>
                 {linesOf(name, width).map(line => (
                   <Text size="caption" dimColor={!isOn} wrap="truncate-end">
@@ -732,8 +758,7 @@ export function hangWardrobe(on: On): void {
           )}
           {costumes.length > 0 && (
             <Box flexWrap="wrap" justifyContent="center" alignItems="flex-end" rowGap={0.5}>
-              {person(0)}
-              {people}
+              {everybody}
             </Box>
           )}
           {costumes.length > 0 && named}
@@ -787,8 +812,7 @@ export function hangWardrobe(on: On): void {
             </Box>
           )}
           <Box flexWrap="wrap" justifyContent="center" alignItems="flex-end" rowGap={0.5} {...(isBeside && { flexGrow: 1, flexShrink: 1, minWidth: 0 })}>
-            {person(0)}
-            {people}
+            {everybody}
           </Box>
         </Box>
         {named}

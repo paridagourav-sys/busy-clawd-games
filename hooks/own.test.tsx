@@ -492,7 +492,7 @@ test('a file in the folder is in the wardrobe, in a pack of its own, and a broke
   const says = async (): Promise<string> => JSON.stringify([await ui.findAll({ type: 'Button' }), await ui.findAll({ type: 'Text' })])
   await ui.press({ key: 'tab-hat' })
   const his = await says()
-  expect([his.includes('Beekeeper'), his.includes('robot.json is left out: hat: row 2 has 1 letters, and the other 2'), his.includes(`Your packs are in ${FOLDER}/costumes`), his.includes('Top hat')]).toEqual([false, true, true, true])
+  expect([his.includes('Beekeeper'), his.includes('robot.json is left out: hat: row 2 has 1 letters, and the other 2'), his.includes(`Your collections are in ${FOLDER}/costumes`), his.includes('Top hat')]).toEqual([false, true, true, true])
   await ui.press({ key: 'pack-own:' })
   const hats = await says()
   expect([hats.includes('Beekeeper'), hats.includes(`Yours are in ${FOLDER}/costumes`), hats.includes('Wizard')]).toEqual([true, true, false])
@@ -561,7 +561,7 @@ test('a folder among the costumes is a pack by the name of the folder, and only 
     expect((await names('crew')).includes('The fleet')).toBe(false)
     const teams = await names('crew')
     await press('pack-own:space things')
-    expect([await names('crew'), (await says()).includes(`This pack is in ${FOLDER}/costumes/Space Things`)]).toEqual([['The fleet'], true])
+    expect([await names('crew'), (await says()).includes(`This collection is in ${FOLDER}/costumes/Space Things`)]).toEqual([['The fleet'], true])
     // Whatever is wrong is said on every one of them, with the pack it is in.
     expect([(await says()).includes('garden/weed.json is left out: hat: row 2'), (await says()).includes('no.good is left out: its name may only have')]).toEqual([true, true])
     await press('crew-own:space things/fleet')
@@ -574,7 +574,7 @@ test('a folder among the costumes is a pack by the name of the folder, and only 
     await press('tab-hat')
     expect(await names('hat')).toEqual(['Alien', 'Robot'])
     await press('pack-own:garden')
-    expect([await names('hat'), (await says()).includes('There are no hats in this pack.')]).toEqual([[], true])
+    expect([await names('hat'), (await says()).includes('There are no hats in this collection.')]).toEqual([[], true])
     await press('tab-accessory')
     expect(await names('accessory')).toEqual(['Mower'])
     // Among others it says which pack it is from.
@@ -602,7 +602,7 @@ test('there are only so many packs, and one that Claude writes into is told of w
   const written: string[] = []
   Object.assign($.fs, { write: async (path: string) => void written.push(path) })
   await lookAtOwn($)
-  expect([Object.keys(ownHere().costumes).length, ownHere().packs.length, ownHere().broken]).toEqual([30, 30, [{ kind: 'costumes', file: '33 packs', says: 'only the first 30 by name are looked at' }]])
+  expect([Object.keys(ownHere().costumes).length, ownHere().packs.length, ownHere().broken]).toEqual([30, 30, [{ kind: 'costumes', file: '33 collections', says: 'only the first 30 by name are looked at' }]])
   type Hook = ($: EngineInterface, e: object, next: (e: object) => unknown) => Promise<{ context?: string[] }>
   const hooks = new Map<string, { which: { file_path?: RegExp }; hook: Hook }>()
   hearOwn(((event: string, which: object, hook: Hook) => void hooks.set(event, { which, hook })) as unknown as On)

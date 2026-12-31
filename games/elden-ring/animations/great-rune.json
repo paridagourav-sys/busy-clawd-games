@@ -1,0 +1,41 @@
+{
+  "name": "Great Rune restored",
+  "when": "finished",
+  "things": {
+    "rune": { "comes": "grows", "onHead": true, "picture": [
+      ".......oYo.......",
+      ".....oooYooo.....",
+      "....ooo.Y.ooo....",
+      "...oo...Y...oo...",
+      "...oo...Y...oo...",
+      "..oo....Y....oo..",
+      "..oo....Y....oo..",
+      "..oo...OYO...oo..",
+      "...ooOOOYOOOoo...",
+      "...ooOO.Y.OOoo...",
+      "....ooo.Y.ooo....",
+      "....OoooYoooO....",
+      "....O..oYo..O....",
+      "....O...Y...O....",
+      "....OO..Y..OO....",
+      ".....OOOYOOO.....",
+      "......OOYOO......",
+      "........Y........"
+    ] },
+    "a": { "comes": "grows", "picture": [
+      "YY",
+      "YY"
+    ] },
+    "b": { "comes": "grows", "picture": [
+      "YY",
+      "YY"
+    ] }
+  },
+  "steps": [
+    {"takes":4,"eyes":[0,-3],"arms":[3,3]},
+    {"takes":7,"pace":"slower","arms":[7,7],"move":{"rune":[4,1]}},
+    {"takes":5,"look":"happy","jump":4,"move":{"a":[-8,16],"b":[31,16]}},
+    {"takes":6,"arms":[5,5],"move":{"a":[-10,24],"b":[33,24]}},
+    {"takes":2,"move":{"a":"away","b":"away"}}
+  ]
+}

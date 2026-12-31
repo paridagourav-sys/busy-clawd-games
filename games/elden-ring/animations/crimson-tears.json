@@ -1,0 +1,69 @@
+{
+  "name": "Flask of Crimson Tears",
+  "when": "waiting",
+  "things": {
+    "full": { "picture": [
+      "..TTTT..",
+      "..oooo..",
+      "..rrrr..",
+      ".rrrrrr.",
+      "rwrrrrrr",
+      "rwrrrrrr",
+      "rrrrrrrr",
+      "rrrrrrrr",
+      ".oooooo.",
+      ".oooooo."
+    ] },
+    "less": { "picture": [
+      "..TTTT..",
+      "..oooo..",
+      "..pppp..",
+      ".pppppp.",
+      "pwpppppp",
+      "rwrrrrrr",
+      "rrrrrrrr",
+      "rrrrrrrr",
+      ".oooooo.",
+      ".oooooo."
+    ] },
+    "empty": { "picture": [
+      "..TTTT..",
+      "..oooo..",
+      "..pppp..",
+      ".pppppp.",
+      "pwpppppp",
+      "pwpppppp",
+      "pppppppp",
+      "pppppppp",
+      ".oooooo.",
+      ".oooooo."
+    ] },
+    "glow": { "comes": "grows", "behind": true, "picture": [
+      "e............e..............e",
+      "e.....e................e....e",
+      "...e..e........e.......e..e..",
+      "...e......e....e....e.....e..",
+      "..........e.........e........"
+    ] }
+  },
+  "steps": [
+    {"takes":6,"eyes":[3,0],"arms":[0,4],"move":{"full":[27,9]}},
+    {"takes":7,"eyes":[3,1]},
+    {"takes":4,"arms":[0,6],"move":{"full":[27,12]}},
+    {"takes":4,"arms":[0,4],"move":{"full":[27,9]}},
+    {"takes":6,"eyes":[1,1],"arms":[0,7],"lean":-2,"mouth":3,"move":{"full":[14,9]}},
+    {"takes":5,"look":"shut"},
+    {"takes":1,"move":{"less":[14,9]}},
+    {"takes":1,"move":{"full":"away"}},
+    {"takes":6,"mouth":4},
+    {"takes":1,"move":{"empty":[14,9]}},
+    {"takes":1,"move":{"less":"away"}},
+    {"takes":5,"mouth":2},
+    {"takes":6,"look":"open","mouth":0,"lean":0,"arms":[0,4],"eyes":[2,1],"move":{"empty":[27,9]}},
+    {"takes":4,"look":"happy","eyes":[0,0],"move":{"glow":[-2,3]}},
+    {"takes":8,"pace":"even","arms":[5,4],"jump":3,"move":{"glow":[-2,20]}},
+    {"takes":4,"arms":[0,4],"move":{"glow":"away"}},
+    {"takes":7,"look":"open","eyes":[3,2],"arms":[0,0],"move":{"empty":"away"}},
+    {"takes":3,"eyes":[0,0]}
+  ]
+}

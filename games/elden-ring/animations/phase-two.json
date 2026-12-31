@@ -1,0 +1,49 @@
+{
+  "name": "Remembers phase two",
+  "when": "thinking",
+  "things": {
+    "boss": { "picture": [
+      "o...oo...o",
+      "oo.oooo.oo",
+      "oooooooooo",
+      "KKKKKKKKKK",
+      "KKrrKKrrKK",
+      "KKKKKKKKKK",
+      ".KKKyyKKK."
+    ] },
+    "bar": { "picture": [
+      "kkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkk"
+    ] },
+    "a": { "picture": [
+      "rrrrrr",
+      "rrrrrr"
+    ] },
+    "b": { "picture": [
+      "rrrrrr",
+      "rrrrrr"
+    ] },
+    "c": { "picture": [
+      "rrrrrr",
+      "rrrrrr"
+    ] },
+    "again": { "picture": [
+      "aaaaaaaaaaaaaaaaaa",
+      "aaaaaaaaaaaaaaaaaa"
+    ] }
+  },
+  "steps": [
+    {"takes":5,"eyes":[1,-2]},
+    {"takes":6,"move":{"bar":[1,0],"a":[1,0],"b":[7,0],"c":[13,0],"boss":[5,3]}},
+    {"takes":9},
+    {"takes":1,"move":{"c":"away"}},
+    {"takes":8,"look":"happy"},
+    {"takes":1,"move":{"b":"away"}},
+    {"takes":8},
+    {"takes":1,"move":{"a":"away"}},
+    {"takes":9},
+    {"takes":3,"look":"open","eyes":[2,-3],"move":{"again":[1,0]}},
+    {"takes":12,"dip":3},
+    {"takes":6,"dip":0,"eyes":[0,0],"move":{"again":"away","bar":"away","boss":"away"}}
+  ]
+}

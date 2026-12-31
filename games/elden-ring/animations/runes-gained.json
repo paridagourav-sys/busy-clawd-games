@@ -1,0 +1,44 @@
+{
+  "name": "Runes flow in",
+  "when": "finished",
+  "things": {
+    "a": { "comes": "grows", "picture": [
+      "..Y..",
+      ".YYY.",
+      "YYwYY",
+      ".YYY.",
+      "..Y.."
+    ] },
+    "b": { "comes": "grows", "picture": [
+      "..Y..",
+      ".YYY.",
+      "YYwYY",
+      ".YYY.",
+      "..Y.."
+    ] },
+    "c": { "comes": "grows", "picture": [
+      "..Y..",
+      ".YYY.",
+      "YYwYY",
+      ".YYY.",
+      "..Y.."
+    ] },
+    "d": { "comes": "grows", "picture": [
+      "..Y..",
+      ".YYY.",
+      "YYwYY",
+      ".YYY.",
+      "..Y.."
+    ] }
+  },
+  "steps": [
+    {"takes":4,"eyes":[3,0],"move":{"a":[42,2],"b":[34,14],"c":[45,22],"d":[36,28]}},
+    {"takes":3,"eyes":[3,-1],"arms":[3,3],"move":{"a":[43,4],"b":[36,15],"c":[44,24],"d":[37,29]}},
+    {"takes":5,"pace":"faster","move":{"a":[10,8],"b":[10,8]}},
+    {"takes":1,"look":"happy","eyes":[0,0],"dip":1,"move":{"a":"away","b":"away"}},
+    {"takes":4,"pace":"faster","dip":0,"move":{"c":[10,8],"d":[10,8]}},
+    {"takes":1,"dip":1,"move":{"c":"away","d":"away"}},
+    {"takes":5,"dip":0,"arms":[7,7],"jump":5},
+    {"takes":3,"arms":[2,2]}
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "name": "The Erdtree",
+  "when": "finished",
+  "things": {
+    "tree": { "comes": "grows", "behind": true, "picture": [
+      "..............oooooooo..............",
+      "............oooooooooooo............",
+      "...........oooooooooooooo...........",
+      "..........oYYYYYYYYooooooo..........",
+      ".........oYYYYYYYYYYooooooo.........",
+      "........ooYYYYYYYYYYoooooooo........",
+      "........ooYYYYYYYYYYoooooooo........",
+      ".....ooooooYYYYYYYYoooooooooooo.....",
+      "...oooooooooooooooooooooooooooooo...",
+      ".ooooYYYYooooooooooooooooYYYYoooooo.",
+      ".ooYYYYYYYYooooooooooooYYYYYYYYoooo.",
+      "oooYYYYYYYYooooooooooooYYYYYYYYooooo",
+      "oooYYYYYYYYooooooooooooYYYYYYYYooooo",
+      "oooooYYYYooooooooooooooooYYYYooooooo",
+      ".oooooooooooooooooooooooooooooooooo.",
+      ".oooooooooooooooooooooooooooooooooo.",
+      "...oooooooooooooooooooooooooooooo...",
+      ".....oooooooooooooooooooooooooo.....",
+      ".............OooooooooO.............",
+      "..............OOOOOOOO..............",
+      "...............OOOOOO...............",
+      "................OOOO................",
+      "................OOOO................",
+      "................OOOO................",
+      "................OOOO................",
+      "................OOOO................",
+      "................OOOO................",
+      "................OOOO................",
+      "................OOOO................",
+      "................OOOO................",
+      "................OOOO................",
+      "................OOOO................",
+      "................OOOO................",
+      ".............OOOOOOOOOO.............",
+      "............OOOOOOOOOOOO............",
+      "...........OOOOOOOOOOOOOO..........."
+    ] },
+    "a": { "comes": "above", "picture": [
+      "Y",
+      "Y"
+    ] },
+    "b": { "comes": "above", "picture": [
+      "Y",
+      "Y"
+    ] }
+  },
+  "steps": [
+    {"takes":3,"eyes":[3,1]},
+    {"takes":9,"pace":"slower","arms":[4,4],"eyes":[3,-3],"move":{"tree":[14,0]}},
+    {"takes":6,"look":"happy","arms":[7,7],"jump":4,"move":{"a":[29,20],"b":[45,17]}},
+    {"takes":6,"pace":"even","arms":[5,5],"move":{"a":[28,6],"b":[46,5]}}
+  ]
+}

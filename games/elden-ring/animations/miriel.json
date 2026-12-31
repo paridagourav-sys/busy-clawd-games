@@ -1,0 +1,55 @@
+{
+  "name": "Meets Pastor Miriel",
+  "when": "waiting",
+  "things": {
+    "head": { "picture": [
+      "....ww......",
+      "...wwww.....",
+      "..wwoowww...",
+      "..woooooo...",
+      "..wwoowww...",
+      "..wwwwwww...",
+      "..ooooooo...",
+      ".GGGGGGGG...",
+      "GGkkGGGGGGGG",
+      "GGGGGGGGGGGG",
+      "ggggGGGGGGGG",
+      ".GGGGGGGGGG."
+    ] },
+    "shell": { "picture": [
+      ".....TTTTTTTT.....",
+      "...TTTTddTTTTTT...",
+      "..TTTTTddTTTTTTT..",
+      ".TTTTTTddTTTddTTT.",
+      ".TTddTTTTTTTddTTT.",
+      "TTTddTTTTTTTTTTTTT",
+      "TTTTTTTTddTTTTTTTT",
+      "TTTTTTTTTTTTTddTTT",
+      "TTTTddTTTTTTTddTTT",
+      "TTTTTTTTddTTTTTTTT",
+      "dddddddddddddddddd",
+      ".hhhhhhhhhhhhhhhh.",
+      "..GGG.......GGG...",
+      "..GGG.......GGG..."
+    ] }
+  },
+  "steps": [
+    {"takes":6,"eyes":[3,2]},
+    {"takes":9,"move":{"shell":[32,0]}},
+    {"takes":8,"eyes":[3,1]},
+    {"takes":5,"mouth":2,"walk":-8,"arms":[0,6]},
+    {"takes":4,"mouth":0,"arms":[0,3]},
+    {"takes":1,"move":{"head":[36,0]}},
+    {"takes":10,"pace":"slower","eyes":[3,0],"move":{"head":[22,4]}},
+    {"takes":6},
+    {"takes":5,"lean":1,"arms":[0,8]},
+    {"takes":4,"look":"happy","move":{"head":[22,3]}},
+    {"takes":4,"move":{"head":[22,4]}},
+    {"takes":4,"move":{"head":[22,3]}},
+    {"takes":7,"arms":[0,0],"lean":0,"move":{"head":[22,4]}},
+    {"takes":6,"look":"open","arms":[0,6]},
+    {"takes":6,"arms":[0,0],"move":{"head":[36,0]}},
+    {"takes":8,"move":{"head":"away","shell":"away"}},
+    {"takes":5,"eyes":[0,0],"walk":0}
+  ]
+}

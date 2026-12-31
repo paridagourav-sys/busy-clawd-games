@@ -1,0 +1,55 @@
+{
+  "name": "Feeds Torrent",
+  "when": "waiting",
+  "things": {
+    "torrent": { "picture": [
+      ".h...h...............",
+      ".hh..hh..............",
+      "..hTTTT..............",
+      "..TTTTTpp............",
+      ".TTkkTTppp...........",
+      "TTTTTTTppp...........",
+      "TTTTTTTTppp..........",
+      "hhh.TTTTpp...........",
+      ".h..TTTTTTTTTTTTT..p.",
+      "....TTTTTTTTTTTTTTppp",
+      "....TTTTTTTTTTTTTTppp",
+      ".....TTTTTTTTTTTTT.pp",
+      ".....TTTTTTTTTTTTT.p.",
+      ".....TT.TT...TT.TT...",
+      ".....TT.TT...TT.TT...",
+      ".....dd.dd...dd.dd..."
+    ] },
+    "raisin": { "picture": [
+      "VVV",
+      "vVV",
+      "VVV"
+    ] },
+    "heart": { "comes": "grows", "picture": [
+      "rr.rr",
+      "rrrrr",
+      "rrrrr",
+      ".rrr.",
+      "..r.."
+    ] }
+  },
+  "steps": [
+    {"takes":5,"look":"shut","mouth":2,"arms":[0,4]},
+    {"takes":5,"look":"open","mouth":0,"arms":[0,0],"eyes":[3,0]},
+    {"takes":8,"move":{"torrent":[29,0]}},
+    {"takes":5,"move":{"torrent":[29,0,3]}},
+    {"takes":6,"look":"happy","eyes":[0,0]},
+    {"takes":6,"look":"open","eyes":[3,1],"arms":[0,3],"move":{"raisin":[25,11]}},
+    {"takes":5,"arms":[0,4],"move":{"raisin":[28,11]}},
+    {"takes":3,"move":{"raisin":"away","torrent":[28,0]}},
+    {"takes":3,"move":{"torrent":[29,0]}},
+    {"takes":3,"move":{"torrent":[28,0]}},
+    {"takes":3,"move":{"torrent":[29,0]}},
+    {"takes":5,"look":"happy","eyes":[0,0],"move":{"heart":[30,19]}},
+    {"takes":9,"arms":[4,4],"jump":4,"move":{"heart":[30,23]}},
+    {"takes":5,"arms":[0,0],"move":{"heart":"away"}},
+    {"takes":6,"look":"open","eyes":[3,0],"arms":[0,6]},
+    {"takes":7,"move":{"torrent":"away"}},
+    {"takes":4,"arms":[0,0],"eyes":[0,0]}
+  ]
+}

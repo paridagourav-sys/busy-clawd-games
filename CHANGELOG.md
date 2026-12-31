@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0
+
+17 Elden Ring animations:
+
+- While he waits: rests at a Site of Grace, bumps fists with Alexander, feeds Torrent, dodges Margit's hammer, meets Pastor Miriel, drinks a Flask of Crimson Tears and summons Let Me Solo Her.
+- When an answer is done: a Great Rune restored, runes flowing in, the Erdtree, the Spirit Calling Bell, Comet Azur and Golden Vow.
+- As he turns up: out of the fog, or by trapped chest.
+- In his thoughts: which ending to pick, and phase two.
+
 ## 1.0.1
 
 Brings in busy-clawd 2.7.1.

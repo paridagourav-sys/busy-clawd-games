@@ -1,6 +1,6 @@
 # busy-clawd-games
 
-Clawd on your Claude Code message box, dressed as your favourite game characters. He acts out what Claude is doing, and in between he collects elixir, ducks a Hog Rider and arrives in a goblin barrel.
+Clawd on your Claude Code message box, dressed as your favourite game characters. He acts out what Claude is doing, and in between he ducks a Hog Rider, dodges Margit's hammer and rests at a Site of Grace.
 
 ![Four teams of six pixel-art Clawds: Black Myth: Wukong, ARC Raiders, Elden Ring and Clash of Clans](docs/games/teams.png)
 
@@ -31,14 +31,23 @@ To dress him, right-click Clawd or type `/clawd`, open **Teams** and pick a game
 | Game | Clawd | His minis | Animations |
 |---|---|---|---|
 | Clash of Clans | P.E.K.K.A | Golem, Electro Dragon, Wizard, Barbarian, Archer | 17 |
-| Elden Ring | Tarnished | Ranni, Malenia, Alexander, Blaidd, Let Me Solo Her | Next |
+| Elden Ring | Tarnished | Ranni, Malenia, Alexander, Blaidd, Let Me Solo Her | 17 |
 | Black Myth: Wukong | Destined One | Wolf Guai, Pigsy, Erlang, Yellowbrow, Keeper | Next |
 | ARC Raiders | Raider | Scrappy, Wasp, Snitch, Pop, Leaper | Next |
+
+### Clash of Clans
 
 | | | |
 |:---:|:---:|:---:|
 | ![A Hog Rider leaps over Clawd](docs/games/hog-rider.gif)<br>Hog Rider | ![Drops fill an elixir tank](docs/games/elixir-collector.gif)<br>Elixir collector | ![Clawd hammers a stone wall until it is gold](docs/games/builder.gif)<br>Builder at work |
 | ![Three gold stars pop up](docs/games/three-stars.gif)<br>Three stars, when an answer is done | ![A goblin barrel lands and Clawd bursts out](docs/games/barrel.gif)<br>Arrives in a goblin barrel | ![Clawd thinks of a town hall and then of three stars](docs/games/star-thought.gif)<br>Plans a three star attack |
+
+### Elden Ring
+
+| | | |
+|:---:|:---:|:---:|
+| ![Clawd dozes beside a golden light as sparks rise](docs/games/site-of-grace.gif)<br>Rests at a Site of Grace | ![Clawd dodges a golden hammer, first to one side and then to the other](docs/games/margits-hammer.gif)<br>Dodges Margit's hammer | ![A tortoise in a bishop's hat peeks out of its shell and Clawd pats it](docs/games/miriel.gif)<br>Meets Pastor Miriel |
+| ![Clawd feeds a horned horse a raisin and gets a heart](docs/games/torrent.gif)<br>Feeds Torrent | ![A golden tree grows up behind Clawd](docs/games/erdtree.gif)<br>The Erdtree, when an answer is done | ![A boss runs out of health in Clawd's thoughts, and then its bar fills up again](docs/games/phase-two.gif)<br>Remembers phase two |
 
 The animations play whatever he has on. In `/clawd`, under **Animations**, you can untick any of them, or pick one with **Only this one**.
 

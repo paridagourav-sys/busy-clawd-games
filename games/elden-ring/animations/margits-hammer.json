@@ -1,0 +1,71 @@
+{
+  "name": "Dodges Margit’s hammer",
+  "when": "waiting",
+  "things": {
+    "one": { "comes": "above", "picture": [
+      "......YYYY......",
+      "......oooo......",
+      "......oooo......",
+      "......OOOO......",
+      "......oooo......",
+      "......oooo......",
+      "......oooo......",
+      "......OOOO......",
+      "......oooo......",
+      "......oooo......",
+      ".YYYYYYYYYYYYYY.",
+      "YYYYYYYYYYYYYYYY",
+      "oooooooooooooooo",
+      "ooooOOOOOOOOoooo",
+      "ooooOOOOOOOOoooo",
+      "oooooooooooooooo",
+      "OOOOOOOOOOOOOOOO",
+      ".OOOOOOOOOOOOOO."
+    ] },
+    "two": { "comes": "above", "picture": [
+      "......YYYY......",
+      "......oooo......",
+      "......oooo......",
+      "......OOOO......",
+      "......oooo......",
+      "......oooo......",
+      "......oooo......",
+      "......OOOO......",
+      "......oooo......",
+      "......oooo......",
+      ".YYYYYYYYYYYYYY.",
+      "YYYYYYYYYYYYYYYY",
+      "oooooooooooooooo",
+      "ooooOOOOOOOOoooo",
+      "ooooOOOOOOOOoooo",
+      "oooooooooooooooo",
+      "OOOOOOOOOOOOOOOO",
+      ".OOOOOOOOOOOOOO."
+    ] },
+    "dust": { "comes": "grows", "picture": [
+      ".pp..........pp.",
+      "pppp...pp...pppp",
+      "pppppppppppppppp"
+    ] }
+  },
+  "steps": [
+    {"takes":6,"eyes":[-2,-3]},
+    {"takes":5,"mouth":3},
+    {"takes":3,"mouth":0,"dip":3,"eyes":[3,0]},
+    {"takes":5,"walk":12,"jump":4,"dip":0,"arms":[5,5]},
+    {"takes":3,"pace":"faster","move":{"one":[-7,0]}},
+    {"takes":2,"dip":3,"arms":[2,2],"eyes":[-3,1],"move":{"dust":[-7,0]}},
+    {"takes":5,"dip":0,"arms":[0,0],"move":{"dust":"away"}},
+    {"takes":7,"move":{"one":"away"}},
+    {"takes":5,"eyes":[2,-3]},
+    {"takes":3,"dip":3,"eyes":[-3,0]},
+    {"takes":6,"walk":-12,"jump":5,"dip":0,"arms":[5,5]},
+    {"takes":3,"pace":"faster","move":{"two":[15,0]}},
+    {"takes":2,"dip":3,"arms":[2,2],"eyes":[3,1],"move":{"dust":[15,0]}},
+    {"takes":5,"dip":0,"arms":[0,0],"move":{"dust":"away"}},
+    {"takes":7,"move":{"two":"away"}},
+    {"takes":8,"walk":0,"eyes":[2,0]},
+    {"takes":6,"look":"happy","eyes":[0,0],"arms":[6,6],"jump":5},
+    {"takes":5,"arms":[0,0]}
+  ]
+}

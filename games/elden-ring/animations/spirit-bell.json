@@ -1,0 +1,53 @@
+{
+  "name": "Rings the Spirit Calling Bell",
+  "when": "finished",
+  "things": {
+    "bell": { "picture": [
+      "..TT..",
+      "..TT..",
+      "..oo..",
+      ".oYoo.",
+      ".oYoo.",
+      "oYoooo",
+      "OOOOOO",
+      "..YY.."
+    ] },
+    "left": { "picture": [
+      "..bb..bb.........",
+      "..bbbbbb.........",
+      "..bkbbkb.........",
+      "bbbbbbbb.........",
+      "kbbbbbbb.........",
+      "bbbbbbbbbbbbbb...",
+      "...bbbbbbbbbbbbb.",
+      "...ffbbbbbbbbbbbb",
+      "...ffffbbbbbbb.bb",
+      "...bb.bb..bb.bb.b",
+      "...bb.bb..bb.bb..",
+      "...ff.ff..ff.ff.."
+    ] },
+    "right": { "picture": [
+      ".........bb..bb..",
+      ".........bbbbbb..",
+      ".........bkbbkb..",
+      ".........bbbbbbbb",
+      ".........bbbbbbbk",
+      "...bbbbbbbbbbbbbb",
+      ".bbbbbbbbbbbbb...",
+      "bbbbbbbbbbbbff...",
+      "bb.bbbbbbbffff...",
+      "b.bb.bb..bb.bb...",
+      "..bb.bb..bb.bb...",
+      "..ff.ff..ff.ff..."
+    ] }
+  },
+  "steps": [
+    {"takes":4,"eyes":[3,-1],"arms":[0,7],"move":{"bell":[27,13]}},
+    {"takes":2,"arms":[0,9],"move":{"bell":[28,15]}},
+    {"takes":2,"arms":[0,7],"move":{"bell":[27,13]}},
+    {"takes":2,"arms":[0,9],"move":{"bell":[28,15]}},
+    {"takes":5,"arms":[0,5],"eyes":[0,0],"move":{"bell":"away","left":[-24,0],"right":[31,0]}},
+    {"takes":5,"look":"happy","arms":[6,6],"jump":5,"move":{"left":[-24,0,3],"right":[31,0,3]}},
+    {"takes":5,"arms":[2,2]}
+  ]
+}

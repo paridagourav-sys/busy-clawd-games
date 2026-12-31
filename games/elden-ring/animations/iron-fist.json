@@ -1,0 +1,54 @@
+{
+  "name": "Fist bump with Alexander",
+  "when": "waiting",
+  "things": {
+    "fist": { "picture": [
+      "ttttTTT",
+      "ttttTTT",
+      "ddttTTT",
+      "ttttTTT",
+      "tttt..."
+    ] },
+    "jar": { "picture": [
+      "....dddddddddd...",
+      "...dTTTTTTTTTTd..",
+      "....TTTTTTTTTT...",
+      "...tttttttttttt..",
+      "..tttttttttttttt.",
+      ".tttttttttttttttt",
+      ".tttttttttttttttt",
+      ".TTTTTTTTTTTTTTTT",
+      ".tttttttttttttttt",
+      ".tttttttttttttttt",
+      "..tttttttttttttt.",
+      "...TTTTTTTTTTTT..",
+      "....TTTTTTTTTT...",
+      ".....TT....TT....",
+      ".....TT....TT...."
+    ] },
+    "hit": { "comes": "grows", "picture": [
+      "Y..Y..Y",
+      ".Y.Y.Y.",
+      "YY...YY",
+      ".Y.Y.Y.",
+      "Y..Y..Y"
+    ] }
+  },
+  "steps": [
+    {"takes":6,"eyes":[3,1],"move":{"jar":[31,0]}},
+    {"takes":4,"move":{"jar":[31,0,3]}},
+    {"takes":6,"look":"open","arms":[0,7],"eyes":[3,-1]},
+    {"takes":5,"arms":[0,2]},
+    {"takes":5,"lean":-1,"arms":[0,3],"move":{"jar":[31,0,1],"fist":[35,6]}},
+    {"takes":5,"pace":"slower","lean":-2,"move":{"jar":[31,0],"fist":[35,6]}},
+    {"takes":3,"pace":"faster","lean":1,"arms":[0,4],"move":{"jar":[31,0],"fist":[29,7]}},
+    {"takes":2,"move":{"hit":[25,13]}},
+    {"takes":3,"lean":0,"move":{"hit":"away"}},
+    {"takes":7,"look":"happy","arms":[6,6],"jump":6,"eyes":[0,0],"move":{"jar":[31,0,6],"fist":[35,6,6]}},
+    {"takes":6,"jump":4,"move":{"jar":[31,0,4],"fist":[35,6,4]}},
+    {"takes":8,"arms":[0,0]},
+    {"takes":6,"look":"open","eyes":[3,1],"arms":[0,6]},
+    {"takes":7,"move":{"jar":"away","fist":"away"}},
+    {"takes":4,"arms":[0,0],"eyes":[0,0]}
+  ]
+}

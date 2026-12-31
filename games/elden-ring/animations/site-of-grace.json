@@ -1,0 +1,46 @@
+{
+  "name": "Rests at a Site of Grace",
+  "when": "waiting",
+  "things": {
+    "grace": { "comes": "grows", "picture": [
+      "......Y.......",
+      ".....YY.......",
+      ".....YY...Y...",
+      "..Y...YY.YY...",
+      "..YY..YY.Y....",
+      "...YY.YYYY....",
+      "....YYYwYY....",
+      "..oo.YwwY.oo..",
+      ".oo..YwwY..oo.",
+      "oooooooooooooo",
+      ".oooooooooooo."
+    ] },
+    "a": { "comes": "grows", "picture": [
+      "YY",
+      "YY"
+    ] },
+    "b": { "comes": "grows", "picture": [
+      "YY",
+      "YY"
+    ] },
+    "c": { "comes": "grows", "picture": [
+      "YY",
+      "YY"
+    ] }
+  },
+  "steps": [
+    {"takes":6,"eyes":[3,2]},
+    {"takes":8,"pace":"slower","move":{"grace":[31,0]}},
+    {"takes":6,"eyes":[3,1],"arms":[0,3]},
+    {"takes":7,"dip":4,"arms":[0,0],"eyes":[0,1]},
+    {"takes":4,"look":"shut"},
+    {"takes":9,"move":{"a":[29,13],"b":[45,9]}},
+    {"takes":9,"dip":3,"move":{"a":[27,24],"b":[47,20],"c":[37,14]}},
+    {"takes":9,"dip":4,"move":{"a":"away","b":"away","c":[38,26]}},
+    {"takes":5,"move":{"c":"away"}},
+    {"takes":6,"look":"happy","dip":0,"arms":[6,6],"jump":4,"eyes":[0,0]},
+    {"takes":8,"arms":[0,0]},
+    {"takes":6,"look":"open","eyes":[3,2],"move":{"grace":"away"}},
+    {"takes":3,"eyes":[0,0]}
+  ]
+}

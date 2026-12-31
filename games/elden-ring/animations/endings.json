@@ -1,0 +1,54 @@
+{
+  "name": "Which ending?",
+  "when": "thinking",
+  "things": {
+    "ring": { "picture": [
+      "...oooo...",
+      ".oooooooo.",
+      ".oo.YY.oo.",
+      "oo..YY..oo",
+      "oo..YY..oo",
+      "oo..YY..oo",
+      "oo..YY..oo",
+      ".oo.YY.oo.",
+      ".oooooooo.",
+      "...oooo..."
+    ] },
+    "moon": { "picture": [
+      "...bbbb...",
+      ".bbwbbbbb.",
+      ".bwwwbbbb.",
+      "bwwwwwbbbb",
+      "bbwwwbbbbb",
+      "bbbwbbbbbb",
+      "bbbbbbbbbb",
+      ".bbbbbbbb.",
+      ".bbbbbbbb.",
+      "...bbbb..."
+    ] },
+    "flame": { "picture": [
+      "....r.....",
+      ".r..rr..r.",
+      ".rr.aa.rr.",
+      ".raaaaaar.",
+      "raaYYYYaar",
+      "raYYYYYYar",
+      "raYYYYYYar",
+      ".raYYYYar.",
+      "..raaaar.."
+    ] }
+  },
+  "steps": [
+    {"takes":6,"eyes":[1,-2]},
+    {"takes":7,"move":{"ring":[5,0]}},
+    {"takes":9},
+    {"takes":5,"move":{"ring":"away"}},
+    {"takes":7,"eyes":[2,-2],"move":{"moon":[5,0]}},
+    {"takes":10,"look":"happy"},
+    {"takes":5,"look":"open","move":{"moon":"away"}},
+    {"takes":7,"eyes":[1,-2],"move":{"flame":[5,0]}},
+    {"takes":6,"eyes":[-3,1]},
+    {"takes":6,"lean":-1},
+    {"takes":6,"eyes":[0,0],"lean":0,"move":{"flame":"away"}}
+  ]
+}

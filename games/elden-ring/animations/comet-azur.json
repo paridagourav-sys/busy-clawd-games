@@ -1,0 +1,61 @@
+{
+  "name": "Casts Comet Azur",
+  "when": "finished",
+  "things": {
+    "staff": { "picture": [
+      ".bbb.",
+      "bfwfb",
+      "bffwb",
+      ".bbb.",
+      ".NN..",
+      ".NN..",
+      ".NN..",
+      ".NN..",
+      ".NN..",
+      ".NN.."
+    ] },
+    "one": { "comes": "grows", "picture": [
+      "..uuuuuuuuuuuuuuuuuuuuuuuu",
+      ".uuuuuuuuuuuuuuuuuuuuuuuuu",
+      "ffffffffffffffffffffffffff",
+      "ffffffffffffffffffffffffff",
+      "wwwwwwwwwwwwwwwwwwwwwwwwww",
+      "wwwwwwwwwwwwwwwwwwwwwwwwww",
+      "ffffffffffffffffffffffffff",
+      "ffffffffffffffffffffffffff",
+      ".uuuuuuuuuuuuuuuuuuuuuuuuu",
+      "..uuuuuuuuuuuuuuuuuuuuuuuu"
+    ] },
+    "two": { "comes": "grows", "picture": [
+      "..NNNNNNNNNNNNNNNNNNNNNNNN",
+      ".NNNNNNNNNNNNNNNNNNNNNNNNN",
+      "uuuuuuuuuuuuuuuuuuuuuuuuuu",
+      "uuuuuuuuuuuuuuuuuuuuuuuuuu",
+      "bbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "uuuuuuuuuuuuuuuuuuuuuuuuuu",
+      "uuuuuuuuuuuuuuuuuuuuuuuuuu",
+      ".NNNNNNNNNNNNNNNNNNNNNNNNN",
+      "..NNNNNNNNNNNNNNNNNNNNNNNN"
+    ] }
+  },
+  "steps": [
+    {"takes":4,"eyes":[3,0],"arms":[0,5],"move":{"staff":[27,5]}},
+    {"takes":3,"lean":-1,"look":"shut","walk":-9,"move":{"staff":[18,5]}},
+    {"takes":2,"look":"open","lean":-2,"arms":[4,5],"move":{"one":[24,7]}},
+    {"takes":1,"move":{"two":[24,7]}},
+    {"takes":1,"feet":[1,0,1,0]},
+    {"takes":1,"move":{"two":"away"}},
+    {"takes":1,"feet":[0,0,0,0]},
+    {"takes":1,"move":{"two":[24,7]}},
+    {"takes":1,"feet":[1,0,1,0]},
+    {"takes":1,"move":{"two":"away"}},
+    {"takes":1,"feet":[0,0,0,0]},
+    {"takes":1,"move":{"two":[24,7]}},
+    {"takes":1,"feet":[1,0,1,0]},
+    {"takes":1,"move":{"two":"away"}},
+    {"takes":1,"feet":[0,0,0,0]},
+    {"takes":2,"lean":0,"look":"happy","arms":[2,5],"move":{"one":"away"}},
+    {"takes":3,"walk":0,"move":{"staff":[27,5]}}
+  ]
+}

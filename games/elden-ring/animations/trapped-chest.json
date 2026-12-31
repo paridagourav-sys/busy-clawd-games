@@ -1,0 +1,54 @@
+{
+  "name": "Arrives by trapped chest",
+  "when": "arriving",
+  "things": {
+    "smoke": { "comes": "grows", "picture": [
+      "........................................",
+      "................pppppppp................",
+      "...............pppppppppp...............",
+      "..............pwwwwppppppp..............",
+      ".............pwwwwwwppppppp.............",
+      "......pppppp.wwwwwwwwpppppp.pppppp......",
+      ".....ppppppppwwwwwwwwpppppwwwwwwppp.....",
+      "...ppppppppppwwwwwwwwpppppwwwwwwppppp...",
+      "...ppppppppppwwwwwwwwppppwwwwwwwwpppp...",
+      "..pppppppppppwwwwwwwwppppwwwwwwwwppppp..",
+      "..ppppppppppppwwwwwwpppppwwwwwwwwppppp..",
+      "..pppppppppppppwwwwpppppppwwwwwwpppppp..",
+      "..ppppppppppppppppppppppppwwwwwwpppppp..",
+      "..pppppppppppppppppppppppppppppppppppp..",
+      "..pppppppppppppppppppppppppppppppppppp..",
+      "..pppppppppppppppppppppppppppppppppppp..",
+      "...pppppppppppppppppppppppppppppppppp...",
+      "...pppppppppppppppppppppppppppppppppp...",
+      "...pppppppppppppppppppppppppppppppppp...",
+      "...pppppppppppppppppppppppppppppppppp..."
+    ] },
+    "lid": { "picture": [
+      "..TTTTTTTTTTTTTTTTTTTTTTTT..",
+      ".TTTTTTTTTTTTTTTTTTTTTTTTTT.",
+      "OOOOOOOOOOOOooooOOOOOOOOOOOO"
+    ] },
+    "box": { "picture": [
+      "TTTTTTTTTTTTooooTTTTTTTTTTTT",
+      "TTTTTTTTTTTTooooTTTTTTTTTTTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+      "OOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+      "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+    ] }
+  },
+  "steps": [
+    {"takes":5,"move":{"box":[-2,0],"lid":[-2,8]}},
+    {"takes":3},
+    {"takes":2,"move":{"lid":[-2,11]}},
+    {"takes":3,"pace":"slower","move":{"smoke":[-8,4],"lid":[-2,26]}},
+    {"takes":1,"move":{"lid":"away"}},
+    {"takes":1,"hidden":0,"dip":3},
+    {"takes":4,"pace":"slower","dip":0,"arms":[7,7],"look":"happy","jump":5,"move":{"smoke":"away"}},
+    {"takes":3,"arms":[4,4]},
+    {"takes":4,"arms":[0,0],"move":{"box":"away"}}
+  ]
+}

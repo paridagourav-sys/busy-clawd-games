@@ -1,0 +1,51 @@
+{
+  "name": "Bear onesie",
+  "clothes": {
+    "up": 14,
+    "sleeves": "T",
+    "picture": [
+      ".TTTT..............TTTT.",
+      "TThhTT............TThhTT",
+      "TThhTT............TThhTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTT",
+      "TTT..................TTT",
+      "TTT..................TTT",
+      "TTT..................TTT",
+      "TTT..................TTT",
+      "TTT..................TTT",
+      "TTT..................TTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTT",
+      "TTTTTThhhhhhhhhhhhTTTTTT",
+      "TTTThhhhhhhhhhhhhhhhTTTT",
+      "TTTThhhhhhhhhhhhhhhhTTTT",
+      "TTTThhhhhhhhhhhhhhhhTTTT",
+      "TTTThhhhhhhhhhhhhhhhTTTT"
+    ],
+    "back": [
+      ".TTTT..............TTTT.",
+      "TThhTT............TThhTT",
+      "TThhTT............TThhTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTT"
+    ]
+  }
+}

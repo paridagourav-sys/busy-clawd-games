@@ -1,6 +1,7 @@
 import type { EngineInterface } from 'claude-code'
 
 import type { Everyone, Scope } from '../types'
+import { framed } from './framed'
 import { switchPlaces, usePlace } from './places'
 import type { Standing } from './places'
 import { boxAt, marked } from './playbill'
@@ -90,7 +91,7 @@ export const drawScopes = ({ Box, Button, Svg, Text }: Drawn, { isOn, flip, rows
   const tick = (key: string, label: string, name: string, is: boolean, press: () => Promise<void>) => (
     <Button key={key} plain label={is ? `${label}, ticked` : label} onPress={press}>
       <Box alignItems="center" columnGap={0.7}>
-        <Svg {...boxAt(is)} alt="" />
+        {framed({ Box, Svg }, boxAt(is))}
         <Text size="footnote" dimColor={!is}>
           {name}
         </Text>

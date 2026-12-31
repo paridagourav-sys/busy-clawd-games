@@ -1,0 +1,15 @@
+{
+  "name": "Sailor’s cap",
+  "hat": {
+    "down": 1,
+    "picture": [
+      "........rr........",
+      ".llllllrrrrlllll..",
+      "llwwwwwwwwwwwwwwl.",
+      "lwwwwwwwwwwwwwwww.",
+      "lwwwwwwwwwwwwwwww.",
+      "..nnnnnnnnnnnnnn..",
+      "..nnnnnnnnnnnnnn.."
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Pig’s ears",
+  "hat": {
+    "down": 2,
+    "picture": [
+      ".cccc..............cccc.",
+      "cccccc............cccccc",
+      "cCCCccc..........cccCCCc",
+      "ccCCcccc........ccccCCcc",
+      ".cCCccccccccccccccccCCc.",
+      ".ccccc............ccccc."
+    ],
+    "back": [
+      ".cccc..............cccc.",
+      "cccccc............cccccc",
+      "ccccccc..........ccccccc",
+      "cccccccc........cccccccc",
+      ".cccccccccccccccccccccc.",
+      ".ccccc............ccccc."
+    ]
+  }
+}

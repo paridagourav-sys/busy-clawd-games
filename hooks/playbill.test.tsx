@@ -176,7 +176,8 @@ for (const which of WINDOWS) {
     expect([which, await seen()]).toEqual([which, [...SIDES, 'kind-']])
     // What is unfolded stays so while another side is looked at.
     await go(ui, 'kind-letter', 'side-cosmetics')
-    expect([which, await seen()]).toEqual([which, [...SIDES, 'tab-', 'who-']])
+    // In a terminal there is only one kind of thing to wear, so there are no tabs.
+    expect([which, await seen()]).toEqual([which, [...SIDES, ...(which === 'terminal' ? [] : ['tab-']), 'who-']])
     await go(ui, 'side-settings')
     expect([which, await seen()]).toEqual([which, [...SIDES, 'movement-', 'more-company', 'more-idle', 'back-to-normal']])
     const marks = (await ui.findAll({ type: 'Button' })).slice(0, 3).map(labelOf)

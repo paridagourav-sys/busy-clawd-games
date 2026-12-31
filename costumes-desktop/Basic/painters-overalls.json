@@ -1,0 +1,22 @@
+{
+  "name": "Painter’s overalls",
+  "clothes": {
+    "sleeves": "w",
+    "picture": [
+      "wwwwwwwwxxxxxxxxwwwwwwwl",
+      "wwwwbbwwwwwwwwwwwwoooowl",
+      "wwwbbbbwwwwwwwwwwwoooowl",
+      "wwwbbbbwwwwwcccwwwwoowwl",
+      "wwwwwwwwwwwwcccwwwwwwwwl",
+      "llllllllllllllllllllllll"
+    ],
+    "back": [
+      "wwwwwwwwwwwwwwwwwwwwwwwl",
+      "wwwwwwwwwwwwwwwwwwwwwwwl",
+      "wwwwwwwwwwwwwwwwwwwwwwwl",
+      "wwwwwwwwwwwwwwwwwwwwwwwl",
+      "wwwwwwwwwwwwwwwwwwwwwwwl",
+      "llllllllllllllllllllllll"
+    ]
+  }
+}

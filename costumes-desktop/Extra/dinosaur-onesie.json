@@ -1,0 +1,51 @@
+{
+  "name": "Dinosaur onesie",
+  "clothes": {
+    "up": 14,
+    "sleeves": "G",
+    "picture": [
+      "....o......oo......o....",
+      "...ooo....oooo....ooo...",
+      "..ooooo..oooooo..ooooo..",
+      "...GGGGGGGGGGGGGGGGGG...",
+      "GGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGG..................GGG",
+      "GGG..................GGG",
+      "GGG..................GGG",
+      "GGG..................GGG",
+      "GGG..................GGG",
+      "GGG..................GGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGLLLLLLLLLLLLGGGGGG",
+      "GGGGLLLLLLLLLLLLLLLLGGGG",
+      "GGGGLLLLLLLLLLLLLLLLGGGG",
+      "GGGGLLLLLLLLLLLLLLLLGGGG",
+      "GGGGLLLLLLLLLLLLLLLLGGGG"
+    ],
+    "back": [
+      "....o......oo......o....",
+      "...ooo....oooo....ooo...",
+      "..ooooo..oooooo..ooooo..",
+      "...GGGGGGGGGGGGGGGGGG...",
+      "GGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGG"
+    ]
+  }
+}

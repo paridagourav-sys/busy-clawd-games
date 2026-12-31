@@ -1,0 +1,22 @@
+{
+  "name": "Graduation gown",
+  "clothes": {
+    "sleeves": "k",
+    "picture": [
+      "kkkkkoookxxxxxxkoookkkkk",
+      "kkkkkkoookxxxxkoookkkkkk",
+      "kkkkkkkoookxxkoookkkkkkk",
+      "kkkkkkkkoookkoookkkkkkkk",
+      "kkkkkkkkoookkoookkkkkkkk",
+      "kkkkkkkkoookkoookkkkkkkk"
+    ],
+    "back": [
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk"
+    ]
+  }
+}

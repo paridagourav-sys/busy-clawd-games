@@ -1,0 +1,26 @@
+{
+  "name": "Cap",
+  "hat": {
+    "down": 1,
+    "picture": [
+      "........uu..........",
+      ".....uuuuuuuu.......",
+      "...uuuuuuuuuuuu.....",
+      "..uuuuuuuuuwwwwu....",
+      "..uuuuuuuuuwwwwu....",
+      "..uuuuuuuuuuuuuu....",
+      "..uuuuuurrrrrrrrrrr.",
+      ".........rrrrrrrrrrr"
+    ],
+    "back": [
+      "........uu..........",
+      ".....uuuuuuuu.......",
+      "...uuuuuuuuuuuu.....",
+      "..uuuuuuuuuuuuuu....",
+      "..uuuuuuuuuuuuuu....",
+      "..uuuuuuuuuuuuuu....",
+      "..uuuuuurrrrrrrrrrr.",
+      ".........rrrrrrrrrrr"
+    ]
+  }
+}

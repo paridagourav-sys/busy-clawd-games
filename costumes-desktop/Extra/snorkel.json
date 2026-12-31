@@ -1,0 +1,25 @@
+{
+  "name": "Snorkel",
+  "accessory": {
+    "on": "eyes",
+    "down": -3,
+    "picture": [
+      "............................aa",
+      "............................aa",
+      "............................aa",
+      "............................aa",
+      "............................aa",
+      "............................aa",
+      "............................aa",
+      "...kkkkkkkkkkkkkkkkkkkkkkkk.aa",
+      "...kbbbbbbbbbbbbbbbbbbbbbbk.aa",
+      "...kbbbbbbbbbbbbbbbbbbbbbbk.aa",
+      "...kbbbbbbbbbbbbbbbbbbbbbbk.aa",
+      "...kbbbbbbbbbbbbbbbbbbbbbbk.aa",
+      "...kbbbbbbbbbbbbbbbbbbbbbbk.aa",
+      "...kbbbbbbbbbbbbbbbbbbbbbbk.aa",
+      "...kkkkkkkkkkkkkkkkkkkkkkkk.aa",
+      "........................aaaaaa"
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Garden",
+  "team": {
+    "him": {
+      "hat": "Straw hat",
+      "clothes": "Striped apron",
+      "accessory": "Little bird"
+    },
+    "minis": [
+      {
+        "hat": "Flower",
+        "accessory": "Rosy cheeks"
+      },
+      {
+        "hat": "Sprout",
+        "clothes": "Strawberry"
+      },
+      {
+        "hat": "Mushroom"
+      },
+      {
+        "hat": "Antennae",
+        "clothes": "Bee",
+        "accessory": "Angel wings"
+      },
+      {
+        "hat": "Sprout",
+        "clothes": "Cardboard box"
+      }
+    ]
+  }
+}

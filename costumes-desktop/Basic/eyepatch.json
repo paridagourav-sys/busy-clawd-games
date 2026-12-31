@@ -1,0 +1,14 @@
+{
+  "name": "Eyepatch",
+  "accessory": {
+    "on": "eyes",
+    "picture": [
+      "iiiiiiii..............",
+      "iiiiiiii..............",
+      "iiiiiiii..............",
+      "iiiiiiii..............",
+      ".iiiiii...............",
+      "..iiii................"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Chef’s jacket",
+  "clothes": {
+    "sleeves": "w",
+    "picture": [
+      "wwwwwwppppppppppppwwwwwl",
+      "wwwwwwwwwwwwwwwwwlwwwwwl",
+      "wwwwwwwwkwwwwwwkwlwwwwwl",
+      "wwwwwwwwwwwwwwwwwlwwwwwl",
+      "wwwwwwwwkwwwwwwkwlwwwwwl",
+      "llllllllllllllllllllllll"
+    ],
+    "back": [
+      "wwwwwwwwwwwwwwwwwwwwwwwl",
+      "wwwwwwwwwwwwwwwwwwwwwwwl",
+      "wwwwwwwwwwwwwwwwwwwwwwwl",
+      "wwwwwwwwwwwwwwwwwwwwwwwl",
+      "wwwwwwwwwwwwwwwwwwwwwwwl",
+      "llllllllllllllllllllllll"
+    ]
+  }
+}

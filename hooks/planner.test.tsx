@@ -61,7 +61,7 @@ const the = async (ui: Ui, start: string, which = 0): Promise<string> => (await 
 const chosen = async (ui: Ui): Promise<string[]> => (await ui.findAll({ type: 'Button' })).map(labelOf).flatMap(label => (/^(.*)(?:, chosen| \(on\))$/.exec(label)?.[1] ?? []))
 const crew = (id: string): Everyone => ({ him: CREWS[id]?.him ?? {}, minis: CREWS[id]?.minis ?? NOBODY.minis })
 const entriesIn = (store: Map<string, unknown>) => timetableFrom(store.get('schedule')).entries
-const SURFACES = ['desktop', 'terminal', 'vscode'] as const
+const SURFACES = ['desktop', 'vscode'] as const
 /** On a Sunday, at three in the afternoon. */
 const SUNDAY = at(2026, 12, 27, 15)
 
@@ -310,7 +310,7 @@ test('all of it can be drawn on every surface at any width, with a key and a nam
     ['desktop', 67],
     ['desktop', 39],
     ['desktop', 12],
-    ['terminal', 67],
+    ['vscode', 67],
     ['vscode', 40],
     ['mobile', 30],
   ] as const) {

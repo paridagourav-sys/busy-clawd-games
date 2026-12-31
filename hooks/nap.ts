@@ -1,6 +1,7 @@
+import { ACROSS, DOWN, signed } from './cells'
 import { isIn } from './idles'
 import { FALLS } from './held'
-import { CLAY, dressed, ease, eyes, GRAY, HAND, hand, HEIGHT, INK, paint, PALE, PAPER, put, r, stub, times, WIDTH, within } from './pixels'
+import { CLAY, dressed, ease, eyes, GRAY, HAND, hand, HEIGHT, INK, paint, PALE, PAPER, put, r, settled, STEP, stub, times, WIDTH, within } from './pixels'
 import type { Look } from './pixels'
 import { clock, QUIET } from './spent'
 import type { Clock, Moment } from './spent'
@@ -26,16 +27,19 @@ const REPEATS = 3
 const WAITS = 5
 /** How long a full page takes to make way for the next. */
 const TURNS = 3.5
+/** The same two in a terminal, where he types more slowly, so that one line after another can be seen filling up. */
+const [REPEATS_THERE, TURNS_THERE] = [1, 5] as const
 /** `letters` are on the page he is at, which has come `turned` of the way up under the last one, from 0 to 1. */
 type Typed = { letters: number; turned: number }
 /** What there is on the page `t` after his face came down on the key, if `most` go on one. Before that it is empty. */
-const typedAt = (t: number, most: number): Typed => {
+const typedAt = (t: number, most: number, isInTerminal: boolean): Typed => {
   if (t < WAITS) return { letters: t < 0 ? 0 : 1, turned: 1 }
   // From then on page after page fills up, and slides away for the next.
-  const fills = most / REPEATS
-  const p = (t - WAITS) % (fills + TURNS)
+  const [repeats, turns] = isInTerminal ? [REPEATS_THERE, TURNS_THERE] : [REPEATS, TURNS]
+  const fills = most / repeats
+  const p = (t - WAITS) % (fills + turns)
 
-  return p < fills ? { letters: Math.min(most, 1 + Math.floor(p * REPEATS + 0.001)), turned: 1 } : { letters: 0, turned: (p - fills) / TURNS }
+  return p < fills ? { letters: Math.min(most, 1 + Math.floor(p * repeats + 0.001)), turned: 1 } : { letters: 0, turned: (p - fills) / turns }
 }
 /** Before he is down on the key, and a moment in the middle of a page, for a picture that never moves and for one that begins there. */
 export const BEFORE_KEY = -25
@@ -43,13 +47,14 @@ export const STILL_PAGE = 8
 
 /** How far one letter is from the next, both ways. */
 const PITCH = 5
-/** How many go on a line, and how many lines on a page, on a screen of that size. */
-const roomOn = (w: number, h: number): readonly [across: number, down: number] => [Math.floor((w - 2) / PITCH), Math.floor((h - 2) / PITCH)]
+/** How many go on a line, and how many lines on a page, on a screen of that size. In a terminal each is a character, with one free at either end of a line. */
+const roomOn = (w: number, h: number, isInTerminal: boolean): readonly [across: number, down: number] =>
+  isInTerminal ? [Math.floor(w / ACROSS) - 2, Math.floor(h / DOWN)] : [Math.floor((w - 2) / PITCH), Math.floor((h - 2) / PITCH)]
 /** Whether there is a line on his page at least, and it doesn't slide just now: something to look at once he is awake. */
-export const isWritten = (t: number, [, , w, h]: readonly [number, number, number, number]): boolean => {
-  const [across, down] = roomOn(w, h)
+export const isWritten = (t: number, [, , w, h]: readonly [number, number, number, number], isInTerminal = false): boolean => {
+  const [across, down] = roomOn(w, h, isInTerminal)
 
-  return typedAt(t, across * down).letters >= across
+  return typedAt(t, across * down, isInTerminal).letters >= across
 }
 /**
  * So many letters z in lines of `across`, from `x` and `y`. Drawn one by one each takes four pieces, and a whole page more than
@@ -71,19 +76,27 @@ const letters = (x: number, y: number, across: number, many: number): void => {
   times(Math.min(across, many) - 1, i => put(x + i * PITCH + 4, y, 1, deep(i + 1), PAPER))
   times(many, i => put(x + (i % across) * PITCH + 2, y + Math.floor(i / across) * PITCH + 1, 1, 1, INK))
 }
-/** The same where there is no room for any that small: six large ones to a page, or, with even less, only three lines that get longer. `full` is how full it is, from 0 to 1. */
-const COARSE = ['####', '..#.', '.#..', '####'] as const
-const coarseLetters = (x: number, y: number, full: number): void => {
-  if (paint.isCoarsest) return times(Math.ceil(full * 3), j => r(x, y + j * 8, Math.min(28, (full * 3 - j) * 30), 4, INK))
-  times(Math.ceil(full * 6), i => COARSE.forEach((row, j) => r(x + (i % 3) * 10 + row.indexOf('#') * 2, y + Math.floor(i / 3) * 10 + j * 2, (row.lastIndexOf('#') - row.indexOf('#') + 1) * 2, 2, INK)))
+/** The same in a terminal, which has letters of its own. So they are all on whole characters, and a full page goes up a line at a time. */
+const realLetters = (x: number, y: number, across: number, down: number, { letters: typed, turned }: Typed, isWaiting: boolean): void => {
+  const [left, top] = [(Math.ceil(x / ACROSS) + 1) * ACROSS, Math.ceil(y / DOWN) * DOWN]
+  const type = (i: number, row: number, sign: string): void => put(left + (i % across) * ACROSS, top + row * DOWN, ACROSS, DOWN, signed(INK, sign))
+  const gone = turned < 1 ? Math.floor(turned * (down + 1)) : 0
+  times(turned < 1 ? across * down : typed, i => {
+    const row = Math.floor(i / across) - gone
+    if (row >= 0) type(i, row, 'z')
+  })
+  if (turned === 1 && typed < across * down && !isWaiting) type(typed, Math.floor(typed / across), '│')
 }
 /** The page on his screen, which fills with the letter his face is on. Once it is full it slides up, and an empty one follows. */
 export const zeds = (x: number, y: number, w: number, h: number, t: number): void => {
-  const [across, down] = roomOn(w, h)
+  const [across, down] = roomOn(w, h, paint.isCoarse)
   const most = across * down
-  const { letters: typed, turned } = typedAt(t, most)
+  const page = typedAt(t, most, paint.isCoarse)
+  const { letters: typed, turned } = page
+  // The cursor blinks until there is something to do.
+  const isWaiting = t < 0 && Math.floor((t - BEFORE_KEY) / 5) % 2 === 1
   r(x, y, w, h, PAPER)
-  if (paint.isCoarse) return coarseLetters(x + 2, y + (paint.isCoarsest ? 4 : 2), typed / most)
+  if (paint.isCoarse) return realLetters(x, y, across, down, page, isWaiting)
   // Two pixels of desk between one page and the next.
   const gone = Math.round((h + 2) * ease(turned, 0, 1))
   within(x, y, x + w, y + h, () => {
@@ -93,8 +106,7 @@ export const zeds = (x: number, y: number, w: number, h: number, t: number): voi
     }
     const top = turned < 1 ? y + h + 2 - gone : y
     if (typed > 0) letters(x + 2, top + 2, across, typed)
-    // The cursor blinks until there is something to do.
-    if (typed < most && (t >= 0 || Math.floor((t - BEFORE_KEY) / 5) % 2 === 0)) r(x + 2 + (typed % across) * PITCH, top + 2 + Math.floor(typed / across) * PITCH, 1, 4, INK)
+    if (typed < most && !isWaiting) r(x + 2 + (typed % across) * PITCH, top + 2 + Math.floor(typed / across) * PITCH, 1, 4, INK)
   })
 }
 
@@ -116,11 +128,12 @@ export const WAKES_ON_BOX = QUIET + 20
 /** If there is still none, he is only up for as long as it takes to look at the clock, and lies down again. */
 export const LOOKS_AGAIN = QUIET + 18
 
-/** How far down he is, from 0 to 1, and a little further as he lands. */
+/** How far down he is, from 0 to 1, and a little further as he lands. In a terminal he goes by half a character, so there he has to nod further for it to be seen. */
 const downAt = (t: number): number => {
+  const nod = paint.isCoarse ? 0.5 : 0.22
   if (t < NODS) return 0
-  if (t < JERKS) return 0.22 * ease(t, NODS, JERKS)
-  if (t < IS_AWAKE) return 0.22 * (1 - ease(t, JERKS, IS_AWAKE))
+  if (t < JERKS) return nod * ease(t, NODS, JERKS)
+  if (t < IS_AWAKE) return nod * (1 - ease(t, JERKS, IS_AWAKE))
   if (t < DROPS) return -0.06 * bump(t, BREATHES, DROPS)
   if (t < HITS) return ((t - DROPS) / (HITS - DROPS)) ** 2
 
@@ -139,7 +152,7 @@ const COLLAR = 10
 const lies = (x: number, ground: number, w: number): Box => [x, ground - HEAD, w, HEAD]
 /**
  * Where he falls asleep: his body as he sits or stands there, `up`, and as he lies, `down`, which is always the same box; how
- * far his left eye is from its left side at first, and how far apart they are; the top of what he lies on; how far his eyes
+ * far his left eye is from its left side at first, how far apart they are, and how far that one is from it as he sleeps; the top of what he lies on; how far his eyes
  * slip over toward the keys, and how much his top leaves bare on the other side. `behind` draws his arms, legs and hands that
  * his body and the keys go over, and `over` what goes over them. A `lid` hides whatever of him is below its top, and `perch`
  * is where his arm lies once that is in front, for whatever stands on it.
@@ -147,7 +160,7 @@ const lies = (x: number, ground: number, w: number): Box => [x, ground - HEAD, w
 export type Bed = {
   up: Box
   down: Box
-  face: readonly [across: number, gap: number]
+  face: readonly [across: number, gap: number, asleep?: number]
   line: number
   /** Where the clock stands: beside him, or on his other side if there is only room there. */
   clock: number
@@ -169,14 +182,14 @@ const leftArm = (p: number, [x]: Box, up: number, down: number): void => stub(x 
 const rightArm = (p: number, [x, , w]: Box, up: number, down: number): void => stub(x + w - at(1, 0, p), at(up, down, Math.max(0, p)), true)
 /**
  * The right one flops out over the keys with its hand, which was `far` from him and `high`. It reaches further than an arm is
- * long, so there are two of it, one just past the other. Drawn coarsely its hand would be lost in front of the screen.
+ * long, so there are two of it, one just past the other.
  */
 const reaches = (p: number, [x, , w]: Box, up: number, down: number, far: number, high: number): void => {
   const y = at(up, down, p)
   stub(x + w - 1, y, true)
   if (Math.round(2 * p) > 0) stub(x + w - 1 + Math.round(2 * p), y, true)
   if (p < FLOPS) hand(x + w + at(far, 5, p), at(high, down, p))
-  else if (!paint.isCoarse) r(x + w + at(far, 5, p), y, 4, 3, HAND)
+  else r(x + w + at(far, 5, p), y, 4, 3, HAND)
 }
 /** His legs fold up under him as he comes down to what he stands on. */
 const legsTo = ([x, y, , h]: Box, ground: number): void => {
@@ -213,7 +226,7 @@ export const onGiant = (isRight: boolean): Bed => ({
     rightArm(p, box, 28, 36)
   },
 })
-export const ON_BIG: Bed = {
+const ON_BIG: Bed = {
   up: [12, 23, 24, 20],
   down: lies(14, 42, 28),
   face: [7, 12],
@@ -229,13 +242,31 @@ export const ON_BIG: Bed = {
   over: (p, [x, , w]) => {
     if (p < FLOPS) return [x - 4, x + w].forEach(q => hand(q, at(36, 39, p)))
     // Both lie on the keys in front of him, and each is longer than an arm out to the side.
-    const y = paint.isCoarse ? 38 : 40
-    within(0, 0, 60, y + 3, () => [0, 2].forEach(q => {
-      stub(x - 5 + q, y)
-      stub(x + w - 2 + q, y, true)
+    within(0, 0, 60, 43, () => [0, 2].forEach(q => {
+      stub(x - 5 + q, 40)
+      stub(x + w - 2 + q, 40, true)
     }))
   },
 }
+/**
+ * In a terminal this is the only place where he sleeps. He keeps his whole width there, as he goes down behind the keys by two halves of a
+ * character, and both his hands drop onto them. They have a color of their own: with his arms beside him he was one large lump.
+ */
+const BIG_IN_TERMINAL: Bed = {
+  up: [12, 23, 24, 20],
+  down: [12, 32, 24, 12],
+  face: [7, 12, 5],
+  line: 42,
+  clock: 58,
+  drops: 3,
+  behind: p => {
+    if (p >= FLOPS) return
+    stub(8, 32)
+    stub(35, 32, true)
+  },
+  over: p => [8, 36].forEach(x => hand(x, p < FLOPS ? 36 : 40)),
+}
+export const onBig = (): Bed => (paint.isCoarse ? BIG_IN_TERMINAL : ON_BIG)
 export const ON_SMALL: Bed = {
   up: [10, 28, 24, 18],
   down: lies(17, 47, 27),
@@ -247,8 +278,7 @@ export const ON_SMALL: Bed = {
   side: 3,
   lean: 2,
   behind: (p, box) => {
-    // Drawn coarsely there are too many colors down there already.
-    if (!paint.isCoarse) [2, 17].forEach(q => r(box[0] + q - 4 * Math.max(0, p), 46, 5, 2, HAND))
+    ;[2, 17].forEach(q => r(box[0] + q - 4 * Math.max(0, p), 46, 5, 2, HAND))
     leftArm(p, box, 36, 44)
     reaches(p, box, 36, 41, 2, 37)
   },
@@ -329,7 +359,7 @@ type Around = { behind: () => void; front: () => void; edge: number }
  * Him asleep there, or on his way down or up again. Nothing of him but his eyes, his arms and his legs moves in that box. What
  * he wears goes behind the screen, if it reaches that far, and never over it.
  */
-const sleeps = ({ up, down, face: [across, gap], line, floor = line, side = 0, lean = 0, lid, perch, drops, behind, over }: Bed, around: Around, moment: Moment, hasKey: boolean): void => {
+const sleeps = ({ up, down, face: [across, gap, asleep = gap === 12 ? 7 : across + 1], line, floor = line, side = 0, lean = 0, lid, perch, drops, behind, over }: Bed, around: Around, moment: Moment, hasKey: boolean): void => {
   const { t, rung, leaving = 0 } = moment
   const isWaking = rung !== undefined
   const p = downAt(t) * stillDown(moment)
@@ -340,24 +370,30 @@ const sleeps = ({ up, down, face: [across, gap], line, floor = line, side = 0, l
   const q = Math.max(0, downAt(t - 0.7) * stillDown({ ...moment, rung: Math.max(0, (rung ?? 0) - 0.7) }))
   const breath = t > LIES && !isWaking && leaving === 0 ? Math.round((1 - Math.cos(((t - LIES) / BREATH) * Math.PI * 2)) / 2) : 0
   const [x, y, w, h] = [0, 1, 2, 3].map(i => at(up[i] ?? 0, down[i] ?? 0, p)) as unknown as Box
-  const him = (from: number, to: number): void => within(from, -HEIGHT, to, lid ?? HEIGHT, () => lying([x, y - breath, w, h + breath], p > FLOPS ? lean : 0, p))
+  // In a terminal he goes by half a character here as well, which leaves no room for a breath.
+  const top = paint.isCoarse ? settled(x, y)[1] : y - breath
+  const him = (from: number, to: number): void => within(from, -HEIGHT, to, lid ?? HEIGHT, () => lying([x, top, w, h + y - top], p > FLOPS ? lean : 0, p))
   him(Math.max(x + w, around.edge), 2 * WIDTH)
   around.behind()
   behind(p, [x, y, w, h])
   Object.assign(paint, { lid: p >= FLOPS ? (perch ?? lid) : lid, isAside: lid !== undefined })
   him(-WIDTH, around.edge)
   Object.assign(paint, { lid: undefined, isAside: false })
-  paint.head = [x, y]
+  Object.assign(paint, { head: [x, paint.isCoarse ? top : y], moved: [0, 0] })
   // Awake again he looks at what he wrote, and blinks at it.
   const isAwake = (rung ?? 0) >= IS_UP - 2
   const look: Look = leaving > 0.6 ? 'open' : isAwake ? (isIn(rung ?? 0, LOOKS + 5, LOOKS + 7) ? 'shut' : 'open') : isShutAt(t) ? 'shut' : 'open'
-  // They come to lie right over the keys, unless there is something on his face that has to fit in between. Drawn coarsely
+  // They come to lie right over the keys, unless there is something on his face that has to fit in between. In a terminal
   // they stay out of the characters that the keys are in, which have two colors already.
   const rests = Math.max(down[1] + 1, line - Math.max(5, dressed.beard ?? 0))
-  const [from, to] = [up[1] + 4, hasKey && paint.isCoarse ? Math.min(35, rests) : rests]
-  const eye = x + Math.floor((w - 24) / 2) + at(across, gap === 12 ? 7 : across + 1, q) + Math.round((paint.isCoarse ? Math.min(1, side) : side) * q) + (hasKey && isIn(rung ?? 0, LOOKS, LOOKED) ? 2 : 0)
-  eyes(eye, at(from, to, q), look, gap)
-  if (hasKey && isWaking && leaving === 0) stuckKey(eye + gap - 3, at(from, to, q) + 5, rung, floor)
+  const [from, to] = [up[1] + 4, hasKey && paint.isCoarse ? Math.min(36, rests) : rests]
+  // There they are always half a character under the top of his head at least, or what he wears would be over them.
+  const high = Math.max(paint.isCoarse ? top + STEP : 0, at(from, to, q))
+  // A shut eye is a whole character wide there, so it is where he sleeps with it at once, or it would be on the edge of his face on the way.
+  const slips = paint.isCoarse && look === 'shut' && !isAwake ? 1 : q
+  const eye = x + Math.floor((w - 24) / 2) + at(across, asleep, slips) + Math.round(side * q) + (hasKey && isIn(rung ?? 0, LOOKS, LOOKED) ? 2 : 0)
+  eyes(eye, high, look, gap)
+  if (hasKey && isWaking && leaving === 0) stuckKey(eye + gap - 3, high + 5, rung, floor)
   paint.wider = 0
   around.front()
   over?.(p, [x, y, w, h])
@@ -370,7 +406,7 @@ export type Desk = { behind: (screen: (x: number, y: number, w: number, h: numbe
 export const napping = (bed: Bed, desk: Desk, glass: number, screen: (x: number, y: number, w: number, h: number) => void, moment: Moment, shown?: Clock): void => {
   const behind = (): void => {
     desk.behind(screen)
-    if (shown !== undefined) clock(shown, bed.clock)
+    if (shown !== undefined) clock(shown, paint.isCoarse ? undefined : bed.clock)
   }
   sleeps(bed, { behind, front: desk.keys, edge: glass - 2 }, moment, true)
 }

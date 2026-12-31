@@ -1,0 +1,16 @@
+{
+  "name": "Gold medal",
+  "accessory": {
+    "on": "neck",
+    "picture": [
+      "uuu....uuu",
+      ".uuu..uuu.",
+      "..uuuuuu..",
+      "..oooooo..",
+      ".ooOOOOoo.",
+      ".oOoooOoo.",
+      ".ooOOOOoo.",
+      "..oooooo.."
+    ]
+  }
+}

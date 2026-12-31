@@ -1,0 +1,21 @@
+{
+  "name": "Cardboard box",
+  "clothes": {
+    "picture": [
+      "hhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+      "tttttttttttthhhhtttttttttttt",
+      "tttttttttttthhhhtttttttttttt",
+      "tttttttttttthhhhtttttttttttt",
+      "tttttttttttthhhhtttttttttttt",
+      "tttttttttttthhhhtttttttttttt"
+    ],
+    "back": [
+      "hhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+      "tttttttttttthhhhtttttttttttt",
+      "tttttttttttthhhhtttttttttttt",
+      "tttttttttttthhhhtttttttttttt",
+      "tttttttttttthhhhtttttttttttt",
+      "tttttttttttthhhhtttttttttttt"
+    ]
+  }
+}

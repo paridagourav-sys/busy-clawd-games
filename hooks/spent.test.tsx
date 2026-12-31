@@ -2,7 +2,9 @@ import { expect } from 'claude-code/testing'
 
 import type { Doing, Everyone, Look as Outfit, Spent } from '../types'
 import { STILL_BAR } from './bar'
-import { cells } from './cells'
+import { CAPS } from './caps'
+import { cells, STYLES } from './cells'
+import type { Style } from './cells'
 import { greet, press, step } from './clicks'
 import { begin, betweenOf, dropOf, FRAMES_PER_TICK, hear, idleOf, isMoving, isTypingAway, move, stillOf, stillTimeOf, tick, timeOf } from './motion'
 import type { Live } from './motion'
@@ -362,24 +364,107 @@ test('a hat stays on his head all the way down and up again, all of it, but for 
 
 // ---- In a terminal ----
 
-test('in a terminal they read in both styles: a page, a clock without digits, and he', () => {
-  for (const style of ['blocks', 'quarters'] as const) {
+/** Draws as he is drawn in a terminal, in each style, and puts it back for whoever is next. */
+const inTerminal = (draw: (style: Style) => void): void =>
+  STYLES.forEach(style => {
     Object.assign(paint, { isCoarse: true, isCoarsest: style === 'quarters' })
     try {
-      for (const [scene, computer] of [...ALL.map(computer => ['nap', computer] as const), ['flop', 0] as const]) {
-        const picture = (letters: number, up: number): Part[] => frame(scene, 79, computer, { act: 'zeds', t: letters }, undefined, 0, undefined, false, { clock: { text: '20:38', gone: 0.5, up } })
-        const text = (parts: readonly Part[]): string => JSON.stringify(cells(parts, 0, style))
-        const parts = picture(STILL_PAGE, 1)
-        expect([style, scene, computer, isInside(parts), parts.length <= 60, parts.some(([, , w, , color]) => color === PALE && w === 1)]).toEqual([style, scene, computer, true, true, false])
-        // There is a difference to be seen between a page with something on it and one without, and with a clock and without one.
-        if (scene === 'nap') expect(text(picture(STILL_PAGE, 1)) === text(picture(-1, 1))).toBe(false)
-        expect(text(picture(STILL_PAGE, 1)) === text(picture(STILL_PAGE, 0))).toBe(false)
-        expect([style, scene, computer, cells(parts, 0, style).flat().some(({ color, backgroundColor }) => color === CLAY || backgroundColor === CLAY)]).toEqual([style, scene, computer, true])
-      }
+      draw(style)
     } finally {
       Object.assign(paint, { isCoarse: false, isCoarsest: false })
     }
-  }
+  })
+/** Every character by itself, row by row: what it is, and its colors. */
+type Character = { one: string; color?: string | undefined; back?: string | undefined }
+const charactersOf = (parts: readonly Part[], style: Style): Character[][] => cells(parts, 0, style).map(row => row.flatMap(({ text, color, backgroundColor: back }) => [...text].map(one => ({ one, color, back }))))
+const isHis = ({ one, color, back }: Character): boolean => (one !== ' ' && color === CLAY) || back === CLAY
+/** What is written on his page, which has three lines, from the first character of his screen to the last. */
+const pageOf = (rows: readonly Character[][]): string[] => [1, 2, 3].map(row => (rows[row] ?? []).slice(15, 23).map(({ one }) => one).join(''))
+/** One frame of him asleep there, with his page and his hourglass at any moment. */
+const asleep = (t: number, page: number, gone = 0.5, outfit: Outfit = {}): Part[] => frame('nap', t, BIG, { act: 'zeds', t: page }, undefined, 0, undefined, false, { outfit, clock: { text: '20:38', gone, up: 1 } })
+const CAPPED: readonly Outfit[] = [{}, ...Object.keys(CAPS).map(hat => ({ hat }))]
+
+test('in a terminal he keeps his whole width as he falls asleep, and his eyes and his hat are there in every frame', () => {
+  inTerminal(style => {
+    for (const outfit of CAPPED) {
+      const seen: string[] = []
+      for (let t = 0; t < 60; t += 1 / 3) {
+        const parts = asleep(t, -25, 0.5, outfit)
+        const rows = charactersOf(parts, style)
+        const bare = rows.map(row => row.slice(5, 14))
+        const lids = bare.flat().filter(one => /[━▂]/.test(one.one) && isHis(one)).length
+        const open = parts.filter(([, , w, h, color]) => w === 2 && h === 4 && color === INK).length
+        expect([outfit.hat, t, isInside(parts), style === 'quarters' ? lids + open : 2]).toEqual([outfit.hat, t, true, 2])
+        const box = parts.findLast(([, , w, , color]) => w === 24 && color === CLAY)
+        expect([outfit.hat, t, box?.[0], box?.[2]]).toEqual([outfit.hat, t, LEFT + 12, 24])
+        // Whatever he wears is always all there.
+        const worn = cells(parts, 0, style).flat().filter(({ color }) => /[A-F]/.test(color ?? '')).map(({ text, color }) => `${text}${color}`).join()
+        seen.push(worn)
+      }
+      if (style === 'quarters') expect([outfit.hat, new Set(seen).size <= 2]).toEqual([outfit.hat, true])
+    }
+  })
+})
+
+test('in a terminal he sleeps with a hand on the keys at either side, his eyes shut in the middle of him, and nothing else of him in front of them', () => {
+  inTerminal(style => {
+    const rows = charactersOf(asleep(79, STILL_PAGE), style)
+    const last = rows[5] ?? []
+    const top = last.slice(4, 14).map(({ color, back }) => [CLAY, HAND].find(one => one === color || one === back))
+    expect(top).toEqual([undefined, HAND, ...Array.from({ length: 6 }, () => CLAY), HAND, undefined])
+    // Ten keys, each another color than the one beside it.
+    const keys = last.slice(4, 14).map(({ color, back }) => [color, back].find(one => one === PALE || one === GRAY))
+    expect(keys).toEqual(Array.from({ length: 10 }, (_, i) => (i % 2 === 0 ? PALE : GRAY)))
+    if (style === 'quarters') expect((rows[4] ?? []).slice(6, 12).map(({ one }) => one).join('')).toBe(' ▂  ▂ ')
+  })
+})
+
+test('in a terminal real letters fill his page line by line, and then it goes up a line at a time and another one follows', () => {
+  inTerminal(style => {
+    const pages: string[] = []
+    for (let t = 0; t < 60; t += 1 / 3) {
+      const page = pageOf(charactersOf(asleep(79, t), style)).join('/')
+      if (page !== pages.at(-1)) pages.push(page)
+    }
+    const line = (many: number): string => ` ${'z'.repeat(many)}${many < 6 ? '│' : ' '}${' '.repeat(Math.max(0, 5 - many))} `
+    const [full, empty] = [' zzzzzz ', ' '.repeat(8)]
+    const filling = Array.from({ length: 17 }, (_, i) => Array.from({ length: 3 }, (_, j) => (j < Math.floor((i + 1) / 6) ? full : j === Math.floor((i + 1) / 6) ? line((i + 1) % 6) : empty)).join('/'))
+    const round = [...filling, [full, full, full].join('/'), [full, full, empty].join('/'), [full, empty, empty].join('/'), [empty, empty, empty].join('/')]
+    expect(pages.slice(0, 2 * round.length)).toEqual([...round, ...round])
+  })
+})
+
+test('in a terminal the wait is an hourglass, clear of him and of his screen, whose sand runs down', () => {
+  inTerminal(style => {
+    const sand = [0, 0.25, 0.5, 0.75, 0.99, 1].map(gone => {
+      const rows = charactersOf(asleep(79, STILL_PAGE, gone), style)
+      // The character next to it is empty all the way down.
+      expect(rows.map(row => row[3]).every(one => one?.one === ' ' && one.back === undefined)).toBe(true)
+      const isGold = (row: number): boolean => (rows[row] ?? []).slice(0, 3).some(({ color, back }) => color === GOLD || back === GOLD)
+      return [3, 5].map(isGold)
+    })
+    expect(sand).toEqual([[true, false], [true, true], [true, true], [true, true], [true, true], [false, true]])
+    const looks = [0, 0.25, 0.5, 0.75, 1].map(gone => JSON.stringify(charactersOf(asleep(79, STILL_PAGE, gone), style).map(row => row.slice(0, 3))))
+    expect(new Set(looks).size).toBe(5)
+  })
+})
+
+test('in a terminal he gets up to a page with a line of letters on it, whenever there is usage again, and it stays until he has seen it', () => {
+  inTerminal(style => {
+    for (let when = 0; when < 75; when += 7) {
+      const { live, tell, play, set } = film(out())
+      live.isInTerminal = true
+      play(60 + when)
+      set(UNTIL)
+      tell(doing('idle'))
+      const pages = new Set<string>()
+      play(200, parts => {
+        if (live.scene === 'nap' && live.rung !== undefined && live.rung >= 20 && live.rung < 40) pages.add(pageOf(charactersOf(parts, style)).join('/'))
+      })
+      const [page = ''] = pages
+      expect([when, pages.size, page.startsWith(' zzzzzz ')]).toEqual([when, 1, true])
+    }
+  })
 })
 
 test('nothing is over the eyes of the two at the bar while they only sit there', () => {

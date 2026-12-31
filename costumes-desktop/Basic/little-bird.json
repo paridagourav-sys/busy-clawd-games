@@ -1,0 +1,14 @@
+{
+  "name": "Little bird",
+  "accessory": {
+    "on": "hand",
+    "picture": [
+      ".bbb...",
+      "bibbb..",
+      "aabbbb.",
+      "lbwbbbb",
+      "lwwbbbb",
+      ".lwbb.b"
+    ]
+  }
+}

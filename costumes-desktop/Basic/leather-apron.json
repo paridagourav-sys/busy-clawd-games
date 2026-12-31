@@ -1,0 +1,22 @@
+{
+  "name": "Leather apron",
+  "clothes": {
+    "sleeves": "w",
+    "picture": [
+      "wwwwwddwwxxxxxxwwddwwwwl",
+      "wwwwwddwwwwwwwwwwddwwwwl",
+      "wwwwTTTTTTTTTTTTTTTTwwwl",
+      "wwwwTTTTTddddddTTTTTwwwl",
+      "wwwwTTTTTddddddTTTTTwwwl",
+      "llllTTTTTTTTTTTTTTTTllll"
+    ],
+    "back": [
+      "wwwwwwwwwwwwwwwwwwwwwwwl",
+      "wwwwwwwwwwwwwwwwwwwwwwwl",
+      "wwwwwwwwddwwwwddwwwwwwwl",
+      "dddddddddddddddddddddddd",
+      "wwwwwwwwdddwwdddwwwwwwwl",
+      "llllllllllllllllllllllll"
+    ]
+  }
+}

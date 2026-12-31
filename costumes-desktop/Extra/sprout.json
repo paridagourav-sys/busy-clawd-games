@@ -1,0 +1,15 @@
+{
+  "name": "Sprout",
+  "hat": {
+    "down": 1,
+    "picture": [
+      ".GGG....GGG.",
+      "GGGGG..GGGGG",
+      ".GGGGggGGGG.",
+      "...GGggGG...",
+      ".....gg.....",
+      ".....gg.....",
+      ".....gg....."
+    ]
+  }
+}

@@ -34,7 +34,7 @@ export type Trials = {
   /** How far the plan has got that he had in front of him last. He goes on with it whenever he comes back to it. */
   plan: number
 }
-const isOn = (live: Live, id: Trial): boolean => isTrying(id, live.chosen)
+const isOn = (live: Live, id: Trial): boolean => isTrying(id, live.chosen, live.isInTerminal)
 
 // ---- The pile ----
 

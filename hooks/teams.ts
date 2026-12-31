@@ -1,4 +1,5 @@
 import type { Look } from '../types'
+import { characterOf, hisCharacterOf } from './characters'
 import { CREWS } from './crews'
 import type { Crew } from './crews'
 import { isOwn, ownId, packOf } from './format'
@@ -10,6 +11,7 @@ import { WARDROBE } from './wardrobe'
  * the built-in ones, and so they are picked, kept and scheduled like those. The things have to hang there before a team is put together.
  */
 const SLOTS = ['hat', 'clothes', 'accessory'] as const
+const [HE, NO_HIM, NO_MINI] = ['he', 'is a character for the place of a mini and not for his: that takes “clawd” in its file', 'is a character for his place and not for that of a mini: that takes “animations” in its file'] as const
 type Slot = (typeof SLOTS)[number]
 
 /** A costume by the name of its file: one from the same pack, unless the name of another stands before it, as in `space/robot`. */
@@ -29,9 +31,10 @@ const thingBy = (slot: Slot, name: string, pack: string): string | undefined => 
 }
 const CALLED: Readonly<Record<Slot, string>> = { hat: 'no hat', clothes: 'no clothes', accessory: 'no accessory' }
 /** What someone in a team has on, and what of it isn't there. */
-const lookFor = (member: Member, pack: string): { look: Look; missing: string[] } => {
+const lookFor = (member: Member, pack: string, isHim: boolean): { look: Look; missing: string[] } => {
   if (typeof member === 'string') {
     const id = fileOf(member, pack)
+    if (Object.hasOwn(WARDROBE.character, id)) return (isHim ? hisCharacterOf : characterOf)({ character: id }) === undefined ? { look: {}, missing: [`“${member}” ${isHim ? NO_HIM : NO_MINI}`] } : { look: { character: id }, missing: [] }
     const slots = SLOTS.filter(slot => Object.hasOwn(WARDROBE[slot], id))
 
     return { look: Object.fromEntries(slots.map(slot => [slot, id])), missing: slots.length > 0 ? [] : [`there is no costume “${member}”`] }
@@ -50,11 +53,11 @@ export const gather = (teams: Readonly<Record<string, Team>>): { teams: Readonly
   const missing: { id: string; says: string }[] = []
   const all = Object.entries(teams).map(([id, { name, him, minis }]): [string, Crew] => {
     const dress = (member: Member, who: string): Look => {
-      const { look, missing: its } = lookFor(member, packOf(id) ?? '')
+      const { look, missing: its } = lookFor(member, packOf(id) ?? '', who === HE)
       its.forEach(says => missing.push({ id, says: `${says}, so ${who} ${Object.keys(look).length === 0 ? 'has nothing on' : 'goes without'}` }))
       return look
     }
-    const his = dress(him, 'he')
+    const his = dress(him, HE)
     const looks = minis.map((mini, i) => dress(mini, `mini ${i + 1}`))
     // With fewer than five of them they take turns.
     const at = (i: number): Look => looks[i % looks.length] ?? {}

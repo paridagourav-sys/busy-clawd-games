@@ -1,0 +1,22 @@
+{
+  "name": "Royal robe",
+  "clothes": {
+    "sleeves": "w",
+    "picture": [
+      "..wwkwwwwwwwwwwwwwkwwwwwww..",
+      "..wwwwwwwkwwwwwwwwwwwwwkww..",
+      ".rrrrrrrrrrrroorrrrrrrrrrrr.",
+      ".rrrrrrrrrrrroorrrrrrrrrrrr.",
+      "rrrrrrrrrrrrroorrrrrrrrrrrrr",
+      "rrrrrrrrrrrrroorrrrrrrrrrrrr"
+    ],
+    "back": [
+      "..wwwwwwwwwwwwwwwwwwwwwwww..",
+      "..wwwwwwwwwwwwwwwwwwwwwwww..",
+      ".rrrrrrrrrrrrrrrrrrrrrrrrrr.",
+      ".rrrrrrrrrrrrrrrrrrrrrrrrrr.",
+      "rrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrrrrrr"
+    ]
+  }
+}

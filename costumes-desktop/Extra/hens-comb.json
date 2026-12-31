@@ -1,0 +1,14 @@
+{
+  "name": "Hen’s comb",
+  "hat": {
+    "down": 1,
+    "picture": [
+      ".....rr.....",
+      ".rr.rrrr.rr.",
+      "rrrrrrrrrrrr",
+      "rrrrrrrrrrrr",
+      "rrrrrrrrrrrr",
+      ".rrrrrrrrrr."
+    ]
+  }
+}

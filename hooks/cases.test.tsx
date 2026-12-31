@@ -3,10 +3,12 @@ import { expect } from 'claude-code/testing'
 import type { Engine } from 'claude-code/testing'
 
 import type { Act, Cut, Doing, Shell } from '../types'
+import { boxesOf, cells, STYLES } from './cells'
 import { ROUND } from './cases'
 import { begin, betweenOf, dropOf, FINISH, hear, idleOf, isMoving, isSittingStill, move, stillOf, tick, timeOf } from './motion'
 import type { Live } from './motion'
 import { test } from './patient'
+import { paint } from './pixels'
 import { register } from './register'
 import { COMPUTERS, frame, HEIGHT, HELPER_WIDTH, MOST_HELPERS, WIDTH } from './scenes'
 import type { Helper, Part, Scene } from './scenes'
@@ -150,6 +152,53 @@ test('the signal slides over whatever was on his screen, gets through, and the n
     // Lit to its last arc and with no cross, for long enough to see, and then he carries on.
     expect([from, to, mostLit > 120, frames <= 28, scenes, live.shown?.act]).toEqual([from, to, true, true, [from, 'stuck', to], to === 'think' || to === 'pause' ? 'reply' : to])
   })
+})
+
+test('in a terminal the signal is two lines and a dot that light up one after another and go out, with a large cross until it gets through', () => {
+  /** What is lit of the dot, the narrow line and the wide one, and whether the cross is there. Each line is all of one color, and always all there. */
+  const signalIn = (parts: readonly Part[], style: (typeof STYLES)[number]): { lit: string; isCrossed: boolean } => {
+    const all = cells(parts, 0, style).flat()
+    const colorOf = (line: string): string | undefined => all.find(({ text }) => text.includes(line))?.color
+    const [narrow, wide] = [colorOf('╭─╮'), colorOf('╭───╮')]
+    expect([narrow === undefined, wide === undefined]).toEqual([false, false])
+    const dot = parts.find(([, , w, h, color]) => w === 4 && h === 4 && (color === BLUE || color === narrow))?.[4]
+
+    return { lit: [dot, narrow, wide].map(color => (color === BLUE ? '+' : '-')).join(''), isCrossed: count(parts.filter(([, y]) => y > 8), RED) === 4 * (4 * 8 + 4) }
+  }
+  for (const style of STYLES) {
+    Object.assign(paint, { isCoarse: true, isCoarsest: style === 'quarters' })
+    try {
+      for (let computer = 0; computer < COMPUTERS; computer++) {
+        const { live, tell, play } = film(at('stuck', { computer }))
+        const states: string[] = []
+        const follow = (parts: Part[]): void => {
+          if (live.scene !== 'stuck' || live.cover !== undefined) return
+          const { lit, isCrossed } = signalIn(parts, style)
+          // The window he has at the last one ends in the middle of a character, and nothing of the signal is left over under it.
+          const under = cells(parts, 0, style)[4]?.at(-1)
+          if (computer === 4) expect([under?.text.trim(), (under?.text.length ?? 0) >= 10, under?.backgroundColor]).toEqual(['', true, undefined])
+          const state = `${lit}${isCrossed ? ' x' : ''}`
+          if (state !== states.at(-1)) states.push(state)
+        }
+        play(104, follow)
+        const round = ['+-- x', '++- x', '+++ x', '--- x']
+        expect([style, computer, states]).toEqual([style, computer, [...round, ...round, ...round]])
+        // It gets through: all of it is lit in the end, and the cross is gone.
+        states.length = 0
+        tell(at('think', { computer }))
+        play(30, follow)
+        expect([style, computer, states.at(-1), states.some(state => state.includes('-') && !state.includes('x') && state !== '++-')]).toEqual([style, computer, '+++', false])
+        // Given up it stays dark, and crossed out.
+        const lost = film(at('stuck', { computer }))
+        lost.play(50)
+        lost.tell(at('lost', { computer }))
+        lost.play(20)
+        lost.play(60, parts => expect([lost.live.scene, signalIn(parts, style)]).toEqual(['lost', { lit: '---', isCrossed: true }]))
+      }
+    } finally {
+      Object.assign(paint, { isCoarse: false, isCoarsest: false })
+    }
+  }
 })
 
 test('he tries, leans in and shrugs, and sits still once he has given up, until he gets up', () => {
@@ -585,6 +634,120 @@ test('compacted again before he is off, he sits down again, and a nightcap waits
   expect([live.scene, hasCap(play(1)), hasLaptop(play(1))]).toEqual(['spent', true, false])
 })
 
+/** Draws him as he is in a terminal, in this style, and puts it back for whoever is next. */
+const inTerminal = (style: (typeof STYLES)[number], see: () => void): void => {
+  Object.assign(paint, { isCoarse: true, isCoarsest: style === 'quarters' })
+  try {
+    see()
+  } finally {
+    Object.assign(paint, { isCoarse: false, isCoarsest: false })
+  }
+}
+/** The color of each dot, two of his pixels wide and four high, by its middle: from the left, a row at a time. */
+const [ACROSS, DOWN] = [WIDTH / 2, HEIGHT / 4]
+const dotsOf = (parts: readonly Part[]): (string | undefined)[] => {
+  const all: (string | undefined)[] = Array.from({ length: ACROSS * DOWN })
+  for (const [x, y, w, h, color] of parts) {
+    const [from, to] = [Math.ceil((x - 1) / 2), Math.ceil((x + w - 1) / 2)]
+    for (let j = Math.ceil((y - 2) / 4); j < Math.ceil((y + h - 2) / 4); j++) all.fill(color, j * ACROSS + from, j * ACROSS + to)
+  }
+  return all
+}
+const isHis = ([, , , , color]: Part): boolean => color === CLAY || color === '#bf5f3e' || color === DARK
+const crossesHim = (parts: readonly Part[]): boolean => {
+  const its = parts.filter(part => !isHis(part))
+
+  return parts.filter(isHis).some(([x, y, w, h]) => its.some(([left, top, wide, high]) => x < left + wide && left < x + w && y < top + high && top < y + h))
+}
+/** How wide each thing in the row is, from the left, by the top of its frame. */
+const rowOf = (parts: readonly Part[], style: (typeof STYLES)[number]): number[] => {
+  const tops = dotsOf(boxesOf(cells(parts, 0, style), 0)).slice(3 * ACROSS, 4 * ACROSS).map(color => (color === GRAY ? '#' : '.')).join('')
+
+  return [...tops.matchAll(/#+/g)].map(([{ length }]) => length * 2)
+}
+const shoves = (n: number, p: number, more: object = {}): Part[] => frame('compact', p, 0, undefined, undefined, 0, undefined, false, { press: { n, p, up: 1, sat: 1, ...more } })
+const [WHOLE, STRIP] = [28, 6] as const
+
+test('in a terminal he shoves one laptop after the other into a thin strip beside the others, and a full row into one', () => {
+  for (const style of STYLES) {
+    inTerminal(style, () => {
+      for (let n = 0; n < 7; n++) {
+        const others = Array.from({ length: 1 + (n % 3) }, () => STRIP)
+        expect([style, n, rowOf(shoves(n, 0), style)]).toEqual([style, n, [WHOLE, ...others]])
+        // Narrower in a few clean steps, and a little wider again only once, as he lets go in between.
+        const widths = Array.from({ length: 18 * 3 }, (_, i) => rowOf(shoves(n, i / 3), style)[0] ?? 0)
+        const steps = widths.filter((wide, i) => i === 0 || wide !== widths[i - 1])
+        expect([style, n, steps.filter((wide, i) => wide > (steps[i - 1] ?? WHOLE)).length, steps.length >= 6, steps.every(wide => wide % 4 === 0)]).toEqual([style, n, 1, true, true])
+        expect([style, n, rowOf(shoves(n, 22.5), style)]).toEqual([style, n, others.length === 3 ? [STRIP] : [STRIP, ...others]])
+        // Between two of them nothing changes: he stands beside the next one already.
+        for (const p of [36, 40, ROUND - 0.1]) expect([n, p, shoves(n, p)]).toEqual([n, p, shoves(n + 1, 0)])
+      }
+    })
+  }
+})
+
+test('there he only has his eyes shut as he leans on it, and the lines are on the laptop for as long as it has a screen', () => {
+  inTerminal('quarters', () => {
+    for (let p = 0; p < ROUND; p += 0.25) {
+      const parts = shoves(1, p)
+      const isShut = parts.some(([, , w, h, color]) => color === DARK && w === 4 && h === 1)
+      expect([p, isShut]).toEqual([p, (p >= 3.5 && p < 8) || (p >= 15.1 && p < 21)])
+      const screen = parts.find(([, , , , color]) => color === '#0c0c0c')
+      // While one comes up not all of it is to be seen yet.
+      if (screen === undefined || (p >= 30 && p < 36)) continue
+      const [x, y, w, h] = screen
+      const lines = parts.filter(([left, top, wide, high, color]) => high === 4 && left > x && left + wide < x + w && top >= y && top < y + h && color !== '#0c0c0c')
+      expect([p, new Set(lines.map(([, top]) => top)).size]).toEqual([p, 3])
+    }
+    // His last one done he smiles, if it worked, and one of his minis has him look round.
+    const eyes = (parts: readonly Part[]): number => Math.min(...parts.filter(([, , , , color]) => color === DARK).map(([x]) => x)) - Math.min(...parts.filter(([, , w, , color]) => w === 24 && color === CLAY).map(([x]) => x))
+    expect([true, false].map(isGlad => isHappy(shoves(1, 23, { isLast: true, isGlad })))).toEqual([true, false])
+    const cut: Helper = { id: 0, age: 60, place: 0, leaving: 10, cut: 'failed' }
+    const called = frame('compact', 40, 0, undefined, { helpers: [cut], room: 1 }, 0, undefined, false, { press: { n: 0, p: 40, up: 1, sat: 1 } }).filter(([x]) => x >= HELPER_WIDTH)
+    expect([eyes(called) < 4, eyes(shoves(0, 40)) > 4]).toEqual([true, true])
+  })
+})
+
+test('there nothing goes through him, falls apart or jumps, wherever he is called away', () => {
+  const wrong: unknown[] = []
+  for (const [style, every] of [['quarters', 17], ['blocks', 61]] as const) {
+    inTerminal(style, () => {
+      for (const to of ['idle', 'ponder', 'think'] as const) {
+        for (let when = 0; when < 13 + 3 * ROUND; when += every) {
+          const { live, tell, play } = film(at('idle', { computer: 0 }))
+          play(10)
+          tell(at('compact', { computer: 0 }))
+          let [smiles, frames] = [0, 0]
+          let was: number | undefined
+          const see = (parts: Part[]): void => {
+            if (live.scene !== 'compact') return
+            const tell = (what: string): unknown => wrong.push([what, style, to, when, live.press])
+            if (isHappy(parts)) smiles += 1
+            if (!isInside(parts, WIDTH)) tell('sticks out')
+            if (crossesHim(parts)) tell('goes through him')
+            // Ducking down behind the message box he is anywhere in between.
+            if (live.swap !== undefined) return
+            const [x = 0] = parts.find(([, , w, , color]) => w === 24 && color === CLAY) ?? []
+            if (Math.abs(x - (was ?? x)) > 8 || x % 4 !== 0) tell('jumps')
+            was = x
+            // Every dot of what is beside him comes out in the color it was drawn in.
+            if ((frames += 1) % 3 > 0) return
+            const [its, shown] = [dotsOf(parts.filter(part => !isHis(part))), dotsOf(boxesOf(cells(parts, 0, style), 0))]
+            if (its.some((color, i) => color !== undefined && color !== shown[i])) tell('comes out in another color')
+          }
+          play(when)
+          see(draw(live, 0))
+          const wasOn = live.press?.up === 1
+          tell(at(to, { computer: 0, isCompacted: true }))
+          play(to === 'idle' ? 95 : 30, see)
+          expect([style, to, when, live.scene, to !== 'idle' || smiles > 20 === wasOn]).toEqual([style, to, when, to, true])
+        }
+      }
+    })
+  }
+  expect(wrong.slice(0, 5)).toEqual([])
+})
+
 test('with motion turned down each of them is simply there', () => {
   const live = begin(at('reply', { helpers: [0, 1] }))
   let i = 0
@@ -620,6 +783,12 @@ test('with motion turned down each of them is simply there', () => {
   expect(hasLaptop(settles(at('compact'), 'compact'))).toBe(true)
   expect(hasCap(settles(at('spent', { shell: 'running' }), 'spent'))).toBe(true)
   expect(hasTerminal(settles(at('idle', { shell: 'running' }), 'idle'))).toBe(true)
+  // In a terminal he leans on a laptop that is half as wide by then, or it would look like any other at his desk.
+  inTerminal('quarters', () => {
+    const [here, there] = [false, true].map(isInTerminal => Object.assign(begin(at('compact')), { isInTerminal })) as [Live, Live]
+    const shown = (one: Live): Part[] => frame('compact', 18, 0, undefined, undefined, 0, undefined, false, stillOf(one))
+    expect([rowOf(shown(here), 'quarters'), rowOf(shown(there), 'quarters')]).toEqual([[WHOLE, STRIP], [12, STRIP, STRIP]])
+  })
   hear(live, at('think', { shell: 'completed' }))
   const over = still(4)
   expect([live.scene, count(JSON.parse(over) as Part[], GREEN) > 8]).toEqual(['idle', true])

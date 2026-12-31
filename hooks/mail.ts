@@ -1,6 +1,7 @@
+import { pictured } from './caps'
 import { ownHat } from './minis'
 import type { Worn } from './minis'
-import { CLAY, ease, edge, GRAY, hand, HAND, HEIGHT, HELPER_WIDTH, INK, INSET, LEFT, LINE, paint, PALE, PAPER, put, r, times, WIDTH, within } from './pixels'
+import { CLAY, dotted, ease, edge, GRAY, hand, HAND, HEIGHT, HELPER_WIDTH, INK, INSET, LEFT, LINE, paint, PAPER, put, r, RED, STEP, times, WIDTH, within } from './pixels'
 import type { Look } from './pixels'
 import type { Kind, Turn } from './repertoire'
 
@@ -33,12 +34,26 @@ const picture = (x: number, y: number, rows: readonly string[], inks: Inks): voi
 const LEVEL = ['........##', '.....####.', '..#######.', '########..', '..lllllll.', '.....llll.', '........ll'] as const
 const CLIMB = ['##........', '.####.....', '.l######..', '..l#######', '..ll####..', '..llll....', '...ll.....', '...ll.....', '....l.....'] as const
 const DIVE = ['....#.....', '...##.....', '...##.....', '..####....', '..####ll..', '..##llllll', '.###llll..', '.####.....', '##........'] as const
-const plane = (x: number, y: number, rows: readonly string[]): void => {
+const plane = (x: number, y: number, shape: readonly string[], isMirrored = false): void => {
+  const rows = isMirrored ? shape.map(row => [...row].reverse().join('')) : shape
   rows.forEach((row, j) => {
     for (const run of row.matchAll(/[^.]+/g)) edge(half(x) + run.index, half(y) + j, run[0].length, 1)
   })
   picture(x, y, rows, { '#': PAPER, l: LINE })
 }
+/** Paper in a terminal, which isn't quite white: there is no edge around it, and on a white background it would be gone. */
+const SHEET = '#e6eae4'
+/**
+ * One there: a wing on either side of the fold, one of them in the shade, and each with a tip at its tail. Each step of it is a character of four of his
+ * pixels, and it goes from one to the next, or there would be both colors in one with nothing behind it.
+ */
+const COARSE_PLANE = ['......##', '########', '..llllll', '......ll'] as const
+const coarsePlane = (x: number, y: number, isMirrored: boolean): void =>
+  COARSE_PLANE.forEach((row, j) => {
+    for (const run of (isMirrored ? [...row].reverse().join('') : row).matchAll(/([^.])\1*/g)) put(x + run.index * 2, y + j * STEP, run[0].length * 2, STEP, run[1] === 'l' ? LINE : SHEET)
+  })
+/** How much wider and higher than the others it is. */
+const [WIDER, HIGHER] = [6, 9] as const
 /**
  * One in the air: whom it is for, how long since he took it out, how long it flies, and where he let go of it. `isDiving`
  * is for an agent that isn't up: it goes down behind the message box. `fallen` is how far it has dropped there if it was
@@ -54,30 +69,42 @@ export const landsAt = ({ flies }: Plane): number => LETS_GO + flies
 export const opensAt = (one: Plane): number => landsAt(one) + (one.isDiving ? 2 : 1.5)
 /** Where one is let go from that his left stub holds. */
 export const thrownFrom = ({ stub: [x, y] }: Place, isRight: boolean): readonly [number, number] => [x + (isRight ? 8 : 0) - 9, y - 5]
+/** Where one comes up if they are to his right: beside his computer, so that it never crosses his face or his screen. */
+const BESIDE_IT = WIDTH - 13
 /** Draws one, on its way to a helper that stands at `place`. */
-export const flying = (one: Plane, place: number, room: number): void => {
+export const flying = (one: Plane, place: number, room: number, isOnRight = false): void => {
   const { t, from, isDiving, fallen = 0 } = one
+  const { isCoarse } = paint
   const his = room * HELPER_WIDTH + LEFT
-  const start = [his + from[0], from[1]] as const
-  const its = (room - 1 - place) * HELPER_WIDTH
-  const end = isDiving ? ([its + INSET + 12, 50] as const) : ([its + INSET + 19, 25] as const)
+  // In a terminal it comes up higher there, clear of the hat of the first one.
+  const start = [isOnRight ? BESIDE_IT : his + from[0], isCoarse && isOnRight ? HIGHER + STEP : from[1]] as const
+  const its = isOnRight ? WIDTH + place * HELPER_WIDTH : (room - 1 - place) * HELPER_WIDTH
+  /** Which way it flies. */
+  const way = isOnRight ? 1 : -1
+  // In a terminal it comes down right on top of the screen.
+  const end = isDiving ? ([its + INSET + 12, 50] as const) : isCoarse ? ([its + INSET + 16 + (isOnRight ? 0 : WIDER), 12 + HIGHER] as const) : ([its + INSET + 19, 25] as const)
   const down = HEIGHT * fallen ** 2
-  if (t < LETS_GO) return plane(start[0] + ease(t, 2.6, 3.4), mix(HEIGHT, start[1], ease(t, 0, 2.6)) + down, LEVEL)
-  if (t >= landsAt(one)) return isDiving ? undefined : plane(end[0], end[1] + down, LEVEL)
-  const far = start[0] - end[0]
+  const grid = isOnRight ? 0 : room * HELPER_WIDTH
+  const fly = (x: number, y: number, shape: readonly string[]): void =>
+    isCoarse ? coarsePlane(grid + 4 * Math.round((x - (isOnRight ? 0 : WIDER) - grid) / 4), STEP * Math.round((y - HIGHER) / STEP), isOnRight) : plane(x, y, shape, isOnRight)
+  if (t < LETS_GO) return fly(start[0] - way * ease(t, 2.6, 3.4), mix(HEIGHT + (isCoarse ? HIGHER : 0), start[1], ease(t, 0, 2.6)) + down, LEVEL)
+  if (t >= landsAt(one)) return isDiving ? undefined : fly(end[0], end[1] + down, LEVEL)
+  const far = way * (end[0] - start[0])
   const bend = Math.min(far / 2, 26)
   // Down steeply where nobody is yet, so it doesn't brush the one before.
   const drop = isDiving ? 24 : bend
+  // To his right it comes in over the head of the very one it is for. In a terminal it is past that, hat and all, before it goes down.
+  const past = isCoarse && isOnRight && !isDiving ? 0.85 : 1
   const spot = (p: number): readonly [number, number] => {
-    const gone = p * far
-    const lift = 15 * ease(gone, 0, bend) * ease(far - gone, 0, drop)
+    const gone = Math.min(1, p / past) * far
+    const lift = (isCoarse ? 24 : 15) * ease(gone, 0, bend) * (past < 1 ? 1 - ease(p, past, 1) : ease(far - gone, 0, drop))
 
-    return [start[0] - gone + (1 - ease(p, 0, 0.1)), start[1] + (end[1] - start[1]) * (far > 60 ? ease(gone, far - drop, far) : p) - lift]
+    return [start[0] + way * (gone - (1 - ease(p, 0, 0.1))), start[1] + (end[1] - start[1]) * (far > 60 ? ease(gone, far - drop, far) : p) - lift]
   }
   const s = (t - LETS_GO) / one.flies
   const [x, y] = spot(s)
   const slope = (spot(Math.min(1, s + 0.06))[1] - y) / (0.06 * far)
-  plane(x, Math.max(0.5, y) + down, fallen > 0 || slope > 0.7 ? DIVE : slope < -0.7 ? CLIMB : LEVEL)
+  fly(x, Math.max(isCoarse ? HIGHER : 0.5, y) + down, fallen > 0 || slope > 0.7 ? DIVE : slope < -0.7 ? CLIMB : LEVEL)
 }
 
 // ---- What a helper does with it ----
@@ -107,18 +134,34 @@ export const heldPage = ({ t }: Reading): void => {
   put(x, y, 10, high, PAPER)
   if (open > 0.6) times(3, i => put(x + 2, y + 2 + i * 2.5, i === 2 ? 4 : 6, 1, LINE))
 }
-/** His face on its little screen, 14 by 11, which slides over its work and off again. Drawn coarsely it fills the screen, and only has the color of the `frame` around it. */
-export const hisFace = (x: number, y: number, { t }: Reading, frame: string): void => {
+/**
+ * The same in a terminal. It opens a row at a time where the plane came down, on top of the screen, and then stands in front of that. No nearer: next to
+ * its head it would run into its hat. It goes down by whole characters, or there would be three colors in one, and waits until a mini that comes up with it is there.
+ */
+export const coarsePage = ({ t }: Reading): void => {
+  const [x, wide] = [17, 12]
+  const [top, high] = t < 0.7 || paint.drop > 0 ? [16, 3] : t < 1.4 ? [16, 4] : [20, 5]
+  const away = t < PUTS_AWAY ? 0 : STEP * (1 + 2 * Math.floor((t - PUTS_AWAY) / 0.7))
+  within(x, 0, x + wide, HEIGHT - STEP, () => {
+    r(x, top + away, wide, high * STEP, SHEET)
+    ;[1, 3].filter(i => i < high - 1).forEach(i => r(x + 2, top + away + i * STEP, i === 1 ? 8 : 6, paint.isCoarsest ? STEP : 2, LINE))
+  })
+}
+/** And his face on its screen, which is all of him there is room for there: as large as its own. It comes down over its work a step at a time, and goes the same way. */
+export const coarseFace = (x: number, y: number, w: number, h: number, { t }: Reading): void => {
+  const reaches = (from: number, to: number): number => y + STEP * Math.round((h / STEP) * ease(t, from, to))
+  within(x, reaches(12, READS.face), x + w, reaches(0, 1.5), () => {
+    r(x, y, w, h, CLAY)
+    ;[2, 8].forEach(q => r(x + q, y + STEP, 2, 4, INK))
+  })
+}
+/** His face on its little screen, 14 by 11, which slides over its work and off again. */
+export const hisFace = (x: number, y: number, { t }: Reading): void => {
   const top = y + Math.round(11 * ease(t, 12, READS.face))
   within(x, top, x + 14, y + Math.round(11 * ease(t, 0, 1.5)), () => {
     r(x, y, 14, 11, WALL)
     // He comes in from his own side.
     const slide = Math.round(12 * (1 - ease(t, 0.5, 2.5)))
-    if (paint.isCoarse) {
-      r(x, y, 14, 11, frame)
-      r(x + 1 + slide, y + 3, 12 - slide, 8, CLAY)
-      return [3, 9].forEach(q => r(x + q + slide, y + 7, 2, 2, frame))
-    }
     r(x + 2 + slide, y + 4, 10, 7, CLAY)
     r(x + 4 + slide, y + 6, 1, 2, INK)
     r(x + 9 + slide, y + 6, 1, 2, INK)
@@ -648,9 +691,9 @@ const leansOut = ({ u, read, g, away }: Moment, place: Place): Staged => {
 export type Known = { color: string; worn: Worn | undefined }
 /** Someone's picture on a screen. */
 const portrait = (x: number, floor: number, { color, worn }: Known, isShut: boolean): void => {
+  if (worn?.character !== undefined) return pictured(() => worn.character?.(x - 7, floor))
   r(x - 6, floor - 8, 12, 8, CLAY)
-  if (worn === undefined) ownHat(x - 6, floor - 8, color)
-  worn?.body(x - 6, floor - 8, floor)
+  pictured(() => (worn === undefined ? ownHat(x - 6, floor - 8, color) : worn.body(x - 6, floor - 8, floor)))
   worn?.face(x - 4, floor - 6)
   ;[x - 4, x + 3].forEach(q => r(q, floor - (isShut ? 5 : 6), 1, isShut ? 1 : 2, INK))
 }
@@ -719,11 +762,68 @@ export const LETTER: Kind<Letter> = {
 }
 
 /** Everything of one moment of a show at one of the computers. `isRight` is for the big keyboard, where he may be on either key. */
+// ---- A letter in a terminal ----
+
+/** All of it is spelled out in dots there, or it would come apart. The other one, as he stands on the screen and with a hand up, and what goes from one to the other. */
+const VISITOR = ['.cccccc.', '.ckcckc.', 'cccccccc'] as const
+const WAVING = ['.cccccc.', '.ckcckcc', 'ccccccc.'] as const
+const HAS_PAGE = 'ccwwwwcc'
+/** Below that he has his legs, if the screen ends there as well, and otherwise he goes on down behind its frame. */
+const [LEGS, GOES_ON, PAGE_ENDS] = ['..c..c..', '.cccccc.', '..wllw..'] as const
+const ENVELOPE = ['wllllw', 'wwrrww'] as const
+const OPENED = ['wwwwww', 'wllllw', 'wwwwww', 'wlllww'] as const
+const INKS = { c: CLAY, k: INK, w: PAPER, l: LINE, r: RED } as const
+const steps = (n: number): number => STEP * Math.round(n / STEP)
+/** Whole characters, for what would have too many colors in one that is only half its own. */
+const whole = (n: number): number => 2 * STEP * Math.round(n / (2 * STEP))
+/** Both ways, and at all the computers: it goes over in front of the frame, and whoever has it opens it. */
+const handsOver = ({ u, read, g, away }: Moment, { glass, side, eyes: face }: Place, isGetting: boolean): Staged => {
+  const [gx, gy, gw, gh] = glass
+  const { drops, leaves } = goesAway(away)
+  const down = steps(popping(u, isGetting ? 6 : 0.2, g) + 16 * leaves)
+  // The other one is to the right, with room for it beside him. This side of the frame it is in front of his own hand.
+  const x = STEP * Math.floor((gx + gw - 16) / STEP)
+  const top = whole(gy + gh - 14) + down
+  // Opened out, it reaches up to the top of his head and no further, or it would be in the way of his hat.
+  const [near, high] = [STEP * Math.floor((gx - 14) / STEP), whole(Math.max(side[1], face - 1))]
+  const [far, low] = [x - 12, top + 2 * STEP]
+  const p = isGetting ? 1 - ease(u, 12, POPS) : ease(u, 6.5, PUSHED)
+  const rises = isGetting ? 0 : (HEIGHT - high) * (1 - ease(u, 2.5, 5))
+  const isOpen = isGetting && u >= POPS + 2
+  const fetches = isGetting ? (g < TUCKED ? OUT_OF_SIGHT * ease(u, POPS - 2.5, POPS) : comesUp(g)) : OUT_OF_SIGHT * (ease(u, 1.4, 3.2) - ease(u, PUSHED, PUSHED + 1.5))
+
+  return {
+    ...watching(u, 5, g),
+    // What he was given is right beside his face, so he looks straight ahead over it, and smiles once it is gone.
+    ...(isGetting && { ex: 2 * during(u, 8.6, 13.5, 1), look: isIn(g, TUCKS + 2, GONE) ? 'happy' as const : undefined }),
+    thought: thoughtOf(read, g, away),
+    low: [0, lowOf(letsGo(fetches, away))],
+    screen: () => {
+      r(gx, gy, gw, gh, WALL)
+      const hasPage = !isGetting && u >= TAKEN && g === 0
+      const upper = g > 0 && g < GOES + 1 && Math.floor(g * 0.8) % 2 === 0 ? WAVING : VISITOR
+      const hasLegs = (gy + gh) % (2 * STEP) === 0
+      const seen = [upper[0], upper[1], hasPage ? HAS_PAGE : upper[2], !hasLegs ? GOES_ON : hasPage ? PAGE_ENDS : LEGS]
+      dotted(x, top, g === 0 && read > 0 && isShut(read) ? seen.map(row => row.replaceAll('k', 'c')) : seen, INKS)
+    },
+    front: () => {
+      if (!isGetting && (u < 2.5 || u >= TAKEN)) return
+      const [at, y] = [mix(near, far, p), whole(mix(high, low, p) + rises + drops + tucked(g) * (isGetting ? 1 : 0))]
+      const draw = (): void => dotted(STEP * Math.round(at / STEP), y, isOpen ? OPENED : ENVELOPE, INKS)
+      // Still over there it is only to be seen on the glass.
+      if (p === 1) return behind(glass, draw)
+      draw()
+      if (p < 0.3) r(near - STEP, y + STEP, STEP, STEP, HAND)
+    },
+  }
+}
+
 export const stage = (show: Show, at: Place, isRight: boolean, known: (id: number) => Known): Staged => {
   const { way, isGetting, t, away = 0 } = show
   const place = placeAt(at, isRight)
   const message = messageOf(show)
   if (message !== undefined) return message.pose(show, t, away, place, known)
+  if (paint.isCoarse) return handsOver({ u: Math.min(t, opens(show)), read: show.line ?? 0, g: Math.max(0, t - opens(show)), away }, place, isGetting)
   const { gives, gets } = LETTER.turns.find(({ id }) => id === way) ?? { gives: pushesIn, gets: comesThrough }
 
   return (isGetting ? gets : gives)({ u: Math.min(t, opens(show)), read: show.line ?? 0, g: Math.max(0, t - opens(show)), away }, place)

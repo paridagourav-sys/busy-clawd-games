@@ -1,0 +1,15 @@
+{
+  "name": "Bat wings",
+  "accessory": {
+    "on": "back",
+    "picture": [
+      "v........",
+      "vv.....vv",
+      "vvvv.vvvv",
+      "vvvvvvvvv",
+      ".vvvvvvvv",
+      ".vv.vv.vv",
+      ".v...v..v"
+    ]
+  }
+}

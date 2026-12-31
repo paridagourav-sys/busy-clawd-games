@@ -46,6 +46,21 @@ const timed = (kind: Kind, which: number): Timed => kind.turns[which] ?? { id: '
 const along = (t: number, from: number, to: number): number => Math.max(0, Math.min(1, (t - from) / (to - from)))
 const alone = frame.bind(undefined, 'idle', 0, 0, undefined, undefined, 0)
 
+/** Fewer pictures than this aren't much of an animation, so of one like that there is all to be seen. */
+const LEAST = 6
+/**
+ * Of what lasts so long only what there is to see. He stands there before he begins and once he is done, which is as it should be while
+ * somebody works, but whoever looks at a picture of it waits for him. A single one is left of that at either end.
+ */
+const lively = (draw: (t: number) => Part[], lasts: number): number[] => {
+  const isAs = (one: number, other: number): boolean => String(draw(one)) === String(draw(other))
+  let [from, to] = [0, lasts]
+  while (from + 1 < to && isAs(from + 1, 0)) from += 1
+  while (to - 1 > from && isAs(to - 1, lasts)) to -= 1
+
+  return to - from < LEAST ? through(0, lasts) : through(from, to)
+}
+
 // ---- At his computer ----
 
 const WORK = { act: 'code', t: 45 } as const
@@ -189,10 +204,10 @@ const trying = (which: number, t: number): Part[] => {
   }
 }
 const TRIALS: Readonly<Record<string, Reel>> = {
-  pile: { moments: through(0, GOES + 5), rests: 4, still: IS_HIGH + 2 },
+  pile: { moments: through(0, GOES + 5), rests: 0, still: IS_HIGH + 2 },
   page: { moments: through(0, 31), rests: 0, still: 6 },
   mishap: { moments: through(0, NEXT + 5), rests: 0, still: SEES + 3 },
-  lock: { moments: through(0, IS_BACK + COVERS), rests: 8, still: 27 },
+  lock: { moments: through(0, IS_BACK + COVERS), rests: 2, still: 27 },
   plan: { moments: through(0, NEW_SHEET + 4), rests: 0, still: DRAWN + 2 },
 }
 
@@ -239,7 +254,7 @@ export const SHELVES: readonly Shelf[] = [
     reel: which => {
       const { lasts = 0 } = timed(CHEER, which)
 
-      return { moments: through(0, Math.max(lasts + 1, SMILED), 10 / QUICK), rests: 15, still: clearest(timed(CHEER, which)), pace: QUICK }
+      return { moments: through(0, Math.max(lasts + 1, SMILED), 10 / QUICK), rests: 4, still: clearest(timed(CHEER, which)), pace: QUICK }
     },
     view: ABOUT_HIM,
     sizes: [2, 4 / 3],
@@ -248,7 +263,7 @@ export const SHELVES: readonly Shelf[] = [
   {
     kind: IDLE,
     draw: (which, t) => alone({ which, t }),
-    reel: which => ({ moments: through(0, timed(IDLE, which).lasts ?? 0), rests: 12, still: clearest(timed(IDLE, which)) }),
+    reel: which => ({ moments: lively(t => alone({ which, t }), timed(IDLE, which).lasts ?? 0), rests: 2, still: clearest(timed(IDLE, which)) }),
     view: ABOUT_HIM,
     sizes: [2, 4 / 3],
     row: { id: 'book', view: HIMSELF, size: 1 },
@@ -256,8 +271,12 @@ export const SHELVES: readonly Shelf[] = [
   {
     kind: ARRIVE,
     draw: (which, t) => alone(undefined, false, { arriving: { which, t } }),
-    // There is a moment with nobody there before he comes.
-    reel: which => ({ moments: [0, 0, 0, 0, ...through(0, (timed(ARRIVE, which).lasts ?? 0) + 1, 2)], rests: 14, still: clearest(timed(ARRIVE, which)), pace: QUICK }),
+    // There is a moment with nobody there before he comes. What is over in no time is followed by more of a rest: a round takes two seconds at least, or nobody could follow.
+    reel: which => {
+      const moments = [0, 0, 0, 0, ...through(0, (timed(ARRIVE, which).lasts ?? 0) + 1, 2)]
+
+      return { moments, rests: Math.max(6, 2 * QUICK + 1 - moments.length), still: clearest(timed(ARRIVE, which)), pace: QUICK }
+    },
     view: [9, 0, 54, 48],
     sizes: [2, 4 / 3],
     row: { id: 'lift', view: [LEFT, 2, 48, 46], size: SMALL },
@@ -297,7 +316,7 @@ export const SHELVES: readonly Shelf[] = [
   {
     kind: SWARM,
     draw: (way, n) => frame('team', n / 3, 2, undefined, { helpers: HANDS_FULL, room: 0, most: 0, swarm: swarmAt(way, n) }),
-    reel: () => ({ moments: through(0, SWARMS, 3), rests: 6, still: 168 }),
+    reel: () => ({ moments: through(0, SWARMS, 3), rests: 2, still: 168 }),
     view: AT_WORK,
     sizes: [2, 4 / 3],
     row: { id: 'ribbon', view: AT_WORK, size: SMALL },

@@ -1,0 +1,22 @@
+{
+  "name": "Snowman",
+  "clothes": {
+    "sleeves": "w",
+    "picture": [
+      ".wwwwwwwwwwwwwwwwwwwwwwwl.",
+      "wwwwwwwwwwwwkkwwwwwwwwwwwl",
+      "wwwwwwwwwwwwkkwwwwwwwwwwwl",
+      "wwwwwwwwwwwwwwwwwwwwwwwwwl",
+      "lwwwwwwwwwwwkkwwwwwwwwwwll",
+      "llllllllllllkkllllllllllll"
+    ],
+    "back": [
+      ".wwwwwwwwwwwwwwwwwwwwwwwl.",
+      "wwwwwwwwwwwwwwwwwwwwwwwwwl",
+      "wwwwwwwwwwwwwwwwwwwwwwwwwl",
+      "wwwwwwwwwwwwwwwwwwwwwwwwwl",
+      "lwwwwwwwwwwwwwwwwwwwwwwwll",
+      "llllllllllllllllllllllllll"
+    ]
+  }
+}

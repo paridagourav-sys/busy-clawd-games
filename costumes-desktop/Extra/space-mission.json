@@ -1,0 +1,34 @@
+{
+  "name": "Space mission",
+  "team": {
+    "him": {
+      "hat": "Space helmet",
+      "clothes": "Space suit",
+      "accessory": "Gold medal"
+    },
+    "minis": [
+      {
+        "hat": "Space helmet",
+        "clothes": "Space suit"
+      },
+      {
+        "hat": "Antennae",
+        "clothes": "Scrubs"
+      },
+      {
+        "hat": "Headphones",
+        "clothes": "Space suit"
+      },
+      {
+        "hat": "Space helmet",
+        "clothes": "Space suit",
+        "accessory": "Work badge"
+      },
+      {
+        "hat": "Headphones",
+        "clothes": "Waistcoat and tie",
+        "accessory": "Round glasses"
+      }
+    ]
+  }
+}

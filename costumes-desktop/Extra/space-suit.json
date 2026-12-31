@@ -1,0 +1,22 @@
+{
+  "name": "Space suit",
+  "clothes": {
+    "sleeves": "b",
+    "picture": [
+      "yyyyyyyyyyyyyyyyyyyyyyyy",
+      "wwwwwwwwwwwwwwwwwwwwwwwl",
+      "wwwwwwyyyyyyyyyyyywwwwwl",
+      "wwwwwwyrryooybbbbywwwwwl",
+      "wwwwwwyrryooybbbbywwwwwl",
+      "llllllyyyyyyyyyyyyllllll"
+    ],
+    "back": [
+      "yyyyyyyyyyyyyyyyyyyyyyyy",
+      "wwwwwwwwwwwwwwwwwwwwwwwl",
+      "wwwwwwwwwwwwwwwwwwwwwwwl",
+      "wwwwwwwwwwwwwwwwwwwwwwwl",
+      "wwwwwwwwwwwwwwwwwwwwwwwl",
+      "llllllllllllllllllllllll"
+    ]
+  }
+}

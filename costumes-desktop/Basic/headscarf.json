@@ -1,0 +1,15 @@
+{
+  "name": "Headscarf",
+  "hat": {
+    "down": 2,
+    "picture": [
+      ".........rrrrrrrrrrrrrrrr.........",
+      ".......rrrrrrrrrrrrrrrrrrrr.......",
+      "......rrrwwrrrrwwrrrrwwrrrrr..RRR.",
+      "......rrrwwrrrrwwrrrrwwrrrrr.RRRR.",
+      ".....rrrrrrrrrrrrrrrrrrrrrrrrRR...",
+      ".....rrrrrrrrrrrrrrrrrrrrrrrrRRRR.",
+      "..............................RRRR"
+    ]
+  }
+}

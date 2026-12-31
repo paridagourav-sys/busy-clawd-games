@@ -1,0 +1,18 @@
+{
+  "name": "Viking helmet",
+  "hat": {
+    "down": 1,
+    "picture": [
+      "lll.....................lll.",
+      "lww.....................lww.",
+      "lwwl.......yyooyy......llww.",
+      "lwwwl....yyyyooyyyy...llwww.",
+      "lwwwwll.yyyyyooyyyyylllwwww.",
+      ".lwwwwwyyyyyyooyyyyyywwwww..",
+      "..lwwwwyyyyyyooyyyyyywwww...",
+      ".......yyyyyyooyyyyyy.......",
+      "......oooooooooooooooo......",
+      "......oooooooooooooooo......"
+    ]
+  }
+}

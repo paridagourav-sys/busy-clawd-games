@@ -1,0 +1,22 @@
+{
+  "name": "Karate suit",
+  "clothes": {
+    "sleeves": "w",
+    "picture": [
+      "wwwwwwwllxxxxxxllwwwwwwl",
+      "wwwwwwwwllxxxxllwwwwwwwl",
+      "wwwwwwwwwllxxllwwwwwwwwl",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "lllllllllkkllkklllllllll"
+    ],
+    "back": [
+      "wwwwwwwwwwwwwwwwwwwwwwwl",
+      "wwwwwwwwwwwwwwwwwwwwwwwl",
+      "wwwwwwwwwwwwwwwwwwwwwwwl",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "llllllllllllllllllllllll"
+    ]
+  }
+}

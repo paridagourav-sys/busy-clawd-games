@@ -51,6 +51,8 @@ To dress him, right-click Clawd or type `/clawd`, open **Teams** and pick a game
 
 The animations play whatever he has on. In `/clawd`, under **Animations**, you can untick any of them, or pick one with **Only this one**.
 
+He wears the games in the desktop app and in VS Code's chat panel. In a terminal there is only room for a small hat, so the game costumes and animations stay out of it.
+
 Everything else he does is described in [the original README](docs/busy-clawd.md).
 
 ## Updating

@@ -1,10 +1,10 @@
-import { GOLD, GRAY, half, INK, LINE, paint, PALE, put, r, times } from './pixels'
+import { GOLD, GRAY, half, INK, LINE, paint, PALE, put, times } from './pixels'
 import type { Kind } from './repertoire'
 
 /**
  * What he does while the account is out of usage, and the small clock that says when there is some again. He falls asleep on
  * his keyboard, or on the message box if he wasn't at a computer (`nap.ts`), has cocoa in his nightcap (`cases.ts`), or takes
- * two minis to the bar (`bar.ts`).
+ * two minis to the bar (`bar.ts`). In a terminal he only ever falls asleep on the big keyboard.
  */
 export const SPENT: Kind = {
   id: 'spent',
@@ -12,7 +12,7 @@ export const SPENT: Kind = {
   when: 'While your account has no usage left',
   turns: [
     { id: 'slump', name: 'Asleep on his keyboard' },
-    { id: 'nightcap', name: 'Nightcap and cocoa' },
+    { id: 'nightcap', name: 'Nightcap and cocoa', isInApp: true },
     { id: 'bar', name: 'At the bar', isExtra: true, isInApp: true },
   ],
 }
@@ -130,8 +130,29 @@ export const QUIET = RINGS_EVERY + RINGS
 const isRinging = (rung: number | undefined): boolean => rung !== undefined && rung < QUIET && rung % RINGS_EVERY < RINGS
 /** The empty part of its line, as on the bars of his screen. */
 export const DIM = '#3a4742'
+/**
+ * A terminal has no room for the time, and a clock without it is only a box. So there it is an hourglass, which everybody knows by its shape: with
+ * all the sand still in it, a little later each time, and run out. It is spelled out in dots, so that no character has more colors than it can.
+ */
+const HOURGLASS = [
+  ['kkkkkk', 'gggggg', '.gggg.', '..gg..', '.pppp.', 'pppppp', 'kkkkkk'],
+  ['kkkkkk', 'gggggg', '.gggg.', '..gg..', '.pppp.', 'ppggpp', 'kkkkkk'],
+  ['kkkkkk', 'pppppp', '.pggp.', '..gg..', '.pppp.', 'gggggg', 'kkkkkk'],
+  ['kkkkkk', 'pppppp', '.pggp.', '..gg..', '.gggg.', 'gggggg', 'kkkkkk'],
+  ['kkkkkk', 'pppppp', '.pppp.', '..pp..', '.gggg.', 'gggggg', 'kkkkkk'],
+] as const
+const GLASS: Readonly<Record<string, string>> = { k: GRAY, p: PALE, g: GOLD }
+/** Beside him on his left, clear of his keyboard and of the monitor. It comes up by whole characters. */
+const hourglass = (gone: number, up: number, x: number): void => {
+  const rows = HOURGLASS[Math.floor(gone * (HOURGLASS.length - 1))] ?? HOURGLASS[0]
+  const top = 48 - rows.length * 4 + 8 * Math.round(4 * (1 - up))
+  rows.forEach((row, j) => {
+    for (const run of row.matchAll(/([^.])\1*/g)) put(x + run.index * 2, top + j * 4, run[0].length * 2, 4, GLASS[run[1] ?? ''] ?? PALE)
+  })
+}
 /** A small clock with its left side at `x`, which comes up from behind the message box. The line under the time fills as the wait goes by. */
-export const clock = ({ text, gone, up, rung }: Clock, x = 58): void => {
+export const clock = ({ text, gone, up, rung }: Clock, x = paint.isCoarse ? -12 : 58): void => {
+  if (paint.isCoarse) return hourglass(gone, up, x)
   const { wide, tall } = CLOCK
   const high = Math.round(tall * up)
   if (high <= 0) return
@@ -140,15 +161,6 @@ export const clock = ({ text, gone, up, rung }: Clock, x = 58): void => {
   // It shakes by half a pixel, away from the edge it may stand at.
   const [left, top] = [x + (rings ? beat / 2 : 0), 48 - high]
   const long = Math.round(TIME_WIDE * gone)
-  if (paint.isCoarse) {
-    // Too small for a time there, but not for how long there is to go.
-    r(x + 2, top - 4, 4, 4, LINE)
-    r(x + 18, top - 4, 4, 4, LINE)
-    // Lighter than his monitor, or it would be lost in front of its foot.
-    r(x, top, 24, tall, PALE)
-    r(x + 2, top + 4, 20, 4, INK)
-    return r(x + 2, top + 4, Math.max(2, (20 * gone) & ~1), 4, GOLD)
-  }
   ;[4, wide - 8].forEach((q, i) => put(left + q, top - 1 - (rings && beat === i ? 0.5 : 0), 4, 1.5, GRAY))
   put(left, top, wide, tall, GRAY)
   put(left + 1, top + 1, wide - 2, tall - 2, INK)

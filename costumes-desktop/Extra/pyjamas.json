@@ -1,0 +1,22 @@
+{
+  "name": "Pyjamas",
+  "clothes": {
+    "sleeves": "w",
+    "picture": [
+      "pbbpbbpwwxxxxxxwwbpbbpbb",
+      "pbbpbbpbwwxxxxwwbbpbbpbb",
+      "pbbpbbpbbpbbpbbpbbpbbpbb",
+      "pbbpbbpbbpbwwbbpbbpbbpbb",
+      "pbbpbbpbbpbbpbbpbbpbbpbb",
+      "pbbpbbpbbpbwwbbpbbpbbpbb"
+    ],
+    "back": [
+      "pbbpbbpbbpbbpbbpbbpbbpbb",
+      "pbbpbbpbbpbbpbbpbbpbbpbb",
+      "pbbpbbpbbpbbpbbpbbpbbpbb",
+      "pbbpbbpbbpbbpbbpbbpbbpbb",
+      "pbbpbbpbbpbbpbbpbbpbbpbb",
+      "pbbpbbpbbpbbpbbpbbpbbpbb"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Beanie",
+  "hat": {
+    "down": 1,
+    "picture": [
+      "......lll.......",
+      ".....llwwl......",
+      ".....lwwww......",
+      ".....lwwww......",
+      "...mmmmmmmmmm...",
+      "..mmmmmmmmmmmm..",
+      ".mmmmmmmmmmmmmm.",
+      ".mmmmmmmmmmmmmm.",
+      "gggggggggggggggg",
+      "gggggggggggggggg"
+    ]
+  }
+}

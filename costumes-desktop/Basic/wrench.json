@@ -1,0 +1,20 @@
+{
+  "name": "Wrench",
+  "accessory": {
+    "on": "hand",
+    "picture": [
+      ".ll..ll.",
+      "ll....ll",
+      "ll....ll",
+      "llllllll",
+      ".llllll.",
+      "...rr...",
+      "...rr...",
+      "...rr...",
+      "...rr...",
+      "...rr...",
+      "...rr...",
+      "...rr..."
+    ]
+  }
+}

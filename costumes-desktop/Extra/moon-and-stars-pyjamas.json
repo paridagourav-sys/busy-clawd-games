@@ -1,0 +1,22 @@
+{
+  "name": "Moon and stars pyjamas",
+  "clothes": {
+    "sleeves": "N",
+    "picture": [
+      "nYnnnnNNxxxxxxxxNNnnnnnn",
+      "nnnnnnnNNxxxxxxNYnnnnnnn",
+      "nnnnnYYnnnnnnnnnnnnnnYnn",
+      "nnnnYYnnnnnwwnnnnnnnnnnn",
+      "nnnnYYnnnnnnnnnnnnnnnnnn",
+      "nnnnnYYnnnnwwnnnnYnnnnnn"
+    ],
+    "back": [
+      "nYnnnnnnnnnnnnnnnnnnnnnn",
+      "nnnnnnnnnnnnnnnnYnnnnnnn",
+      "nnnnnnnnnnnnnnnnnnnnnYnn",
+      "nnnnnnnnnnnnnnnnnnnnnnnn",
+      "nnnnnnnnnnnnnnnnnnnnnnnn",
+      "nnnnnnnnnnnnnnnnnYnnnnnn"
+    ]
+  }
+}

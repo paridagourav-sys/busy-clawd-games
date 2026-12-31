@@ -1,0 +1,16 @@
+{
+  "name": "Antennae",
+  "hat": {
+    "down": 1,
+    "picture": [
+      "ooo..........ooo",
+      "ooo..........ooo",
+      "ooo..........ooo",
+      "..k..........k..",
+      "..kk........kk..",
+      "...k........k...",
+      "...kk......kk...",
+      ".kkkkkkkkkkkkkk."
+    ]
+  }
+}

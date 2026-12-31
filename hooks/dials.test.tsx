@@ -526,12 +526,12 @@ const session = (store: Store) => {
     },
     /** Presses it so many times, all at once, as fast as anyone can click. */
     press: async (id: DialId, which: 'less' | 'more', times = 1): Promise<void> => {
-      const one = (await settingsNow($, false)).groups.flatMap(({ settings }) => settings).find(one => 'says' in one && one[which].key === `${which}-${id}`)
+      const one = (await settingsNow($, 'desktop')).groups.flatMap(({ settings }) => settings).find(one => 'says' in one && one[which].key === `${which}-${id}`)
       await Promise.all(Array.from({ length: times }, () => one !== undefined && 'says' in one && one[which].press()))
       await rest()
     },
     back: async (): Promise<void> => {
-      await (await settingsNow($, false)).back.press()
+      await (await settingsNow($, 'desktop')).back.press()
       await rest()
     },
     /** What his drawing is given. */

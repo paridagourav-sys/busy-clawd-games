@@ -1,0 +1,34 @@
+{
+  "name": "Dr Clawd",
+  "team": {
+    "him": {
+      "hat": "Doctor’s mirror",
+      "clothes": "Lab coat",
+      "accessory": "Stethoscope"
+    },
+    "minis": [
+      {
+        "hat": "Nurse’s cap",
+        "clothes": "Scrubs"
+      },
+      {
+        "clothes": "Scrubs",
+        "accessory": "Face mask"
+      },
+      {
+        "hat": "Nurse’s cap",
+        "clothes": "Scrubs",
+        "accessory": "Round glasses"
+      },
+      {
+        "clothes": "Lab coat",
+        "accessory": "Work badge"
+      },
+      {
+        "hat": "Nurse’s cap",
+        "clothes": "Scrubs",
+        "accessory": "Face mask"
+      }
+    ]
+  }
+}

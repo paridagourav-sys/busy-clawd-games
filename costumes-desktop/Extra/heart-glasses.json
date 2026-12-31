@@ -1,0 +1,16 @@
+{
+  "name": "Heart glasses",
+  "accessory": {
+    "on": "eyes",
+    "picture": [
+      ".ccc..ccc......ccc..ccc.",
+      "cccccccccc....cccccccccc",
+      "cccccccccccccccccccccccc",
+      "cccccccccc....cccccccccc",
+      ".cccccccc......cccccccc.",
+      "..cccccc........cccccc..",
+      "...cccc..........cccc...",
+      "....cc............cc...."
+    ]
+  }
+}

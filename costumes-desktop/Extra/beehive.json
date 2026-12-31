@@ -1,0 +1,35 @@
+{
+  "name": "Beehive",
+  "team": {
+    "him": {
+      "hat": "Crown",
+      "clothes": "Bee",
+      "accessory": "Angel wings"
+    },
+    "minis": [
+      {
+        "hat": "Antennae",
+        "clothes": "Bee",
+        "accessory": "Angel wings"
+      },
+      {
+        "hat": "Hard hat",
+        "clothes": "Bee",
+        "accessory": "Angel wings"
+      },
+      {
+        "hat": "Flower"
+      },
+      {
+        "hat": "Antennae",
+        "clothes": "Bee",
+        "accessory": "Round glasses"
+      },
+      {
+        "hat": "Big bow",
+        "clothes": "Bee",
+        "accessory": "Angel wings"
+      }
+    ]
+  }
+}

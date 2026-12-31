@@ -1,0 +1,22 @@
+{
+  "name": "Tuxedo",
+  "clothes": {
+    "sleeves": "w",
+    "picture": [
+      "kkkkkkkKrrrwwrrrKkkkkkkk",
+      "kkkkkkkKrrrRRrrrKkkkkkkk",
+      "kkkkkkkKrrrwwrrrKkkkkkkk",
+      "kkkkkkkKwwwwwwwwKkkkkkkk",
+      "kkkkkkkKwwwwiwwwKkkkkkkk",
+      "kkkkkkkKwwwwwwwwKkkkkkkk"
+    ],
+    "back": [
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk"
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "Snowman and penguins",
+  "team": {
+    "him": {
+      "hat": "Top hat",
+      "clothes": "Snowman",
+      "accessory": "Scarf"
+    },
+    "minis": [
+      {
+        "clothes": "Penguin",
+        "accessory": "Beak"
+      },
+      {
+        "hat": "Beanie",
+        "clothes": "Penguin",
+        "accessory": "Beak"
+      },
+      {
+        "hat": "Headphones",
+        "clothes": "Penguin",
+        "accessory": "Beak"
+      },
+      {
+        "clothes": "Penguin",
+        "accessory": "Scarf"
+      },
+      {
+        "hat": "Big bow",
+        "clothes": "Penguin",
+        "accessory": "Beak"
+      }
+    ]
+  }
+}

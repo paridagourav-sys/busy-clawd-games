@@ -1,0 +1,13 @@
+{
+  "name": "Red nose",
+  "accessory": {
+    "on": "eyes",
+    "down": 3,
+    "picture": [
+      ".rr.",
+      "rcrr",
+      "rrrr",
+      ".rr."
+    ]
+  }
+}

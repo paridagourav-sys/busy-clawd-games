@@ -1,0 +1,17 @@
+{
+  "name": "Teddy",
+  "accessory": {
+    "on": "hand",
+    "picture": [
+      ".TT..TT.",
+      ".TTTTTT.",
+      ".TiTTiT.",
+      ".ThiihT.",
+      "..TTTT..",
+      ".TThhTT.",
+      "TTThhTTT",
+      ".TTTTTT.",
+      ".TT..TT."
+    ]
+  }
+}

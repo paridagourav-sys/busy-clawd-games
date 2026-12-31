@@ -1,0 +1,15 @@
+{
+  "name": "Hair curlers",
+  "hat": {
+    "down": 1,
+    "picture": [
+      ".......cccccccc.......",
+      ".......CcCcCcCc.......",
+      ".......cccccccc.......",
+      ".cccccc.cccccc.cccccc.",
+      "cCcCcCc.CcCcCc.CcCcCcc",
+      "cCcCcCc.CcCcCc.CcCcCcc",
+      ".cccccc.cccccc.cccccc."
+    ]
+  }
+}

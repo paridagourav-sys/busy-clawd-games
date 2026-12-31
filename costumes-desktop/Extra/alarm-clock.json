@@ -1,0 +1,30 @@
+{
+  "name": "Alarm clock",
+  "hat": {
+    "down": 1,
+    "picture": [
+      ".rr......rr.",
+      "rr.oooooo.rr",
+      "..owwwkwwo..",
+      ".owwkwkwwwo.",
+      ".owwwkkwwwo.",
+      ".owwwwkwwwo.",
+      ".owwwwwwwwo.",
+      "..owwwwwwo..",
+      "...oooooo...",
+      "..o......o.."
+    ],
+    "back": [
+      ".rr......rr.",
+      "rr.oooooo.rr",
+      "..oooooooo..",
+      ".oooooooooo.",
+      ".oooooooooo.",
+      ".oooooooooo.",
+      ".oooooooooo.",
+      "..oooooooo..",
+      "...oooooo...",
+      "..o......o.."
+    ]
+  }
+}

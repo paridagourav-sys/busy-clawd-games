@@ -6,6 +6,7 @@ import type { Everyone, Look } from '../types'
 import { CREWS } from './crews'
 import { test } from './patient'
 import { packOfTeam, packOfThing } from './packs'
+import { MARKETPLACE } from './stall'
 import { RACKS } from './window'
 
 const window = <S extends 'desktop' | 'terminal' | 'vscode' | 'mobile'>(surface: S, bodyColumns = 67, placement: 'dock' | 'widget' = 'dock') =>
@@ -61,8 +62,10 @@ const go = async (ui: Ui, ...keys: string[]): Promise<void> => {
 }
 /** Everything marked as on, by its key. */
 const marked = async (ui: Ui): Promise<string[]> => (await ui.findAll({ type: 'Button' })).filter(one => labelOf(one).endsWith(', on now')).map(({ key }) => key ?? '')
+/** The six at the top, him first and then his minis, wherever each of them stands. */
+const people = async (ui: Ui) => (await buttons(ui, 'who')).sort(({ key: one = '' }, { key: other = '' }) => (one < other ? -1 : 1))
 /** What each of them is said to wear, as the six at the top say it. */
-const worn = async (ui: Ui): Promise<string[]> => (await buttons(ui, 'who')).map(one => labelOf(one).replace(', being dressed', '').replace(/^[^,]*, /, ''))
+const worn = async (ui: Ui): Promise<string[]> => (await people(ui)).map(one => labelOf(one).replace(', being dressed', '').replace(/^[^,]*, /, ''))
 const saysOf = (look: Look): string => SLOTS.flatMap(slot => RACKS[slot][look[slot] ?? '']?.name ?? []).join(', ') || 'nothing on'
 const sayAll = (everyone: Everyone): string[] => PEOPLE.map(who => saysOf(lookOf(everyone, who)))
 const starOf = async (ui: Ui): Promise<string | undefined> => {
@@ -115,6 +118,26 @@ test('everything there is has one card with its name and its own picture, for hi
   await ui.unmount()
 })
 
+test('a line leads to the marketplace, wherever there is something to pick, and only in the app', async ($, on) => {
+  engine(on)
+  const leads = async (ui: Pick<Mounted<'desktop', 'Pane'>, 'findAll'>): Promise<string[]> => (await ui.findAll({ type: 'Link' })).map(({ props }) => String(props.href))
+  const ui = await $.ui.mount(window('desktop'))
+  for (const tab of TABS) {
+    await go(ui, `tab-${tab}`)
+    expect(await leads(ui)).toEqual([MARKETPLACE])
+  }
+  await go(ui, 'side-animations')
+  expect(await leads(ui)).toEqual([MARKETPLACE])
+  await go(ui, 'side-settings')
+  expect(await leads(ui)).toEqual([])
+  await go(ui, 'side-cosmetics', 'tab-schedule')
+  expect(await leads(ui)).toEqual([])
+  await ui.unmount()
+  const inTerminal = await $.ui.mount(window('terminal'))
+  expect((await inTerminal.findAll({ type: 'Link' })).length).toBe(0)
+  await inTerminal.unmount()
+})
+
 test('a card puts a thing on, another in its place, and the same again takes it off', async ($, on) => {
   engine(on)
   const ui = await $.ui.mount(window('desktop'))
@@ -145,7 +168,7 @@ test('only the one who is selected is dressed and undressed, and is marked', asy
   await go(ui, 'tab-hat')
   for (const who of PEOPLE) {
     await go(ui, `who-${who}`)
-    expect((await buttons(ui, 'who')).map(one => labelOf(one).endsWith(', being dressed'))).toEqual(PEOPLE.map(one => one === who))
+    expect((await people(ui)).map(one => labelOf(one).endsWith(', being dressed'))).toEqual(PEOPLE.map(one => one === who))
     expect(await marked(ui)).toEqual([])
     expect(await ui.find({ key: 'undress' })).toBeUndefined()
     await go(ui, `hat-${hat}`)
@@ -183,7 +206,7 @@ test('a crew is for everyone, and is marked once all six match it', async ($, on
 test('where there are whole looks all six are selected, and a click on one of them goes on to what there is for that one', async ($, on) => {
   engine(on)
   const ui = await $.ui.mount(window('desktop'))
-  const selected = async (): Promise<number[]> => (await buttons(ui, 'who')).flatMap((one, who) => (labelOf(one).endsWith(', being dressed') ? [who] : []))
+  const selected = async (): Promise<number[]> => (await people(ui)).flatMap((one, who) => (labelOf(one).endsWith(', being dressed') ? [who] : []))
   /** The bars under them, as wide as they are. */
   const bars = async (): Promise<number> => (await ui.findAll({ type: 'Box' })).filter(({ props }) => props.height === 0.1 && props.marginTop === 0.8 && props.backgroundColor === 'claude').length
   const says = async (text: string): Promise<boolean> => JSON.stringify(await ui.findAll({ type: 'Text' })).includes(text)
@@ -213,7 +236,7 @@ test('where there are whole looks all six are selected, and a click on one of th
 
 test('what he comes with is in two packs: the basic teams with all they wear, and everything else', async ($, on) => {
   engine(on)
-  for (const surface of ['desktop', 'terminal'] as const) {
+  for (const surface of ['desktop', 'vscode'] as const) {
     const ui = (await $.ui.mount(window(surface))) as Ui & { unmount: () => Promise<void> }
     const keysOf = async (kind: string): Promise<string[]> => (await buttons(ui, kind)).map(({ key = '' }) => key.slice(kind.length + 1))
     const names = async (kind: string): Promise<string[]> => (await buttons(ui, kind)).map(one => labelOf(one).replace(/, showing$| \(on\)$/, ''))
@@ -244,7 +267,7 @@ test('what he comes with is in two packs: the basic teams with all they wear, an
 
 test('one field finds costumes from every pack, animations and settings, and what was found does what it does elsewhere', async ($, on) => {
   engine(on)
-  for (const surface of ['desktop', 'terminal'] as const) {
+  for (const surface of ['desktop', 'vscode'] as const) {
     const ui = (await $.ui.mount(window(surface))) as Mounted<'desktop', 'Pane'>
     const names = async (kind: string): Promise<string[]> => (await buttons(ui, kind)).map(one => labelOf(one).replace(/, (showing|on now)$| \(on\)$/, ''))
     const says = async (text: string): Promise<boolean> => JSON.stringify([await ui.findAll({ type: 'Text' }), await ui.findAll({ type: 'Button' })]).includes(text)
@@ -469,7 +492,7 @@ test('whatever has an edge says how much room there is inside it on every side, 
 
 test('every tab can be drawn on every surface, with keys and names of their own, and is small enough to send', async ($, on) => {
   engine(on)
-  for (const surface of ['desktop', 'terminal', 'vscode', 'mobile'] as const) {
+  for (const surface of ['desktop', 'vscode', 'mobile'] as const) {
     const ui: Ui & { drawn: () => Promise<unknown>; unmount: () => Promise<void> } = await $.ui.mount(window(surface))
     await go(ui, 'tab-crews', `crew-${first[0]}`, 'star', `crew-${second[0]}`, 'star')
     for (const tab of TABS) {
@@ -529,4 +552,17 @@ test('it always opens at Basic, whatever they have on and wherever it was left, 
   await go(ui, 'undress-all')
   await him.unmount()
   await ui.unmount()
+})
+
+test('they stand there as they do on the message box: he is at the right end, with the first of them next to him', async ($, on) => {
+  engine(on)
+  const order = async (columns: number): Promise<(string | undefined)[]> => {
+    const ui = await $.ui.mount(window('desktop', columns))
+    const keys = (await buttons(ui, 'who')).map(({ key }) => key)
+    await ui.unmount()
+    return keys
+  }
+  expect(await order(67)).toEqual(['who-5', 'who-4', 'who-3', 'who-2', 'who-1', 'who-0'])
+  // In two rows he is on top.
+  expect(await order(39)).toEqual(['who-0', 'who-5', 'who-4', 'who-3', 'who-2', 'who-1'])
 })

@@ -1,0 +1,22 @@
+{
+  "name": "Striped jumper",
+  "clothes": {
+    "sleeves": "n",
+    "picture": [
+      "wwwwwwwwwwwwwwwwwwwwwwwl",
+      "nnnnnnnnnnnnnnnnnnnnnnnn",
+      "wwwwwwwwwwwwwwwwwwwwwwwl",
+      "nnnnnnnnnnnnnnnnnnnnnnnn",
+      "wwwwwwwwwwwwwwwwwwwwwwwl",
+      "nnnnnnnnnnnnnnnnnnnnnnnn"
+    ],
+    "back": [
+      "wwwwwwwwwwwwwwwwwwwwwwwl",
+      "nnnnnnnnnnnnnnnnnnnnnnnn",
+      "wwwwwwwwwwwwwwwwwwwwwwwl",
+      "nnnnnnnnnnnnnnnnnnnnnnnn",
+      "wwwwwwwwwwwwwwwwwwwwwwwl",
+      "nnnnnnnnnnnnnnnnnnnnnnnn"
+    ]
+  }
+}

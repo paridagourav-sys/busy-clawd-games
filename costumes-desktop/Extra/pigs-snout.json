@@ -1,0 +1,15 @@
+{
+  "name": "Pig’s snout",
+  "accessory": {
+    "on": "eyes",
+    "down": 4,
+    "picture": [
+      "..cccccc..",
+      ".cccccccc.",
+      "ccCCccCCcc",
+      "ccCCccCCcc",
+      ".cccccccc.",
+      "..cccccc.."
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Hero mask",
+  "accessory": {
+    "on": "eyes",
+    "down": -1,
+    "picture": [
+      "rrrr................rrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrr",
+      ".rrrrrrrrrrrrrrrrrrrrrr.",
+      ".rrrrrrrrrrrrrrrrrrrrrr.",
+      ".rrrrrrrr......rrrrrrrr.",
+      ".rrrrrrrr......rrrrrrrr."
+    ]
+  }
+}

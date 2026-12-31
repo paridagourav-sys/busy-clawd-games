@@ -1,0 +1,15 @@
+{
+  "name": "Crown",
+  "hat": {
+    "down": 1,
+    "picture": [
+      "oo....oo....oo",
+      "oo...oooo...oo",
+      "ooo.oooooo.ooo",
+      "oooooooooooooo",
+      "oorroobboorroo",
+      "oorroobboorroo",
+      "OOOOOOOOOOOOOO"
+    ]
+  }
+}

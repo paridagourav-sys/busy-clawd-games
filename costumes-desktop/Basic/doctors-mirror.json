@@ -1,0 +1,24 @@
+{
+  "name": "Doctor’s mirror",
+  "hat": {
+    "down": 4,
+    "picture": [
+      "........pppppppp........",
+      ".......pppppppppp.......",
+      ".......pppyyyyppp.......",
+      ".......pppywwyppp.......",
+      "kkkkkkkpppywwypppkkkkkkk",
+      "kkkkkkkpppyyyypppkkkkkkk",
+      ".......pppppppppp......."
+    ],
+    "back": [
+      "........................",
+      "........................",
+      "........................",
+      "........................",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "........................"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Check shirt and tool belt",
+  "clothes": {
+    "sleeves": "r",
+    "picture": [
+      "RRrrrrRRrrrrRRrrrrRRrrrr",
+      "RRRRRRRRRRRRRRRRRRRRRRRR",
+      "RRrrrrRRrrrrRRrrrrRRrrrr",
+      "ddtttttdddoooodddtttttdd",
+      "ddtttttdddoooodddtttttdd",
+      "rrtttttrrrrrrrrrrtttttrr"
+    ],
+    "back": [
+      "RRrrrrRRrrrrRRrrrrRRrrrr",
+      "RRRRRRRRRRRRRRRRRRRRRRRR",
+      "RRrrrrRRrrrrRRrrrrRRrrrr",
+      "dddddddddddddddddddddddd",
+      "dddddddddddddddddddddddd",
+      "rrrrrrrrrrrrrrrrrrrrrrrr"
+    ]
+  }
+}

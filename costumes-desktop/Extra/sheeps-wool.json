@@ -1,0 +1,17 @@
+{
+  "name": "Sheep’s wool",
+  "hat": {
+    "down": 4,
+    "picture": [
+      "......lllllll...lllllll.......",
+      "....lllwwwwwwllllwwwwwwll.....",
+      "...llwwwwwwwwwwwwwwwwwwwwl....",
+      "..llwwwwwwwwwwwwwwwwwwwwwwl...",
+      "..lwwwwwwwwwwwwwwwwwwwwwwww...",
+      "..lwwwwwwwwwwwwwwwwwwwwwwww...",
+      "kkkkwwwwwwwwwwwwwwwwwwwwwwkkkk",
+      "kkkklwwww.lwwwwwwww.lwwww.kkkk",
+      ".kk........................kk."
+    ]
+  }
+}

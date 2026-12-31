@@ -41,7 +41,7 @@ type Window = { left: number; top: number; right: number; bottom: number }
  * passing the time: 1 while he is, falling to 0 as he puts it away. `lean` is how far he leans toward his screen, off his
  * feet, `shrug` how far his arms are up, `raised` how much further each of them is, `dip` how far his head has gone down, and
  * `turned` how far his front has gone round to one side. `head` is where the top
- * left of him was last drawn, `arms` where that of each of his arms was, and `lid` the top of a laptop he sits behind. `fit` is
+ * left of him was last drawn, `moved` how far that was from where he was told to be, `arms` where that of each of his arms was, and `lid` the top of a laptop he sits behind. `fit` is
  * there while something of his is drawn
  * on a mini, half as big: where on it his own left side and the top of his head come. `isCoarse` is for a drawing
  * with no room for anything finer than two of his pixels, and `isCoarsest` for one with no room for anything lower than four.
@@ -50,18 +50,20 @@ type Window = { left: number; top: number; right: number; bottom: number }
  * hands are `isAside` behind a laptop: down at its sides, and not at the end of his arms. `isLetGo` is
  * there while he is drawn without what he holds.
  */
-export const paint: { parts: Part[]; origin: number; drop: number; isBlinking: boolean; window?: Window | undefined; into: number; lean: number; shrug: number; raised: readonly [left: number, right: number]; dip: number; turned: number; head: readonly [number, number]; arms: readonly [left: readonly [number, number], right: readonly [number, number]]; lid?: number | undefined; fit?: readonly [number, number] | undefined; isCoarse: boolean; isCoarsest: boolean; wider: number; sunk?: readonly [collar: number, down: number] | undefined; isAside?: boolean; isLetGo?: boolean } = {
+export const paint: { parts: Part[]; origin: number; drop: number; isBlinking: boolean; window?: Window | undefined; into: number; lean: number; toMinis: number; shrug: number; raised: readonly [left: number, right: number]; dip: number; turned: number; moved: readonly [number, number]; head: readonly [number, number]; arms: readonly [left: readonly [number, number], right: readonly [number, number]]; lid?: number | undefined; fit?: readonly [number, number] | undefined; isCoarse: boolean; isCoarsest: boolean; wider: number; sunk?: readonly [collar: number, down: number] | undefined; isAside?: boolean; isLetGo?: boolean } = {
   parts: [],
   origin: LEFT,
   drop: 0,
   isBlinking: false,
   into: 1,
   lean: 0,
+  toMinis: -3,
   shrug: 0,
   raised: [0, 0],
   dip: 0,
   turned: 0,
   head: [0, 0],
+  moved: [0, 0],
   arms: [[0, 0], [0, 0]],
   isCoarse: false,
   isCoarsest: false,
@@ -231,6 +233,10 @@ export const dressed: {
   isTied?: boolean
   hasNightcap?: boolean
   hat?: Worn
+  /** In a terminal, how high what he wears is. It is a part of him there. */
+  cap?: number
+  /** And whether he takes that off for his nightcap, which is done once that is this far on its way. */
+  isTakenOff?: true
 } = {}
 export type View = readonly [left: number, right: number, low: number, high?: number]
 /**
@@ -239,23 +245,58 @@ export type View = readonly [left: number, right: number, low: number, high?: nu
  * `isOnEars` is one that is where his headphones would go.
  */
 export type Worn = { x: number; y: number; draw: (x: number, y: number) => void; tall: number; over: (from: number, to: number) => number; isOnEars: boolean }
+export const OFF_BY = 0.5
+/** Half a character of a terminal, which is as fine as anything he wears there gets: whole ones to either side, and halves up and down. */
+export const STEP = 4
+const toStep = (n: number): number => STEP * Math.round(n / STEP)
+/** How high what he wears in a terminal is, or 0 with nothing on. In the app there is no such thing. */
+const wornHigh = (): number | undefined => dressed.cap ?? (paint.isCoarse ? 0 : undefined)
+/**
+ * Where the top left of a head goes. In a terminal everyone moves by steps, or they would get wider, narrower or lower from one picture to
+ * the next. What is worn there is a part of whoever has it on, so they go no further up than there is room for it. Where his own pixels begin, so does a character.
+ */
+export const settled = (x: number, y: number, tall = wornHigh()): readonly [number, number] => {
+  if (tall === undefined) return [Math.round(x), Math.round(y)]
+  const drop = half(paint.drop)
+
+  return [toStep(x), Math.max(tall, toStep(y + drop)) - drop]
+}
+/**
+ * Something small for a terminal, spelled out dot by dot from its top left: a letter for each color, and `.` for nothing. It keeps its shape wherever it goes, as it
+ * moves from dot to dot. Two by two of them make a character, which has two colors at most, or one if there is nothing in some of it.
+ */
+export const dotted = (x: number, y: number, rows: readonly string[], inks: Readonly<Record<string, string>>): void => {
+  const drop = half(paint.drop)
+  const [left, top] = [2 * Math.round(x / 2), toStep(y + drop) - drop]
+  rows.forEach((row, j) => {
+    for (const { 0: some, index } of row.matchAll(/([^.])\1*/g)) put(left + index * 2, top + j * STEP, some.length * 2, STEP, inks[some[0] ?? ''] ?? INK)
+  })
+}
+/** The same for anything else of him that is at his side. */
+const beside = (x: number): number => (wornHigh() === undefined ? x : toStep(x))
 export const body = (x: number, y: number, h = 16): void => {
   const dip = Math.round(paint.dip)
-  r(x + paint.lean, y + dip, 24, h - dip, CLAY)
-  paint.head = [Math.round(x + paint.lean), Math.round(y + dip)]
-  dressed.body?.(Math.round(x + paint.lean), Math.round(y + dip), Math.round(h - dip))
+  const [left, top] = settled(x + paint.lean, y + dip)
+  const isSmooth = wornHigh() === undefined
+  if (isSmooth) r(x + paint.lean, y + dip, 24, h - dip, CLAY)
+  else put(left, top, 24, y + h - top, CLAY)
+  paint.head = [left, top]
+  paint.moved = isSmooth ? [0, 0] : [left - x - paint.lean, top - y - dip]
+  dressed.body?.(left, top, Math.round(isSmooth ? h - dip : y + h - top))
 }
 export const stub = (x: number, y: number, isRight = false): void => {
   const up = paint.shrug + paint.raised[isRight ? 1 : 0]
-  r(x + paint.lean, y - up, 5, 4, CLAY)
-  const at = [Math.round(x + paint.lean), Math.round(y - up)] as const
+  // The right one begins a pixel under his side.
+  const left = isRight ? beside(x + 1 + paint.lean) - 1 : beside(x + paint.lean)
+  r(left, y - up, 5, 4, CLAY)
+  const at = [Math.round(left), Math.round(y - up)] as const
   paint.arms = isRight ? [paint.arms[0], at] : [at, paint.arms[1]]
   if (dressed.arm === undefined) return
   const { length } = paint.parts
   dressed.arm(at[0], at[1], isRight)
   dressed.sleeve = paint.parts.length - length
 }
-export const legs = (x: number, y: number): void => [2, 6, 16, 20].forEach(q => r(x + q, y - 1, 2, 5, CLAY))
+export const legs = (x: number, y: number): void => [2, 6, 16, 20].forEach(q => r(beside(x) + q, y - 1, 2, 5, CLAY))
 export const hand = (x: number, y: number): void => r(x, y - paint.shrug, 4, 4, HAND)
 export const keys = (x: number, y: number, n: number, gap: number): void => times(n, i => r(x + i * gap, y, gap > 3 ? 2 : 1, 1, GRAY))
 /** How far each eye reaches from where it is counted from, to its left and its right. */
@@ -271,7 +312,10 @@ const inView = (left: number, y: number, look: Look, gap: number): readonly [num
 
   return [Math.max(from, Math.min(to - wide, left)), Math.max(top + (view[3] ?? 0), Math.min(y, top + view[2] - 4)), wide]
 }
-export const eyes = (ahead: number, high: number, look: Look, apart = 12): void => {
+export const eyes = (toLeft: number, up: number, look: Look, apart = 12): void => {
+  // They go along with his head, a step at a time as well, and stay out from under what he wears.
+  const [along, down] = paint.moved
+  const [ahead, high] = wornHigh() === undefined ? [toLeft, up] : [toLeft + along, paint.head[1] + Math.max(STEP, toStep(up + down - paint.head[1]))]
   // Whoever smiles at a click comes back here with where his eyes are then, and has everything drawn there instead.
   if (clicked.him?.(ahead, high, apart) === true) return
   // What is on his face stays where it is as he smiles or blinks.
@@ -280,7 +324,8 @@ export const eyes = (ahead: number, high: number, look: Look, apart = 12): void 
   ;[left, left + gap].forEach((x, i) => {
     if ((look === 'open' && !paint.isBlinking) || (look === 'peek' && i === 1)) return r(x, y, 2, 4, INK)
     if (look === 'stir' && i === 1) return r(x, y + 2, 2, 2, INK)
-    if (look !== 'happy') return r(x - 1, y + 2, 4, 1, INK)
+    // On a step it would come out as one further down.
+    if (look !== 'happy') return r(x - 1, y + (wornHigh() === undefined ? 2 : 1), 4, 1, INK)
     r(x - 2, y + 2, 2, 2, INK)
     r(x, y, 2, 2, INK)
     r(x + 2, y + 2, 2, 2, INK)

@@ -1,0 +1,33 @@
+{
+  "name": "Santa’s workshop",
+  "team": {
+    "him": {
+      "hat": "Santa hat",
+      "clothes": "Santa suit",
+      "accessory": "White beard"
+    },
+    "minis": [
+      {
+        "hat": "Elf’s hat",
+        "clothes": "Christmas jumper"
+      },
+      {
+        "hat": "Reindeer antlers",
+        "accessory": "Red nose"
+      },
+      {
+        "hat": "Elf’s hat",
+        "clothes": "Dungarees"
+      },
+      {
+        "hat": "Big bow",
+        "clothes": "Present"
+      },
+      {
+        "hat": "Elf’s hat",
+        "clothes": "Christmas jumper",
+        "accessory": "Round glasses"
+      }
+    ]
+  }
+}

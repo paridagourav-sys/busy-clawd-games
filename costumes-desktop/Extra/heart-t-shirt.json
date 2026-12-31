@@ -1,0 +1,22 @@
+{
+  "name": "Heart T-shirt",
+  "clothes": {
+    "sleeves": "w",
+    "picture": [
+      "wwwwwwwwxxxxxxxxwwwwwwwl",
+      "wwwwwwwwwwrrwrrwwwwwwwwl",
+      "wwwwwwwwwrrrrrrrwwwwwwwl",
+      "wwwwwwwwwwrrrrrwwwwwwwwl",
+      "wwwwwwwwwwwrrrwwwwwwwwwl",
+      "llllllllllllrlllllllllll"
+    ],
+    "back": [
+      "wwwwwwwwwwwwwwwwwwwwwwwl",
+      "wwwwwwwwwwwwwwwwwwwwwwwl",
+      "wwwwwwwwwwwwwwwwwwwwwwwl",
+      "wwwwwwwwwwwwwwwwwwwwwwwl",
+      "wwwwwwwwwwwwwwwwwwwwwwwl",
+      "llllllllllllllllllllllll"
+    ]
+  }
+}

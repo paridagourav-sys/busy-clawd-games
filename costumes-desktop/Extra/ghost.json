@@ -1,0 +1,50 @@
+{
+  "name": "Ghost",
+  "clothes": {
+    "up": 14,
+    "picture": [
+      "......lllllllllllllll.......",
+      "...llllwwwwwwwwwwwwwwlll....",
+      ".lllwwwwwwwwwwwwwwwwwwwwll..",
+      "llwwwwwwwwwwwwwwwwwwwwwwwwl.",
+      "lwwwwwwwwwwwwwwwwwwwwwwwwww.",
+      "lwwwwwwwwwwwwwwwwwwwwwwwwww.",
+      "lwwwwwwwwwwwwwwwwwwwwwwwwww.",
+      "lwwwwwwwwwwwwwwwwwwwwwwwwww.",
+      "lwwwwwwwwwwwwwwwwwwwwwwwwww.",
+      "lwwwwwwwwwwwwwwwwwwwwwwwwww.",
+      "lwwwwwwwwwwwwwwwwwwwwwwwwww.",
+      ".wwwwwwwwwwwwwwwwwwwwwwwwww.",
+      ".wwwwwwwwwwwwwwwwwwwwwwwwww.",
+      "lwwwwwwwwwwwwwwwwwwwwwwwwww.",
+      "lwwwwwwwwwwwwwwwwwwwwwwwwww.",
+      "lwwwwwwwwwwwwwwwwwwwwwwwwww.",
+      "lwwwwwwwwwwwwwwwwwwwwwwwwww.",
+      "lwwwwwwwwwwwwwwwwwwwwwwwwww.",
+      "lwwwwwwwwwwwwwwwwwwwwwwwwww.",
+      "lwwwwwwwwlwwwwwwwwlwwwwwwww."
+    ],
+    "back": [
+      "......lllllllllllllll.......",
+      "...llllwwwwwwwwwwwwwwlll....",
+      ".lllwwwwwwwwwwwwwwwwwwwwll..",
+      "llwwwwwwwwwwwwwwwwwwwwwwwwl.",
+      "lwwwwwwwwwwwwwwwwwwwwwwwwww.",
+      "lwwwwwwwwwwwwwwwwwwwwwwwwww.",
+      "lwwwwwwwwwwwwwwwwwwwwwwwwww.",
+      "lwwwwwwwwwwwwwwwwwwwwwwwwww.",
+      "lwwwwwwwwwwwwwwwwwwwwwwwwww.",
+      "lwwwwwwwwwwwwwwwwwwwwwwwwww.",
+      "lwwwwwwwwwwwwwwwwwwwwwwwwww.",
+      ".wwwwwwwwwwwwwwwwwwwwwwwwww.",
+      ".wwwwwwwwwwwwwwwwwwwwwwwwww.",
+      "lwwwwwwwwwwwwwwwwwwwwwwwwww.",
+      "lwwwwwwwwwwwwwwwwwwwwwwwwww.",
+      "lwwwwwwwwwwwwwwwwwwwwwwwwww.",
+      "lwwwwwwwwwwwwwwwwwwwwwwwwww.",
+      "lwwwwwwwwwwwwwwwwwwwwwwwwww.",
+      "lwwwwwwwwwwwwwwwwwwwwwwwwww.",
+      "lwwwwwwwwlwwwwwwwwlwwwwwwww."
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Collar with a bell",
+  "accessory": {
+    "on": "neck",
+    "picture": [
+      "rrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrroorrrrrrrrrrr",
+      "..........oooo..........",
+      "..........oiio..........",
+      "...........oo..........."
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Big bow",
+  "hat": {
+    "down": 1,
+    "picture": [
+      "rrr..........rrr",
+      "rrrrr......rrrrr",
+      "rrrrrrRRRRrrrrrr",
+      "rRRrrrRRRRrrrRRr",
+      "rrrrrrRRRRrrrrrr",
+      "rrrrr......rrrrr",
+      "rrr..rr..rr..rrr",
+      "....rrr..rrr...."
+    ]
+  }
+}

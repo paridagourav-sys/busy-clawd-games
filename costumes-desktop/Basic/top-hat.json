@@ -1,0 +1,17 @@
+{
+  "name": "Top hat",
+  "hat": {
+    "down": 1,
+    "picture": [
+      "...kkkkkkkkkk...",
+      "...kkkkkkkkkk...",
+      "...kkkkkkkkkk...",
+      "...kkkkkkkkkk...",
+      "...kkkkkkkkkk...",
+      "...rrrrrrrrrr...",
+      "...rrrrrrrrrr...",
+      "kkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkk"
+    ]
+  }
+}

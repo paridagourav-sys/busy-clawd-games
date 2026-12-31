@@ -1,0 +1,22 @@
+{
+  "name": "Wizard’s robe",
+  "clothes": {
+    "sleeves": "o",
+    "picture": [
+      "vvvvvvooxxxxxxxxoovvvvvv",
+      "vvvvvvvooxxxxxxoovvvvvvv",
+      "vvvYvvvvooxxxxoovvvvvvvv",
+      "vvvvvvvvvvvvvvvvvvvYvvvv",
+      "vvvvvvvvvvvoovvvvvvvvvvv",
+      "vvvvvvYvvvvoovvvvvvvvvvv"
+    ],
+    "back": [
+      "vvvvvvvvvvvvvvvvvvvvvvvv",
+      "vvvvvvvvvvvvvvvvvvvvvvvv",
+      "vvvYvvvvvvvvvvvvvvvvvvvv",
+      "vvvvvvvvvvvvvvvvvvvYvvvv",
+      "vvvvvvvvvvvvvvvvvvvvvvvv",
+      "vvvvvvYvvvvvvvvvvvvvvvvv"
+    ]
+  }
+}

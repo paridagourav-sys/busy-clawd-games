@@ -1,0 +1,21 @@
+{
+  "name": "White beard",
+  "accessory": {
+    "on": "neck",
+    "down": -4,
+    "picture": [
+      "lll...................lll",
+      "lww.....lllllllll.....lww",
+      "lwwllllllwwwwwwwwllllllww",
+      "lwwwwwwwwwwwwwwwwwwwwwwww",
+      "lwwwwwwwwwwwwwwwwwwwwwwww",
+      "lwwwwwwwwwwwwwwwwwwwwwwww",
+      "lwwwwwwwwwwwwwwwwwwwwwwww",
+      ".lwwwwwwwwwwwwwwwwwwwwww.",
+      "..lwwwwwwwwwwwwwwwwwwww..",
+      "....lwwwwwwwwwwwwwwww....",
+      "......lwwwwwwwwwwww......",
+      ".........lwwwwww........."
+    ]
+  }
+}

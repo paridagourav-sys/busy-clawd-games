@@ -4,9 +4,10 @@ import type { Spent } from '../types'
 import { chosenNow } from './choices'
 import { companyNow } from './company'
 import { holds, keeper } from './keeper'
-import { isTicked, pick } from './repertoire'
+import { fits, isTicked, pick } from './repertoire'
 import type { Turn } from './repertoire'
 import { isTwelve, SPENT } from './spent'
+import { terminal } from './terminal'
 
 /**
  * Whether the account is out of usage, what he does meanwhile, and when to look whether there is some again. The timer for
@@ -30,15 +31,16 @@ const last = keeper({ from: kept => (typeof kept === 'string' ? kept : undefined
 export async function lookAtLast($: EngineInterface): Promise<void> {
   await last.lookAgain(holds($, 'spent'))
 }
-/** Which of them he can do just now. For the bar he needs two more, so there has to be room for them, and he may have as many. */
+/** Which of them he can do just now. In a terminal there is only one. For the bar he needs two more, so there has to be room for them, and he may have as many. */
 async function possible($: EngineInterface, isRoom: boolean): Promise<(turn: Turn) => boolean> {
   const hasTwo = isRoom && (await companyNow($)) >= 2
 
-  return ({ id }) => id !== 'bar' || hasTwo
+  return turn => fits(terminal.isHere)(turn) && (turn.id !== 'bar' || hasTwo)
 }
 async function choose($: EngineInterface, isRoom: boolean): Promise<string> {
   const how = pick(SPENT, await chosenNow($), last.known().now, await possible($, isRoom))?.id ?? 'slump'
-  void last.keep(holds($, 'spent'), how)
+  // In a terminal there is nothing to take turns with, and nobody in the app is to miss theirs for that.
+  if (!terminal.isHere) void last.keep(holds($, 'spent'), how)
 
   return how
 }

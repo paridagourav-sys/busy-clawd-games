@@ -1,0 +1,22 @@
+{
+  "name": "Lab coat",
+  "clothes": {
+    "sleeves": "w",
+    "picture": [
+      "wwwwwwplqqqqqqqqllwwwwwl",
+      "wwwwwwwplqqqqqqllwwwwwwl",
+      "wwwwwwwwplqqqqllwwrwwwwl",
+      "wwwwwwwwwplqqllwwprppwwl",
+      "wwwwwwwwwwwlwwwwwppppwwl",
+      "llllllllllllllllllllllll"
+    ],
+    "back": [
+      "wwwwwwwwwwwwwwwwwwwwwwwl",
+      "wwwwwwwwwwwwwwwwwwwwwwwl",
+      "wwwwwwwwwwwwwwwwwwwwwwwl",
+      "wwwwwwwwwwwwwwwwwwwwwwwl",
+      "wwwwwwwwwwwwwwwwwwwwwwwl",
+      "llllllllllllllllllllllll"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Fried egg",
+  "hat": {
+    "down": 3,
+    "picture": [
+      "........oooooo..........",
+      "....llloowooooolll......",
+      "..lllwwoooooooowwwlll...",
+      "lllwwwwwwwwwwwwwwwwwwll.",
+      "lwwwwwwwwwwwwwwwwwwwwww.",
+      ".lwwwwwwwwwwwwwwwwwwww..",
+      ".lwww.lwwww....lwww.....",
+      ".......lww.............."
+    ]
+  }
+}

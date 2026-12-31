@@ -273,6 +273,7 @@ test('given something else to wear he goes down for it, and it is there as he co
   expect([live.scene, live.outfit, isWhole(see(live), 2), live.since > SHIELD_IS_UP]).toEqual(['shielded', { hat: 'crown' }, true, true])
 })
 
+const SHADED = '#3c536a'
 test('in a terminal it is one plain shape in every style, wide at the top and down to a point', () => {
   for (const style of STYLES) {
     for (const computer of EVERYWHERE) {
@@ -281,7 +282,10 @@ test('in a terminal it is one plain shape in every style, wide at the top and do
         const live = begin(at({ act: 'shielded', computer }))
         const parts = see(live)
         const rows = parts.filter(([, , , , color]) => color === STEEL)
-        const wide = rows.map(([, , w]) => w)
+        // One half of it lies in the shade. They are as wide as each other, and side by side.
+        const shaded = parts.filter(([, , , , color]) => color === SHADED)
+        expect([style, computer, shaded.map(([x, y, w, h]) => [x, y, w, h])]).toEqual([style, computer, rows.map(([x, y, w, h]) => [x + w, y, w, h])])
+        const wide = rows.map(([, , w]) => 2 * w)
         expect([style, computer, wide]).toEqual([style, computer, [...wide].sort((a, b) => b - a)])
         expect([style, computer, wide[0], (wide.at(-1) ?? 99) <= 8]).toEqual([style, computer, 24, true])
         // On whole characters, so that none of its sides runs into its neighbour.

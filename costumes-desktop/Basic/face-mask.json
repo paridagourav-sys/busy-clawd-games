@@ -1,0 +1,15 @@
+{
+  "name": "Face mask",
+  "accessory": {
+    "on": "eyes",
+    "down": 6,
+    "picture": [
+      "bbbbbbbbbbbbbb",
+      "bbwwwwwwwwwwbb",
+      "bbbbbbbbbbbbbb",
+      "bbwwwwwwwwwwbb",
+      "bbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbb"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Mushroom",
+  "hat": {
+    "down": 1,
+    "picture": [
+      "........rrrrrrrrrrrr........",
+      ".....rrrrrwwwwrrrrrrrrr.....",
+      "...rrrrrrwwwwwwrrrrwwrrrr...",
+      "..rrwwrrrwwwwwwrrrwwwwrrrr..",
+      ".rrwwwwrrrwwwwrrrrwwwwrrrrr.",
+      ".rrwwwwrrrrrrrrrrrrwwrrwwrr.",
+      "rrrrwwrrrrrrrrrrrrrrrrrwwrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+      ".hhhhhhhhhhhhhhhhhhhhhhhhhh."
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Stack of books",
+  "hat": {
+    "down": 1,
+    "picture": [
+      "....rrrrrrrrrrrr..",
+      "....rwwwwwwwwwww..",
+      "....rrrrrrrrrrrr..",
+      "luuuuuuuuuuuuuu...",
+      "lwwwwwwwwwwwwwu...",
+      ".uuuuuuuuuuuuuu...",
+      "gggggggggggggggggg",
+      "gwwwwwwwwwwwwwwwww",
+      "gggggggggggggggggg"
+    ]
+  }
+}

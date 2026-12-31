@@ -1,0 +1,18 @@
+{
+  "name": "Party hat",
+  "hat": {
+    "down": 1,
+    "picture": [
+      "....bb....",
+      "....bb....",
+      "....cc....",
+      "...cccc...",
+      "...oooo...",
+      "..cccccc..",
+      "..cccccc..",
+      ".oooooooo.",
+      ".cccccccc.",
+      "cccccccccc"
+    ]
+  }
+}

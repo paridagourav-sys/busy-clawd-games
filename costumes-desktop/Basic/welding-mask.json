@@ -1,0 +1,46 @@
+{
+  "name": "Welding mask",
+  "hat": {
+    "down": 12,
+    "picture": [
+      ".........YYYYYY.........",
+      ".....YYYYYYYYYYYYYY.....",
+      "...YYYYYYYYYYYYYYYYYY...",
+      "...YYYYYYYYYYYYYYYYYY...",
+      "..YYYYYYYYYYYYYYYYYYYY..",
+      ".OOOOOOOOOOOOOOOOOOOOOO.",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkGGGGGGGGGGGGGGGGGGGGkk",
+      "kkGGGGGGGGGGGGGGGGGGGGkk",
+      "kkGGGGGGGGGGGGGGGGGGGGkk",
+      "kkGGGGGGGGGGGGGGGGGGGGkk",
+      "kkGGGGGGGGGGGGGGGGGGGGkk",
+      "kkGGGGGGGGGGGGGGGGGGGGkk",
+      "kkGGGGGGGGGGGGGGGGGGGGkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      ".kkkkkkkkkkkkkkkkkkkkkk.",
+      "...kkkkkkkkkkkkkkkkkk..."
+    ],
+    "back": [
+      ".........YYYYYY.........",
+      ".....YYYYYYYYYYYYYY.....",
+      "...YYYYYYYYYYYYYYYYYY...",
+      "...YYYYYYYYYYYYYYYYYY...",
+      "..YYYYYYYYYYYYYYYYYYYY..",
+      ".OOOOOOOOOOOOOOOOOOOOOO.",
+      "........................",
+      "........................",
+      "........................",
+      "........................",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "........................",
+      "........................",
+      "........................",
+      "........................",
+      "........................",
+      "........................"
+    ]
+  }
+}

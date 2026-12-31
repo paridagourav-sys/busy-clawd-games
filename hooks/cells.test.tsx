@@ -2,7 +2,8 @@ import { expect } from 'claude-code/testing'
 
 import type { Look } from '../types'
 import { ARRIVALS } from './arrivals'
-import { ACROSS, BLOCKS, cells, columnsFor, ROWS, styleFor, STYLES } from './cells'
+import { CAPS } from './caps'
+import { ACROSS, BLOCKS, cells, columnsFor, ROWS, signed, styleFor, STYLES } from './cells'
 import type { Run, Style } from './cells'
 import { CREWS } from './crews'
 import { IDLES } from './idles'
@@ -50,7 +51,7 @@ test('there is one character for each way to fill eight dots', () => {
 })
 
 test('every frame of every scene fills its characters, in every style, and is little enough to draw', () => {
-  const known = { blocks: new Set(BLOCKS.filter(one => !SCARCE.includes(one))), quarters: new Set(' ▀▄▌▐▚▞▘▝▖▗▛▜▙▟█') }
+  const known = { blocks: new Set([...BLOCKS.filter(one => !SCARCE.includes(one)), ...'zZ│─╭╮']), quarters: new Set(' ▀▄▌▐▚▞▘▝▖▗▛▜▙▟█━▂╸╺^zZ│─╭╮') }
   const helpers: Helper[] = [{ id: 0, age: 30, place: 0 }]
   const wrong: unknown[] = []
   coarsely(() => {
@@ -142,9 +143,32 @@ test('an eye that is shut can still be seen', () => {
   })
 })
 
-test('in quarters a shut eye is not as dark as an open one, or he would sleep with his eyes wide open', () => {
-  const colorsWith = (...eye: Part): boolean => dotsOf(cells([[24, 24, 24, 20, CLAY], eye], 0, 'quarters')).flat().includes(INK)
-  expect([colorsWith(28, 32, 2, 4, INK), colorsWith(27, 34, 4, 1, INK)]).toEqual([true, false])
+test('in quarters his eyes are thin lines while they are shut, and arches as he smiles, both the same and well inside his face wherever that is', () => {
+  /** Which signs there are, and how many characters of him there are to the left and to the right of each. */
+  const signsIn = (...eyes: Part[]): readonly (readonly [string, number, number])[] =>
+    cells([[24, 24, 24, 20, CLAY], ...eyes], 0, 'quarters').flatMap(row => {
+      const all = row.flatMap(({ text, color, backgroundColor }) => [...text].map(one => ({ one, isHim: color === CLAY || backgroundColor === CLAY })))
+      return all.flatMap(({ one }, i) => (/[━▂^]/.test(one) ? [[one, all.slice(0, i).filter(({ isHim }) => isHim).length, all.slice(i + 1).filter(({ isHim }) => isHim).length] as const] : []))
+    })
+  for (let x = 26; x <= 33; x++) {
+    for (let y = 28; y < 36; y++) {
+      const shut = signsIn([x, y + 2, 4, 1, INK], [x + 12, y + 2, 4, 1, INK])
+      const smile = signsIn(...[x, x + 12].flatMap((eye): Part[] => [[eye - 2, y + 2, 2, 2, INK], [eye, y, 2, 2, INK], [eye + 2, y + 2, 2, 2, INK]]))
+      for (const [signs, all] of [[shut, '━▂'], [smile, '^']] as const) {
+        expect([x, y, signs.length, signs[0]?.[0] === signs[1]?.[0], all.includes(signs[0]?.[0] ?? '?')]).toEqual([x, y, 2, true, true])
+        expect([x, y, signs.every(([, left, right]) => left > 0 && right > 0)]).toEqual([x, y, true])
+      }
+    }
+  }
+})
+
+test('a letter has a character for itself, and is only there while nothing is in front of any of it', () => {
+  const textOf = (...parts: Part[]): string => cells(parts, 0, 'quarters').map(row => row.map(({ text }) => text).join('')).join('').replaceAll(' ', '')
+  const z: Part = [50, 10, 4, 8, signed(LINE, 'z')]
+  expect(textOf(z)).toBe('z')
+  expect(textOf(z, [52, 8, 2, 4, CLAY])).not.toContain('z')
+  // On something it has the color of that behind it.
+  expect(cells([[40, 0, 24, 24, PAPER], z], 0, 'quarters').flat().find(({ text }) => text === 'z')).toEqual({ text: 'z', color: LINE, backgroundColor: PAPER })
 })
 
 test('lines of writing stay apart in every style, wherever the page has scrolled to', () => {
@@ -247,10 +271,9 @@ test('he is made of blocks only where they are sure to be there, and of whatever
   expect([undefined, '', 'dots', 3].map(name => styleFor(name, { term: xterm }))).toEqual(['quarters', 'quarters', 'quarters', 'quarters'])
 })
 
-const THINGS: Look[] = (['hat', 'clothes', 'accessory'] as const).flatMap(slot => Object.keys(WARDROBE[slot]).map(id => ({ [slot]: id })))
-const LOOKS: Look[] = [...THINGS, ...Object.values(CREWS).map(({ him }) => him)]
+const LOOKS: Look[] = Object.keys(CAPS).map(hat => ({ hat }))
 
-test('whatever he has on can be seen, in every style', () => {
+test('whatever there is for a terminal can be seen on him, in every style', () => {
   const wrong: unknown[] = []
   for (const style of STYLES) {
     const seen = (look?: Look): string => JSON.stringify(cells(coarsely(() => frame('idle', 0, 0, undefined, undefined, 0, undefined, false, look && { outfit: look }), style), 0, style))
@@ -265,7 +288,8 @@ const hiddenEyes = (parts: readonly Part[], style: Style): number[] => {
   const dots = dotsOf(cells(parts, 0, style))
 
   return parts.flatMap(([x, y, w, h, color], i) => {
-    if (color !== INK || w !== 2 || h !== 4 || parts.slice(i + 1).some(([left, top, wide, high]) => left < x + w && x < left + wide && top < y + h && y < top + high)) return []
+    // The dots of a thought are the same, but over his head.
+    if (color !== INK || w !== 2 || h !== 4 || y < 24 || parts.slice(i + 1).some(([left, top, wide, high]) => left < x + w && x < left + wide && top < y + h && y < top + high)) return []
     // Dark, or open to the dark behind him, somewhere right where it is. One that looks up may be a dot lower, to be all on his face.
     const isAt = (a: number, b: number, ...ways: unknown[]): boolean => ways.includes(dots[Math.floor(y / 2) + b]?.[Math.floor(x / 2) + a])
     const isThere = [0, 1].some(a => isAt(a, 0, INK, undefined) || isAt(a, 1, INK, undefined) || isAt(a, 2, INK))
@@ -274,7 +298,7 @@ const hiddenEyes = (parts: readonly Part[], style: Style): number[] => {
   })
 }
 
-test('nothing he has on his face hides an eye that would show in the app', () => {
+test('nothing he has on hides an eye that would show in the app', () => {
   const wrong: unknown[] = []
   for (const style of ['blocks', 'quarters'] as const) {
     for (const look of LOOKS) {
@@ -289,12 +313,25 @@ test('nothing he has on his face hides an eye that would show in the app', () =>
 const miniIn = (style: Style, look?: Look, age = 30, more: Partial<Helper> = {}): Run[][] =>
   cells(coarsely(() => frame('idle', 0, 0, undefined, { helpers: [{ id: 0, age, place: 0, ...(look && { wears: look }), ...more }], room: 1 }), style), 1, style)
 
-test('a mini shows its hat, and the color of its clothes, and always both its eyes', () => {
+test('nothing from his wardrobe in the app is drawn in a terminal, on him or on a mini', () => {
+  const bare = (style: Style): string => JSON.stringify([cells(coarsely(() => frame('idle', 0, 0), style), 0, style), miniIn(style, {})])
+  const wrong: unknown[] = []
+  const others = (['hat', 'clothes', 'accessory'] as const).flatMap(slot => Object.keys(WARDROBE[slot]).filter(id => slot !== 'hat' || !Object.hasOwn(CAPS, id)).map((id): Look => ({ [slot]: id })))
+  for (const style of STYLES) {
+    const none = bare(style)
+    for (const look of [...others, ...Object.values(CREWS).map(({ him: { hat, ...rest } }) => rest)]) {
+      const him = cells(coarsely(() => frame('idle', 0, 0, undefined, undefined, 0, undefined, false, { outfit: look }), style), 0, style)
+      if (JSON.stringify([him, miniIn(style, look)]) !== none) wrong.push([style, look])
+    }
+  }
+  expect(wrong).toEqual([])
+})
+
+test('a mini shows its hat, and always both its eyes', () => {
   const wrong: unknown[] = []
   for (const style of ['blocks', 'quarters'] as const) {
     const bare = JSON.stringify(miniIn(style, {}))
-    // Glasses and the like are left out, as its whole face is six dots wide.
-    for (const look of [...THINGS.filter(({ accessory }) => accessory === undefined), { accessory: 'wings' }, { accessory: 'bat' }]) {
+    for (const look of LOOKS) {
       const rows = miniIn(style, look)
       if (JSON.stringify(rows) === bare) wrong.push([style, look, 'is not to be seen'])
       const face = dotsOf(rows).slice(4 * 4 + 3, 5 * 4 + 2).map(row => row.slice(2, 8))
@@ -303,19 +340,6 @@ test('a mini shows its hat, and the color of its clothes, and always both its ey
     }
   }
   expect(wrong).toEqual([])
-})
-
-test('a mini at work has a laptop with an edge on every side, whatever is on it', () => {
-  for (const style of ['blocks', 'quarters'] as const) {
-    for (const id of [0, 1, 2]) {
-      for (let age = 14; age < 60; age += 3) {
-        const dots = dotsOf(miniIn(style, undefined, age, { id }))
-        const [top, bottom] = [dots.findIndex(row => row[13] === GRAY), 23]
-        const edge = [10, 17].flatMap(x => dots.slice(top, bottom + 1).map(row => row[x])).concat(...[top, bottom].map(y => (dots[y] ?? []).slice(10, 18)))
-        expect([style, id, age, new Set(edge)]).toEqual([style, id, age, new Set([GRAY])])
-      }
-    }
-  }
 })
 
 test('a mini whose work failed has a red laptop, and one that was stopped does not', () => {
@@ -328,7 +352,7 @@ test('a mini whose work failed has a red laptop, and one that was stopped does n
 test('every way he turns up can be seen in every style, and ends with him just standing there', () => {
   const wrong: unknown[] = []
   for (const style of STYLES) {
-    const outfits = [undefined, CREWS.wizards?.him, CREWS.space?.him]
+    const outfits = [undefined, ...LOOKS]
     for (const outfit of outfits) {
       const draw = (arriving?: { which: number; t: number }): string =>
         JSON.stringify(cells(coarsely(() => frame('idle', 0, 0, undefined, undefined, 0, undefined, false, { ...(outfit && { outfit }), arriving }), style), 0, style))
@@ -346,7 +370,7 @@ test('every way he turns up can be seen in every style, and ends with him just s
 test('every silly thing he does as he thinks can be seen in every style, begins and ends with his plain thought, and leaves him his eyes', () => {
   const wrong: unknown[] = []
   for (const style of STYLES) {
-    for (const outfit of [undefined, CREWS.sleepover?.him, CREWS.newYear?.him]) {
+    for (const outfit of [undefined, ...LOOKS]) {
       const partsOf = (which: number, t: number): Part[] =>
         coarsely(() => frame('think', 40, 0, { act: 'code', t: 20 }, undefined, 0, undefined, false, { ...(outfit && { outfit }), silly: { which, t, into: 1 } }), style)
       const draw = (which: number, t: number): Run[][] => cells(partsOf(which, t), 0, style)
@@ -372,13 +396,6 @@ test('the agents of an agent are left out, as nothing of them could be made out,
   expect(draw({ tiny }).length > draw().length).toBe(true)
 })
 
-test('the numbers of the year can be read off his band in blocks', () => {
-  const rows = cells(coarsely(() => frame('idle', 0, 0, undefined, undefined, 0, undefined, false, { outfit: { hat: 'year' } })), 0, 'blocks')
-  const gold = dotsOf(rows).flatMap(row => (row.includes(GOLD) ? [row.map(one => (one === GOLD ? 'o' : '.')).join('').replace(/^\.+|\.+$/g, '')] : []))
-  // Four rows of dots, with a gap between the two numbers in every one of them.
-  expect([gold.length, gold.every(row => /o\.+o/.test(row))]).toEqual([4, true])
-})
-
 test('he is up against the right-hand side, where nothing of him is cut off, with and without a mini', () => {
   for (const room of [0, 1]) {
     const dots = dotsOf(cells([[room * HELPER_WIDTH + WIDTH - 2, 0, 2, 2, GOLD]], room, 'quarters'))
@@ -388,7 +405,7 @@ test('he is up against the right-hand side, where nothing of him is cut off, wit
 
 test('the fur of his Santa hat is to be seen on a white background too', () => {
   Object.assign(paint, { isCoarse: true })
-  const colors = drawnBy(() => WARDROBE.hat.santa?.draw(0, 24)).map(([, , , , color]) => color)
+  const colors = drawnBy(() => CAPS.santa?.draw(0, 24)).map(([, , , , color]) => color)
   Object.assign(paint, { isCoarse: false })
   const greens = colors.map(color => parseInt(color.slice(3, 5), 16))
   // Light still, but not as light as paper, in 256 colors either.

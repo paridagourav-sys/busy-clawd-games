@@ -1,0 +1,25 @@
+{
+  "name": "Builder’s dungarees",
+  "clothes": {
+    "up": 1,
+    "sleeves": "r",
+    "picture": [
+      "aarruuu..........uuurraa",
+      "aarruuurra....arruuurraa",
+      "rraauouuuuuuuuuuuuouaarr",
+      "rraauuuubbbbbbbbuuuuaarr",
+      "uuuuuuuubbbbbbbbuuuuuuuu",
+      "uuuuuuuuuuuuuuuuuuuuuuuu",
+      "uuuuuuuuuuuuuuuuuuuuuuuu"
+    ],
+    "back": [
+      "aarruuurraarraarruuurraa",
+      "aarruuurraarraarruuurraa",
+      "rraauuuuuuuuuuuuuuuuaarr",
+      "rraauuuuuuuuuuuuuuuuaarr",
+      "uuuuuuuuuuuuuuuuuuuuuuuu",
+      "uuuuuuuuuuuuuuuuuuuuuuuu",
+      "uuuuuuuuuuuuuuuuuuuuuuuu"
+    ]
+  }
+}

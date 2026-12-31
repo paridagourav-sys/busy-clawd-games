@@ -1,0 +1,13 @@
+{
+  "name": "Whiskers",
+  "accessory": {
+    "on": "eyes",
+    "down": 4,
+    "picture": [
+      "...........ccc..........",
+      ".iiiii.....ccc....iiiii.",
+      "........................",
+      "iiiii..............iiiii"
+    ]
+  }
+}

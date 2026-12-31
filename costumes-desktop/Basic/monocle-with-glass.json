@@ -1,0 +1,16 @@
+{
+  "name": "Monocle with glass",
+  "accessory": {
+    "on": "eyes",
+    "picture": [
+      "................oooo..",
+      "...............opppwo.",
+      "..............oppppwpo",
+      "..............oppppppo",
+      "..............oppppppo",
+      "..............oppppppo",
+      "...............oppppo.",
+      "................oooo.."
+    ]
+  }
+}

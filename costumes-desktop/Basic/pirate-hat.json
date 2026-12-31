@@ -1,0 +1,26 @@
+{
+  "name": "Pirate hat",
+  "hat": {
+    "down": 1,
+    "picture": [
+      ".......kkkkkkkk.......",
+      "....kkkkkkkkkkkkkk....",
+      "...kkkkkwwwwwwkkkkk...",
+      "..kkkkkkwkwwkwkkkkkk..",
+      ".kkkkkkkwwwwwwkkkkkkk.",
+      "kkkkkkkkkwwwwkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkk",
+      "oooooooooooooooooooooo"
+    ],
+    "back": [
+      ".......kkkkkkkk.......",
+      "....kkkkkkkkkkkkkk....",
+      "...kkkkkkkkkkkkkkkk...",
+      "..kkkkkkkkkkkkkkkkkk..",
+      ".kkkkkkkkkkkkkkkkkkkk.",
+      "kkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkk",
+      "oooooooooooooooooooooo"
+    ]
+  }
+}

@@ -237,10 +237,10 @@ export const KIND_OF = { waiting: IDLE, finished: CHEER, arriving: ARRIVE, think
 
 type Acts = Readonly<Record<string, Act>>
 const madeFor = <T,>(acts: Acts, when: Act['when'], make: (id: string, act: Act) => T): T[] => Object.entries(acts).flatMap(([id, act]) => (act.when === when ? [make(id, act)] : []))
-/** Has him know these for good, in front of whatever somebody made. */
+/** Has him know these for good, in front of whatever somebody made. Their things are drawn for the app, so he leaves them out in a terminal. */
 export const know = (acts: Acts): void => {
   const { waiting, finished, arriving, thinking } = KINDS
-  const add = <T extends Turn>(kind: Kind<T>, turns: readonly T[]): void => void (kind.turns as T[]).push(...turns)
+  const add = <T extends Turn>(kind: Kind<T>, turns: readonly T[]): void => void (kind.turns as T[]).push(...turns.map(turn => ({ ...turn, isInApp: true })))
   add(waiting.kind, madeFor(acts, 'waiting', waiting.make))
   add(finished.kind, madeFor(acts, 'finished', finished.make))
   add(arriving.kind, madeFor(acts, 'arriving', arriving.make))

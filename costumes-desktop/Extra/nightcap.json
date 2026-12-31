@@ -1,0 +1,24 @@
+{
+  "name": "Nightcap",
+  "hat": {
+    "down": 6,
+    "picture": [
+      ".......bbbbbbbbbbbb.................",
+      ".......bbbbbbbbbbbb.................",
+      ".....bbbbbbbbbbbbbbbbbbb............",
+      ".....bbbbbbbbbbbbbbbbbbb............",
+      "..bbbbbbbbbbbbbbbbbbbbbb............",
+      "..bbbbbbbbbbbbbbbbbbbbbbbbbb........",
+      "..bbbbbbbbbbbbbbbbbbbbbbbbbb........",
+      "..bbbbbbbbbbbbbbbbbbbbbbbbbb........",
+      "..bbbwwwwwwwwwwwwwwwwwwwwwwwwww.....",
+      "..bbbwwwwwwwwwwwwwwwwwwwwwwwwww.....",
+      "lllllwwwwwwwwwwwwwwwwwwwwwwwwww.....",
+      "wwwww...............................",
+      "wwwww...............................",
+      "wwwww...............................",
+      "wwwww...............................",
+      "wwwww..............................."
+    ]
+  }
+}

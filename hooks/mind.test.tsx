@@ -5,6 +5,7 @@ import { actOf, AT_FIRST, doingOf, hear, isTimeAsked, waitsOf } from './mind'
 import type { Given, Mind } from './mind'
 import type { News } from './news'
 import { test } from './patient'
+import { COMPUTER, COMPUTERS } from './scenes'
 import type { Listed } from './team'
 
 // What he makes of whatever happens, by itself: nothing here is drawn, and there is no engine and no clock.
@@ -27,6 +28,28 @@ const command = (id: string): News => ({ is: 'leftRunning', one: { id, kind: 'co
 const isAt = (id: string, parent?: string, is: Listed['is'] = 'working'): Listed => ({ id, is, ...(parent !== undefined && { parent }) })
 const BUSY = [asked(), begins(), 'asks'] as const
 const waits = (mind: Mind): string[] => waitsOf(mind).flatMap(some => Object.keys(some))
+
+test('in a terminal he only ever falls asleep on the big keyboard, wherever he was and whatever he was to do, and in the app where he was', () => {
+  const BIG = COMPUTER.turns.findIndex(({ id }) => id === 'big')
+  const told = (mind: Mind, how: string, isInTerminal: boolean): unknown[] => {
+    const { act, computer, spent: its } = doingOf(hear(mind, { is: 'usage', spent: { ...out, how } }, { ...GIVEN, isInTerminal }))
+    return [act, computer, its?.how, its?.isAtDesk]
+  }
+  for (let computer = 0; computer < COMPUTERS; computer++) {
+    const [onFeet, atDesk] = [{ ...AT_FIRST, computer }, { ...AT_FIRST, computer, isAtDesk: true }]
+    for (const how of ['slump', 'nightcap', 'bar']) {
+      for (const mind of [onFeet, atDesk]) expect([computer, how, told(mind, how, true)]).toEqual([computer, how, ['spent', BIG, 'slump', true]])
+      expect([told(onFeet, how, false), told(atDesk, how, false)]).toEqual([['spent', computer, how, false], ['spent', computer, how, true]])
+    }
+  }
+  // One that is still at something else, from an earlier version.
+  const last = { ...doingOf(AT_FIRST), act: 'spent' as const, computer: 4, spent: { ...out, how: 'nightcap' } }
+  const again = doingOf(hear(AT_FIRST, { is: 'reloaded', last }, { ...GIVEN, isInTerminal: true }))
+  expect([again.computer, again.spent]).toEqual([BIG, { ...out, how: 'slump', isAtDesk: true }])
+  // The next message finds him somewhere else.
+  const asleep = hear({ ...AT_FIRST, computer: 0 }, spent, { ...GIVEN, isInTerminal: true })
+  for (let i = 0; i < 10; i++) expect(hear(asleep, begins(), { ...GIVEN, random: () => i / 10, isInTerminal: true }).computer).not.toBe(BIG)
+})
 
 test('which wins: compacting, out of usage, not getting through, and then whatever Claude is doing', () => {
   const all = after(...BUSY, writes('code'), 'stuck', spent, { is: 'compacts', id: 1 })

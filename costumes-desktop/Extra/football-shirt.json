@@ -1,0 +1,22 @@
+{
+  "name": "Football shirt",
+  "clothes": {
+    "sleeves": "w",
+    "picture": [
+      "uuuuuuuwwxxxxxxwwuuuuuuu",
+      "uuuuuuuuuuuuuuuuuuuuuuuu",
+      "uuuuuuuuuwuwwwuuuuuuuuuu",
+      "uuuuuuuuuwuwuwuuuuuuuuuu",
+      "uuuuuuuuuwuwuwuuuuuuuuuu",
+      "uuuuuuuuuwuwwwuuuuuuuuuu"
+    ],
+    "back": [
+      "uuuuuuuuuuuuuuuuuuuuuuuu",
+      "uuuuuuuuuuuuuuuuuuuuuuuu",
+      "uuuuuuuuuuuuuuuuuuuuuuuu",
+      "uuuuuuuuuuuuuuuuuuuuuuuu",
+      "uuuuuuuuuuuuuuuuuuuuuuuu",
+      "uuuuuuuuuuuuuuuuuuuuuuuu"
+    ]
+  }
+}

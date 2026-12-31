@@ -93,4 +93,8 @@ test('only a tick of its own turns one on', () => {
   expect(on({ 'idle/*': true, 'computer/laptop': true })).toEqual([])
   expect(on({ 'trial/plan': true, 'idle/*': false })).toEqual(['plan'])
   expect(TRIAL.turns.every(({ isExtra }) => isExtra === true)).toBe(true)
+  // In a terminal the pile would only be a gray block.
+  const all = Object.fromEntries(IDS.map(id => [`trial/${id}`, true]))
+  expect(IDS.filter(id => isTrying(id as Parameters<typeof isTrying>[0], all) && !isTrying(id as Parameters<typeof isTrying>[0], all, true))).toEqual(TRIAL.turns.filter(({ isInApp }) => isInApp === true).map(({ id }) => id))
+  expect(isTrying('pile', all, true)).toBe(false)
 })

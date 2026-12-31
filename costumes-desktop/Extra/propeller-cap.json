@@ -1,0 +1,16 @@
+{
+  "name": "Propeller cap",
+  "hat": {
+    "down": 1,
+    "picture": [
+      "rrrrrrr..rrrrrrr",
+      "rrrrrrrkkrrrrrrr",
+      ".......kk.......",
+      "....bbooooGG....",
+      "...bbbooooGGG...",
+      "..bbbbooooGGGG..",
+      "..bbbbooooGGGG..",
+      ".rrrrrrrrrrrrrr."
+    ]
+  }
+}

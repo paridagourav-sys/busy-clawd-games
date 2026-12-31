@@ -1,0 +1,17 @@
+{
+  "name": "Scarf",
+  "accessory": {
+    "on": "neck",
+    "picture": [
+      "rrrrrrhhhhhhrrrrrrhhhhhhrr",
+      "rrrrrrhhhhhhrrrrrrhhhhhhrr",
+      "rrrrrrhhhhhhrrrrrrhhhhhhrr",
+      "................rrrrr.....",
+      "................rrrrr.....",
+      "................hhhhh.....",
+      "................hhhhh.....",
+      "................rrrrr.....",
+      "................rrrrr....."
+    ]
+  }
+}

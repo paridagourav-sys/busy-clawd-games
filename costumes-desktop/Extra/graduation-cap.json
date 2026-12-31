@@ -1,0 +1,16 @@
+{
+  "name": "Graduation cap",
+  "hat": {
+    "down": 1,
+    "picture": [
+      "........KKKK........",
+      "....KKKKKKKKKKKK....",
+      "KKKKKKKKKooooooooooK",
+      "....KKKKKKKKKKKK..o.",
+      ".....kkkkkkkkkk...o.",
+      ".....kkkkkkkkkk..ooo",
+      ".....kkkkkkkkkk..ooo",
+      ".....kkkkkkkkkk..ooo"
+    ]
+  }
+}

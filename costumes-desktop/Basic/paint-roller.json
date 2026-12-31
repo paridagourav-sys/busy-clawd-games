@@ -1,0 +1,19 @@
+{
+  "name": "Paint roller",
+  "accessory": {
+    "on": "hand",
+    "picture": [
+      "cccccccc",
+      "cccccccc",
+      "cccccccc",
+      "CCCCCCCC",
+      ".......k",
+      "...kkkkk",
+      "...kk...",
+      "...kk...",
+      "..rrrr..",
+      "..rrrr..",
+      "..rrrr.."
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "Builders (old)",
+  "team": {
+    "him": {
+      "hat": "Hard hat",
+      "clothes": "Hi-vis vest",
+      "accessory": "Pencil behind his ear"
+    },
+    "minis": [
+      {
+        "hat": "Hard hat",
+        "clothes": "Dungarees"
+      },
+      {
+        "hat": "Traffic cone",
+        "clothes": "Hi-vis vest"
+      },
+      {
+        "hat": "Hard hat",
+        "clothes": "Hi-vis vest",
+        "accessory": "Sunglasses"
+      },
+      {
+        "hat": "Cap",
+        "clothes": "Dungarees"
+      },
+      {
+        "hat": "Hard hat",
+        "clothes": "Dungarees",
+        "accessory": "Moustache"
+      }
+    ]
+  }
+}

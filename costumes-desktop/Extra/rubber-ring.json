@@ -1,0 +1,21 @@
+{
+  "name": "Rubber ring",
+  "clothes": {
+    "picture": [
+      "..............................",
+      ".....lllllll.....lllllll......",
+      "rrrrrlwwwwwwrrrrrlwwwwwwrrrrrr",
+      "rrrrrlwwwwwwrrrrrlwwwwwwrrrrrr",
+      "rrrrrlwwwwwwrrrrrlwwwwwwrrrrrr",
+      "rrrrrlwwwwwwrrrrrlwwwwwwrrrrrr"
+    ],
+    "back": [
+      "..............................",
+      ".....lllllll.....lllllll......",
+      "rrrrrlwwwwwwrrrrrlwwwwwwrrrrrr",
+      "rrrrrlwwwwwwrrrrrlwwwwwwrrrrrr",
+      "rrrrrlwwwwwwrrrrrlwwwwwwrrrrrr",
+      "rrrrrlwwwwwwrrrrrlwwwwwwrrrrrr"
+    ]
+  }
+}

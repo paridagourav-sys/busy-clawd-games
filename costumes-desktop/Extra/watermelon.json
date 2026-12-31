@@ -1,0 +1,21 @@
+{
+  "name": "Watermelon",
+  "clothes": {
+    "picture": [
+      "rrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrirrrrrrrrrrrirrrrrrrr",
+      "rrrrrrrrrirrrrrrrrrrirrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrr",
+      "wwwwwwwwwwwwwwwwwwwwwwww",
+      "gggggggggggggggggggggggg"
+    ],
+    "back": [
+      "rrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrirrrrrrrrrrrirrrrrrrr",
+      "rrrrrrrrrirrrrrrrrrrirrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrr",
+      "wwwwwwwwwwwwwwwwwwwwwwww",
+      "gggggggggggggggggggggggg"
+    ]
+  }
+}

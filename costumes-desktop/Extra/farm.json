@@ -1,0 +1,33 @@
+{
+  "name": "Farm",
+  "team": {
+    "him": {
+      "hat": "Straw hat",
+      "clothes": "Dungarees",
+      "accessory": "Neckerchief"
+    },
+    "minis": [
+      {
+        "hat": "Cow’s horns",
+        "clothes": "Cow"
+      },
+      {
+        "hat": "Pig’s ears",
+        "accessory": "Pig’s snout"
+      },
+      {
+        "hat": "Sheep’s wool",
+        "clothes": "Fleece"
+      },
+      {
+        "hat": "Hen’s comb",
+        "clothes": "Fleece",
+        "accessory": "Beak"
+      },
+      {
+        "hat": "Cat ears",
+        "accessory": "Whiskers"
+      }
+    ]
+  }
+}

@@ -1,13 +1,13 @@
 import type { Shell } from '../types'
 import type { JobKind } from './aside'
-import { DOWN } from './cells'
+import { ACROSS, DOWN, signed } from './cells'
 import { nightcapOn } from './costumes'
 import { BESIDE_HIM, lettingGo } from './held'
-import { during, him, isIn, mug } from './idles'
-import { miniLegs, ownHat } from './minis'
+import { during, HELD, him, isIn, mug, SIPS_BY } from './idles'
+import { coarseEyes, coarseHand, coarseLaptop, coarseMini, MINI_TOP, miniLegs, ownHat } from './minis'
 import type { Worn } from './minis'
-import { BLUE, body, CLAY, clicked, drawnBy, dressed, ease, eyes, GOLD, GRAY, HAND, half, hand, INK, LINE, miniEyes, paint, PALE, PAPER, pick, put, r, RED, stub, times, within } from './pixels'
-import type { Look, Part } from './pixels'
+import { BLUE, body, CLAY, clicked, dotted, drawnBy, dressed, ease, eyes, GOLD, GRAY, half, HAND, hand, INK, LINE, miniEyes, OFF_BY, paint, PALE, PAPER, pick, put, r, RED, STEP, stub, times, within } from './pixels'
+import type { Look } from './pixels'
 
 /**
  * The times something is out of the ordinary: he can't get through to Claude, Claude's safeguards stop a response, the usage has
@@ -61,8 +61,33 @@ const levelAt = (t: number): number => {
 
   return p < 3 ? 1 : p < 9 ? 2 : p < GOES_OUT ? 3 : 1
 }
+/** The two arcs of it in a terminal, each a single line, wide over narrow. They have a dot under them, and a large cross beside them. */
+const ARCS = ['╭───╮', '╭─╮'] as const
+const BIG_CROSS = ['##..##', '.####.', '..##..', '.####.', '##..##'] as const
+/** Lines that thin have to be lighter to be seen at all while they are out. */
+const OUT = '#5d6f66'
+/** How much of that is lit: all of it goes on one after the other as he tries, and out again. */
+const lineLevelAt = (t: number): number => {
+  const level = levelAt(t)
+
+  return t >= THROUGH ? Math.min(3, level) : t % TRY >= GOES_OUT ? 0 : level
+}
+const lineSignal = (x: number, y: number, w: number, h: number, t: number): void => {
+  const [left, top] = [Math.ceil(x / ACROSS) * ACROSS, Math.ceil(y / DOWN) * DOWN]
+  const ink = (part: number): string => (part < lineLevelAt(t) ? BLUE : OUT)
+  // An edge as thin as that of his window would be a third color in the characters along the bottom.
+  const under = Math.ceil((y + h) / DOWN) * DOWN - y - h
+  r(x, y, w, h + (under <= 2 ? under : 0), INK)
+  ARCS.forEach((arc, i) => [...arc].forEach((one, j) => put(left + (i + j) * ACROSS, top + i * DOWN, ACROSS, DOWN, signed(ink(2 - i), one))))
+  r(left + 8, top + 2 * DOWN, 4, 4, ink(0))
+  if (t >= THROUGH) return
+  BIG_CROSS.forEach((row, j) => {
+    for (const run of row.matchAll(/#+/g)) r(left + 20 + run.index * 2, top + 4 + j * 4, run[0].length * 2, 4, RED)
+  })
+}
 /** A signal that climbs and never gets there, with a small cross beside it until it does. */
 export const signal = (x: number, y: number, w: number, h: number, t: number): void => {
+  if (paint.isCoarse) return lineSignal(x, y, w, h, t)
   r(x, y, w, h, INK)
   const [cx, cy] = [x + w / 2, y + Math.round(h / 2) + 7]
   FAN.forEach((runs, i) => runs.forEach(([a, b, c]) => r(cx + a, cy + b, c, 1, i < levelAt(t) ? BLUE : DIM)))
@@ -78,7 +103,8 @@ const isPeering = (t: number): boolean => isIn(t % (4 * TRY), ...LEANS)
 const isAsking = (t: number): boolean => isIn(t % (4 * TRY), ...SHRUGS)
 /** How he sits there `t` into it, with `screen` as far as the signal is. `leaving` is how far he is on his way to something else. */
 export const trying = (t: number, screen: number, leaving: number): { lean: number; shrug: number; ex: number; look: Look } => ({
-  lean: 2 * during(t % (4 * TRY), ...LEANS, 3) * (1 - leaving),
+  // In a terminal he would lean by a whole character, and leave his hands or his feet behind.
+  lean: paint.isCoarse ? 0 : 2 * during(t % (4 * TRY), ...LEANS, 3) * (1 - leaving),
   shrug: 4 * during(t % (4 * TRY), ...SHRUGS, 2) * (1 - leaving),
   ex: isAsking(t) ? -1 : screen >= THROUGH ? 0 : 2,
   look: screen >= THROUGH + 8 ? 'happy' : 'open',
@@ -113,13 +139,18 @@ const plate = (cx: number, top: number, wide: number, high: number, color: strin
   }
 }
 /** In a terminal, how far in from either side it is, a row of dots at a time: of two colors in a character there is one left for it, so it has no rim. */
-const [ROWS, COARSEST_ROWS] = [[0, 0, 0, 0, 0, 0, 2, 2, 4, 4, 6, 10], [0, 0, 0, 2, 4, 8]] as const
+const [ROWS, COARSEST_ROWS] = [[0, 0, 0, 0, 0, 0, 2, 2, 4, 6, 8, 10], [0, 0, 0, 2, 6, 10]] as const
+/** Its right half lies in the shade, or it would be taken for a vase. */
+const SHADED = '#3c536a'
 const coarseEmblem = (cx: number, y: number, h: number): void => {
   const [left, top] = [Math.round((cx - 12 + paint.origin) / 4) * 4 - paint.origin, Math.ceil(y / DOWN) * DOWN]
   const [rows, tall] = paint.isCoarsest ? [COARSEST_ROWS, 4] : [ROWS, 2]
   // On a low screen its sides are shorter, and its point is still there.
   const fit = rows.slice(Math.max(0, rows.length - Math.round((y + h - top) / tall)))
-  fit.forEach((by, i) => r(left + by, top + i * tall, 24 - 2 * by, tall, STEEL))
+  fit.forEach((by, i) => {
+    r(left + by, top + i * tall, 12 - by, tall, STEEL)
+    r(left + 12, top + i * tall, 12 - by, tall, SHADED)
+  })
 }
 const emblem = (cx: number, top: number, high: number, glint: number | undefined): void => {
   const wide = 2 * Math.round(high * 0.55)
@@ -175,8 +206,10 @@ export const goesOff = (x: number, y: number, w: number, h: number, u: number): 
  * the one from his wardrobe on already he needs no other.
  */
 export const nightcap = (y: number, on: number): void => {
-  if (on <= 0 || dressed.hasNightcap === true) return
-  nightcapOn(12, y - Math.round(34 * (1 - ease(on, 0, 1))))
+  // In a terminal what he wears has to come off first.
+  const from = dressed.isTakenOff === true ? OFF_BY : 0
+  if (on <= from || dressed.hasNightcap === true) return
+  nightcapOn(12, y - Math.round(34 * (1 - ease(on, from, 1))))
   dressed.over?.()
 }
 /** One quiet round: a sip of cocoa, and later he nods off for a moment and catches himself. */
@@ -207,9 +240,8 @@ export const goodnight = (t: number, comes: number, cocoa: number, leaving: numb
   }
   nightcap(y, cap)
   if (has <= 0) return
-  const [a, b] = [38 - sip * 14, 48 - has * 13 - sip + nod]
+  const [a, b] = [HELD - sip * SIPS_BY, 48 - has * 13 - sip + nod]
   mug(a, b, t)
-  hand(a + 5, b + 1)
 }
 
 /** Whether he is in the middle of a movement there that is worth drawing between one tenth of a second and the next. */
@@ -226,29 +258,24 @@ export const NOTICED = [5, 20] as const
  * twice, shrugs and shuts the lid. Only one that failed gets the cross and the smoke, since nothing went wrong otherwise.
  */
 export const gaveOut = (u: number, hasFailed: boolean, hat: string, isBlinking: boolean, worn?: Worn): void => {
-  const nudge = isIn(u, 5.5, 7) || isIn(u, 8.5, 10) ? 1 : 0
+  // A character doesn't tap it, but does whatever it does.
+  const nudge = worn?.character === undefined && (isIn(u, 5.5, 7) || isIn(u, 8.5, 10)) ? 1 : 0
   const shrug = during(u, 11.5, 18, 2)
   const isReaching = isIn(u, 4, 11)
   const top = 37 + Math.round(u < 1.5 ? -1 : -shrug)
   const lid = Math.round(13 - 12 * ease(u, 17.5, 21))
-  if (paint.isCoarse) {
-    // The frame is as red as the cross, or there would be nothing left of it where that is.
-    r(17 + nudge, 45 - lid, 16, lid + 3, lid === 13 && hasFailed ? RED : GRAY)
-    if (lid > 3) r(19 + nudge, 47 - lid, 12, lid - 3, BLACK)
-    if (lid === 13 && hasFailed && !paint.isCoarsest) [[22, 36], [26, 36], [24, 38], [22, 40], [26, 40]].forEach(([x = 0, y = 0]) => r(x + 1 + nudge, y, 2, 2, RED))
-  } else {
-    r(17 + nudge, 45 - lid, 16, lid, GRAY)
-    if (lid > 2) r(18 + nudge, 46 - lid, 14, lid - 2, BLACK)
-    if (lid === 13 && hasFailed) sign(22 + nudge, 36, CROSS, RED)
-    r(14 + nudge, 45, 20, 2, PALE)
-    r(14 + nudge, 47, 20, 1, GRAY)
-  }
+  r(17 + nudge, 45 - lid, 16, lid, GRAY)
+  if (lid > 2) r(18 + nudge, 46 - lid, 14, lid - 2, BLACK)
+  if (lid === 13 && hasFailed) sign(22 + nudge, 36, CROSS, RED)
+  r(14 + nudge, 45, 20, 2, PALE)
+  r(14 + nudge, 47, 20, 1, GRAY)
   // A wisp of smoke off the top.
   if (hasFailed) [1, 4].forEach((from, i) => {
     const v = (u - from) / 9
     const size = v > 0.6 ? 1 : 2
     if (v > 0 && v < 1) r(27 + i * 2 + Math.sin(v * 5) * 1.5, 30 - v * 9, size, size, LINE)
   })
+  if (worn?.character !== undefined) return
   miniLegs(nudge)
   ;[
     [0, top + 4 - 3 * shrug],
@@ -269,7 +296,18 @@ export const gaveOut = (u: number, hasFailed: boolean, hat: string, isBlinking: 
   // At its laptop, and then at him.
   const ex = u < 11 ? 1 : 0
   worn?.face(3 + ex + nudge, top + 2)
-  miniEyes().map(q => (paint.isCoarse ? q - ex : q - 1)).forEach(q => (shrug > 0.5 || isBlinking ? r(q + ex - (ex > 0 ? 1 : 0) + nudge, top + 3, 2, 1, INK) : r(q + ex + nudge, top + 2, 1, 2, INK)))
+  miniEyes().map(q => q - 1).forEach(q => (shrug > 0.5 || isBlinking ? r(q + ex - (ex > 0 ? 1 : 0) + nudge, top + 3, 2, 1, INK) : r(q + ex + nudge, top + 2, 1, 2, INK)))
+}
+/**
+ * The same in a terminal. A cross would be too small there, so the whole screen goes red, or dark if it was only stopped. It taps the
+ * keys twice, throws up its arms, and shuts it.
+ */
+export const coarselyGaveOut = (u: number, hasFailed: boolean, hat: string, frame: string, isBlinking: boolean, worn?: Worn): void => {
+  const isShrugging = isIn(u, 12, 17)
+  coarseLaptop(frame, hasFailed ? RED : BLACK, undefined, 1 + Math.round(3 * (1 - ease(u, 17.5, 21))))
+  coarseMini(MINI_TOP, hat, worn, isShrugging)
+  if (!isShrugging) coarseHand(isIn(u, 5.5, 7) || isIn(u, 8.5, 10) || u >= 17 ? 0 : 1)
+  coarseEyes(MINI_TOP, isShrugging || isBlinking ? 'shut' : 'open')
 }
 /** In a narrow window it is only a picture on his screen, and there the call drops. */
 export const callDrops = (x: number, y: number, w: number, h: number, hasFailed: boolean): void => {
@@ -288,23 +326,34 @@ export const showsEnd = (how: Shell): number => (how === 'stopped' ? 6 : 11)
 export type LeftOn = { what: JobKind; t: number; drop: number; over?: number | undefined; how: Shell; news?: number | undefined }
 export const leftOn = (one: LeftOn): void => {
   const { drop: his } = paint
-  // In a terminal the monitor comes and goes by whole rows: halfway between two there would be three colors in a character.
-  paint.drop = one.what === 'watch' && paint.isCoarse ? Math.round(one.drop / DOWN) * DOWN : one.drop
+  // In a terminal it comes and goes by whole rows: halfway between two there would be three colors in a character.
+  paint.drop = paint.isCoarse ? Math.round(one.drop / DOWN) * DOWN : one.drop
   if (one.what === 'watch') (paint.isCoarse ? coarseMonitor : monitor)(one)
   else littleTerminal(one)
   paint.drop = his
 }
+const COARSE_TICK = ['....gg', 'g..gg.', '.ggg..'] as const
+const COARSE_CROSS = ['rr..rr', '..rr..', 'rr..rr'] as const
 /** How it went: a tick, drawn from left to right, or a cross. What was only stopped leaves the screen dark. */
 const outcome = (x: number, y: number, over: number, how: Shell): void => {
+  // As large as the screen in a terminal, or it would be a blot.
+  if (paint.isCoarse) return how === 'stopped' ? undefined : dotted(68, 24, how === 'completed' ? COARSE_TICK.map(row => row.slice(0, 2 * Math.ceil(over * 3))) : COARSE_CROSS, { g: TERM_GREEN, r: RED })
   if (how === 'completed') sign(x, y, TICK.map(row => row.slice(0, Math.ceil(over * 4))), TERM_GREEN)
   else if (how === 'failed') sign(x + 1, y, CROSS, RED)
 }
 const littleTerminal = ({ t, over, how }: LeftOn): void => {
   const { isCoarse } = paint
-  r(63, 23, 21, 17, GRAY)
-  r(64, 24, 19, isCoarse ? 14 : 15, BLACK)
-  r(71, 40, 5, 5, GRAY)
-  r(67, 45, 13, 3, PALE)
+  if (isCoarse) {
+    // Of whole dots, or its frame would be gone from some rows as it sinks.
+    r(62, 20, 22, 24, GRAY)
+    r(64, 24, 18, 16, BLACK)
+    r(64, 44, 16, 4, PALE)
+  } else {
+    r(63, 23, 21, 17, GRAY)
+    r(64, 24, 19, 15, BLACK)
+    r(71, 40, 5, 5, GRAY)
+    r(67, 45, 13, 3, PALE)
+  }
   if (over === undefined && isCoarse) {
     // Lines twice as thick, so there are fewer of them.
     r(66, 26, 2, 2, TERM_GREEN)
@@ -312,7 +361,7 @@ const littleTerminal = ({ t, over, how }: LeftOn): void => {
     const last = Math.floor(t / 13)
     times(2, j => {
       const long = pick([12, 7, 10, 14, 6, 11, 8], last + j)
-      r(66, 30 + j * 4, j === 1 ? Math.min(long, (t % 13) * 1.6) : long, 2, (last + j) % 4 === 0 ? GOLD : TERM_GRAY)
+      r(66, 30 + j * 6, j === 1 ? Math.min(long, (t % 13) * 1.6) : long, 2, (last + j) % 4 === 0 ? GOLD : TERM_GRAY)
     })
   } else if (over === undefined) {
     r(66, 26, 1, 1, TERM_GREEN)
@@ -546,6 +595,7 @@ const batches = ({ n, p, isLast }: Press, line: BatchLine): void => {
  * up it springs. Then he gets his breath back. `isCalled` turns his eyes to his helpers.
  */
 export const compacting = (press: Press, line: BatchLine, isCalled: boolean): void => {
+  if (paint.isCoarse) return shoving(press, isCalled)
   const { p, up, sat, isLast = false, isGlad = false, isLeaving = false } = press
   const isOn = up >= 1 && !isLeaving
   const u = (p - 1.5) / 7
@@ -561,8 +611,108 @@ export const compacting = (press: Press, line: BatchLine, isCalled: boolean): vo
   const isBreath = isOn && !isLast && (isIn(p, 24, 27.5) || isIn(p, 31, 34.5))
   const isSmiling = isGlad && isLast && p > upFrom + 1
   // Down at the line, after it to the left, and then at what has come in.
-  const [ex, ey] = isCalled ? [-3, 0] : !isLeaving && !isOn ? [0, 3] : isLeaving || isLast ? [0, 0] : [isIn(p, 25, 30.5) ? -3 : 0, isIn(p, 18, RESTS) ? 2 : 0]
+  const [ex, ey] = isCalled ? [paint.toMinis, 0] : !isLeaving && !isOn ? [0, 3] : isLeaving || isLast ? [0, 0] : [isIn(p, 25, 30.5) ? -3 : 0, isIn(p, 18, RESTS) ? 2 : 0]
   const arms = arc > 2 || (!isLeaving && isIn(up, 0.3, 1)) ? 2 : 0
   const give = isBreath || (isOn && sat >= 1 && p < 1.5 && p > 0) ? 1 : 0
   perched(Math.min(48, seatOn(flat) + drop), 3 * ease(sat, 0, 1) - Math.min(3, arc), air, isSmiling ? 'happy' : isOn && isIn(p, 7.5, upFrom + 1) ? 'shut' : 'open', ex, ey, arms, give)
+}
+
+// ---- The same in a terminal ----
+
+/**
+ * Something that gives under him comes out as loose dots there. So he stands beside a whole laptop instead and shoves it together from the
+ * side, in two goes, until it is one more thin strip in a row of them, like books on a shelf. The fourth he shoves on into the others, and
+ * all of them are pressed into one. The moments he can be called away at are the same as in the app. Whatever there is to see is as wide as
+ * whole characters, and half a character high or a whole one, so that none of them ever has a third color.
+ */
+const WOOD = '#8a5a3c'
+/** Where the board is that doesn't give, and he when there is nothing beside him. */
+const [BOARD, HOME] = [80, 12] as const
+/** How wide a laptop is, how much of that is its keys, which stick out on his side, and how much of the row a strip takes, with the gap before it. */
+const [WHOLE, KEYS, STRIP, GAP] = [32, 4, 8, 2] as const
+/** How far from his left side whatever he shoves begins: after himself, his arm and his hand. */
+const REACH = 32
+/** For each go, from when he draws back, from when he comes at it, when he is as far as he gets, and until when he leans on it. */
+const [ONCE, TWICE] = [[2, 3.5, 5, 8], [13, 15.1, 16.6, 21]] as const
+/** How far he gets with each, and with a full row after the second. A little of the first springs back as he lets go. */
+const [FIRST, BOUNCE, SECOND, ROW] = [16, 4, 8, 24] as const
+const ROW_GIVES = [18.6, 20.6] as const
+/** When he walks back to where the next one will be, and when that comes up. */
+const [WALKS, COMES] = [[23.5, 31], [30, 35.7]] as const
+/** The moment to draw when nothing may move: he leans on one, and there are some strips already. */
+export const STILL_SHOVE = { n: 1, p: 6 } as const
+/** The colors of its first line and its last, which are what there still is of them in a strip. */
+const INKS = [[TERM_GREEN, GOLD], [BLUE, TERM_GREEN], [GOLD, BLUE]] as const
+const inksOf = (n: number): readonly [first: string, last: string] => INKS[(n + INKS.length) % INKS.length] ?? INKS[0]
+/** How many strips there are before he does this one: one to three, so he always has something to shove it against. */
+const stripsBefore = (n: number): number => 1 + (n % INKS.length)
+/** Where the right side of this one is, and where he stands before he comes at it. */
+const sideOf = (n: number): number => BOARD - STRIP * stripsBefore(n)
+const standsAt = (n: number): number => sideOf(n) - WHOLE + KEYS - REACH
+/** He moves by whole characters there, and what he shoves along with him. */
+const toStep = (v: number): number => STEP * Math.round(v / STEP)
+
+/** On its way up or down all of it is in the middle of a character every other time. Then what is under a border is that much late, and comes with the whole one. */
+const late = (): number => (Math.round(half(paint.drop) / STEP) % 2 === 0 ? 0 : STEP)
+/** One that is still this wide. The lines on it get shorter as it gets narrower. */
+const laptop = (right: number, wide: number, n: number): void => {
+  const [left, room, by] = [right - wide + KEYS, wide - KEYS - 2 * STEP, late()]
+  const [first, last] = inksOf(n)
+  r(left, 12, wide - KEYS, 28 + by, GRAY)
+  r(left + 2, 16, wide - KEYS - 4, 24 + by, BLACK)
+  ;([[first, PAPER, 0.8], [TERM_GRAY, TERM_GRAY, 0.6], [last, TERM_GRAY, 1]] as const).forEach(([word, rest, long], j) => {
+    r(left + STEP, 16 + j * 8, Math.max(STEP, toStep(long * room)), 4, rest)
+    r(left + STEP, 16 + j * 8, STEP, 4, word)
+  })
+  r(left - KEYS, 40 + by, wide, 4, PALE)
+  r(left - KEYS, 44 + by, wide, 4, GRAY)
+}
+/** What becomes of it: its frame, two of its lines and its keys. While he leans on it there is no gap. */
+const strip = (left: number, n: number, gap: number = GAP): void => {
+  const [x, wide, by] = [left + gap, STRIP - gap, late()]
+  const [first, last] = inksOf(n)
+  r(x, 12, wide, 28 + by, GRAY)
+  r(x, 16 + by, wide, 8, first)
+  r(x, 32 + by, wide, 8, last)
+  r(x, 40 + by, wide, 8, PALE)
+}
+const shoving = ({ n, p, up, sat, isLast = false, isGlad = false, isLeaving = false }: Press, isCalled: boolean): void => {
+  const isLeaning = isIn(p, ONCE[1], ONCE[3]) || isIn(p, TWICE[1], TWICE[3])
+  const drawsBack = isIn(p, ONCE[0], ONCE[1]) || isIn(p, TWICE[0], TWICE[1])
+  const isNext = p >= WALKS[0]
+  const now = isNext ? n + 1 : n
+  const shoved = toStep(FIRST * ease(p, ONCE[1], ONCE[2]) - BOUNCE * ease(p, ONCE[3] - 0.3, ONCE[3] + 0.3) + SECOND * ease(p, TWICE[1], TWICE[2]))
+  const further = stripsBefore(n) === INKS.length ? toStep(ROW * ease(p, ...ROW_GIVES)) : 0
+  const walked = Math.max(0, Math.min(1, (p - WALKS[0]) / (WALKS[1] - WALKS[0])))
+  const at = mix(standsAt(n) + shoved + further - (drawsBack ? STEP : 0), standsAt(n + 1), walked)
+  // Off to the left of where he stands otherwise, he has made room before it comes up, and only comes back once it is gone.
+  const x = toStep(mix(at, HOME, at > HOME ? ease(1 - up, 0, 0.9) : ease(1 - up, 0.6, 1)))
+  const { drop } = paint
+  if (up > 0) {
+    paint.drop = drop + toStep(36 * (1 - ease(up, standsAt(now) < HOME ? 0.4 : 0, 1)))
+    r(BOARD, 12, 4, 36, WOOD)
+    // As he goes on with a full row, the last one takes in the others.
+    const last = isNext ? 0 : sideOf(n) - STRIP + further
+    times(stripsBefore(now), i => BOARD - STRIP * (i + 1) > last && strip(BOARD - STRIP * (i + 1), now - stripsBefore(now) + i))
+    if (isNext) {
+      paint.drop += toStep(36 * (1 - ease(p, ...COMES)))
+      laptop(sideOf(now), WHOLE, now)
+    } else if (shoved < WHOLE - KEYS - STRIP) laptop(sideOf(n), WHOLE - shoved, n)
+    else strip(last, n, isLeaning ? 0 : GAP)
+    paint.drop = drop
+  }
+  const isWaiting = !isLeaving && (up < 1 || isIn(p, ...COMES))
+  const isWalking = up < 1 ? x !== HOME : isIn(p, ...WALKS)
+  const look: Look = isGlad && isLast && p >= TWICE[3] ? 'happy' : isLeaning && up === 1 ? 'shut' : 'open'
+  // To his minis, down to where the next one comes up, where he walks, or to what he is at. If they aren't open they stay in the middle of his face.
+  const ex = look !== 'open' || paint.isBlinking ? 0 : isCalled ? paint.toMinis : isWaiting ? 2 : isWalking ? (isLeaving && x < HOME ? 3 : -3) : isLeaving ? 0 : 2
+  const isStriding = isWalking && (x / STEP) % 2 !== 0
+  him({
+    dx: x - HOME,
+    look,
+    ex,
+    ey: isWaiting && !isCalled ? 2 : 0,
+    slid: isStriding ? [-2, 2, -2, 2] : look === 'shut' ? [-2, -2, -2, -2] : [0, 0, 0, 0],
+  })
+  if (up === 1 && sat > 0.5 && !isIn(p, WALKS[0], COMES[1])) hand(x + REACH - STEP, 36)
 }

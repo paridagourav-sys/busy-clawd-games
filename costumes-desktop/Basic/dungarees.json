@@ -1,0 +1,21 @@
+{
+  "name": "Dungarees",
+  "clothes": {
+    "picture": [
+      "....uuu..........uuu....",
+      "....uuu..........uuu....",
+      "....uouuuuuuuuuuuuou....",
+      "....uuuuubbbbbbuuuuu....",
+      "uuuuuuuuubbbbbbuuuuuuuuu",
+      "uuuuuuuuubbbbbbuuuuuuuuu"
+    ],
+    "back": [
+      "....uuu..........uuu....",
+      "....uuu..........uuu....",
+      "....uuu..........uuu....",
+      "....uuu..........uuu....",
+      "uuuuuuuuuuuuuuuuuuuuuuuu",
+      "uuuuuuuuuuuuuuuuuuuuuuuu"
+    ]
+  }
+}

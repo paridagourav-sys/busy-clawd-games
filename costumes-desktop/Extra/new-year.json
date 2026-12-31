@@ -1,0 +1,35 @@
+{
+  "name": "New Year",
+  "team": {
+    "him": {
+      "hat": "New Year headband",
+      "clothes": "Glitter jacket",
+      "accessory": "Sparkler"
+    },
+    "minis": [
+      {
+        "hat": "Party hat",
+        "accessory": "Party horn"
+      },
+      {
+        "hat": "Alarm clock",
+        "clothes": "Tuxedo"
+      },
+      {
+        "hat": "Top hat",
+        "clothes": "Glitter jacket",
+        "accessory": "Sparkler"
+      },
+      {
+        "hat": "New Year headband",
+        "clothes": "Waistcoat and tie",
+        "accessory": "Bow tie"
+      },
+      {
+        "hat": "Big bow",
+        "clothes": "Glitter jacket",
+        "accessory": "Heart glasses"
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Christmas jumper",
+  "clothes": {
+    "sleeves": "g",
+    "picture": [
+      "rrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrr",
+      "wwwrrrwwwrrrwwwrrrwwwrrr",
+      "rrrwwwrrrwwwrrrwwwrrrwww",
+      "rrrrrrrrrrrrrrrrrrrrrrrr",
+      "gggggggggggggggggggggggg"
+    ],
+    "back": [
+      "rrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrr",
+      "wwwrrrwwwrrrwwwrrrwwwrrr",
+      "rrrwwwrrrwwwrrrwwwrrrwww",
+      "rrrrrrrrrrrrrrrrrrrrrrrr",
+      "gggggggggggggggggggggggg"
+    ]
+  }
+}

@@ -11,7 +11,7 @@ import type { Live } from './motion'
 import { isOnLeft, MOUSE, seatFor } from './mouse'
 import type { News } from './news'
 import { test } from './patient'
-import { drawnBy, GOLD, LINE, MINT, PAPER, RED } from './pixels'
+import { drawnBy, GOLD, LINE, MINT, paint, PAPER, RED } from './pixels'
 import type { Chosen } from './repertoire'
 import { computerAt, COMPUTERS, frame, HEIGHT, HELPER_WIDTH, WIDTH } from './scenes'
 import type { Part, Scene } from './scenes'
@@ -114,6 +114,20 @@ test('he presses it flat with what he compacts, and what is left goes once that 
   expect(again.trials.pile.high < 20).toBe(true)
   hear(again, at({ act: 'think', pile: PAGES, isCompacted: false }))
   expect(highOf(play(again, 600))).toBe(24.5)
+})
+
+test('in a terminal there is no pile, ticked or not, and nothing is drawn where it would be', () => {
+  const live = Object.assign(start({ act: 'think' }), { isInTerminal: true })
+  hear(live, at({ act: 'compact', pile: PAGES }))
+  play(live, 200)
+  expect([live.trials.pile.high, betweenOf(live).trying?.pile]).toEqual([0, undefined])
+  const pile = { high: 24, drop: 0, give: 0 }
+  const draw = (trying: object): string => JSON.stringify(frame('idle', 0, 0, undefined, undefined, 0, undefined, false, { trying }))
+  expect(draw({ pile }) === draw({})).toBe(false)
+  Object.assign(paint, { isCoarse: true })
+  const [has, none] = [draw({ pile }), draw({})]
+  Object.assign(paint, { isCoarse: false })
+  expect(has).toBe(none)
 })
 
 test('a pile that is to be lower goes down and comes up as high as it should be', () => {

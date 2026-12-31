@@ -1,0 +1,36 @@
+{
+  "name": "Mother duck",
+  "team": {
+    "him": {
+      "hat": "Headscarf",
+      "clothes": "Duck suit",
+      "accessory": "Beak"
+    },
+    "minis": [
+      {
+        "clothes": "Duck suit",
+        "accessory": "Beak"
+      },
+      {
+        "hat": "Eggshell",
+        "clothes": "Duck suit",
+        "accessory": "Beak"
+      },
+      {
+        "hat": "Big bow",
+        "clothes": "Duck suit",
+        "accessory": "Beak"
+      },
+      {
+        "hat": "Propeller cap",
+        "clothes": "Duck suit",
+        "accessory": "Beak"
+      },
+      {
+        "hat": "Flower",
+        "clothes": "Duck suit",
+        "accessory": "Beak"
+      }
+    ]
+  }
+}

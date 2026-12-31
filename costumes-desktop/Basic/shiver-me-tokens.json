@@ -1,0 +1,36 @@
+{
+  "name": "Shiver Me Tokens",
+  "team": {
+    "him": {
+      "hat": "Pirate hat",
+      "clothes": "Striped jumper",
+      "accessory": "Eyepatch"
+    },
+    "minis": [
+      {
+        "hat": "Sailor’s cap",
+        "clothes": "Striped jumper"
+      },
+      {
+        "hat": "Headscarf",
+        "clothes": "Striped jumper",
+        "accessory": "Eyepatch"
+      },
+      {
+        "hat": "Sailor’s cap",
+        "clothes": "Striped jumper",
+        "accessory": "Neckerchief"
+      },
+      {
+        "hat": "Headscarf",
+        "clothes": "Dungarees",
+        "accessory": "Little bird"
+      },
+      {
+        "hat": "Sailor’s cap",
+        "clothes": "Striped jumper",
+        "accessory": "Moustache"
+      }
+    ]
+  }
+}

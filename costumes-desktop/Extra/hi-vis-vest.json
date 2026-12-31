@@ -1,0 +1,21 @@
+{
+  "name": "Hi-vis vest",
+  "clothes": {
+    "picture": [
+      "LLLLyyLLxxxxxxxxLLyyLLLL",
+      "LLLLyyLLLLLLkLLLLLyyLLLL",
+      "LLLLyyLLLLLLkLLLLLyyLLLL",
+      "yyyyyyyyyyyykyyyyyyyyyyy",
+      "yyyyyyyyyyyykyyyyyyyyyyy",
+      "LLLLyyLLLLLLkLLLLLyyLLLL"
+    ],
+    "back": [
+      "LLLLLLLLLLLLLLLLLLLLLLLL",
+      "LLLLLLLLLLLLLLLLLLLLLLLL",
+      "LLLLLLLLLLLLLLLLLLLLLLLL",
+      "yyyyyyyyyyyyyyyyyyyyyyyy",
+      "yyyyyyyyyyyyyyyyyyyyyyyy",
+      "LLLLLLLLLLLLLLLLLLLLLLLL"
+    ]
+  }
+}

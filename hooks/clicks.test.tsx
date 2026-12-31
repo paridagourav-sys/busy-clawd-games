@@ -7,7 +7,7 @@ import { IDLES } from './idles'
 import { begin, betweenOf, dropOf, FINISH, FRAMES_PER_TICK, hear, idleOf, move, tick, timeOf } from './motion'
 import type { Live } from './motion'
 import { test } from './patient'
-import { INSET } from './pixels'
+import { INSET, paint } from './pixels'
 import { COMPUTERS, frame, HEIGHT, HELPER_WIDTH, isScreenAct, MOST_HELPERS, PER_COLUMN, PER_ROW, WIDTH } from './scenes'
 import type { Part, Scene } from './scenes'
 
@@ -625,6 +625,21 @@ test('compacting, he lands and catches his breath before he smiles, sitting on h
       expect([from, i, JSON.stringify(him.live.press)]).toEqual([from, i, JSON.stringify(alone.live.press)])
     }
     expect([from, smiled >= 15 && smiled <= 31]).toEqual([from, true])
+  }
+})
+
+test('in a terminal he smiles as he walks back from a laptop he has pressed into a strip', () => {
+  Object.assign(paint, { isCoarse: true, isCoarsest: true })
+  try {
+    for (let from = 90; from < 230; from += 10) {
+      const him = actor(calm(begin(doing('compact'))))
+      him.skip(from)
+      him.clickHim()
+      const smiles = Array.from({ length: 200 }, () => [isSmiling(him.next()), him.live.press?.p ?? 0] as const).filter(([is]) => is)
+      expect([from, smiles.length >= 15 && smiles.length <= 31, smiles.every(([, p]) => p >= 23 && p <= 45)]).toEqual([from, true, true])
+    }
+  } finally {
+    Object.assign(paint, { isCoarse: false, isCoarsest: false })
   }
 })
 

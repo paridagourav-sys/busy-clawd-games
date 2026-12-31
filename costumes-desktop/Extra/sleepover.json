@@ -1,0 +1,31 @@
+{
+  "name": "Sleepover",
+  "team": {
+    "him": {
+      "hat": "Nightcap",
+      "clothes": "Pyjamas",
+      "accessory": "Rosy cheeks"
+    },
+    "minis": [
+      {
+        "hat": "Hair curlers",
+        "clothes": "Bathrobe"
+      },
+      {
+        "clothes": "Bear onesie"
+      },
+      {
+        "hat": "Sleep mask",
+        "clothes": "Pyjamas"
+      },
+      {
+        "clothes": "Dinosaur onesie",
+        "accessory": "Teddy"
+      },
+      {
+        "hat": "Nightcap",
+        "clothes": "Moon and stars pyjamas"
+      }
+    ]
+  }
+}

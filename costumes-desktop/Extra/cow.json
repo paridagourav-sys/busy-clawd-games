@@ -1,0 +1,22 @@
+{
+  "name": "Cow",
+  "clothes": {
+    "sleeves": "w",
+    "picture": [
+      "wwkkkkwwwwwwwwwwwwwwkkkk",
+      "wkkkkkkwwwwwwwwwwwwwkkkk",
+      "wkkkkkkwwwwwwwkkkkwwwwwl",
+      "wkkkkkkwwwwwwkkkkkkkwwwl",
+      "wkkkkkkwwwwwwkkkkkkkwwwl",
+      "llkkkklllllllkkkkkkkllll"
+    ],
+    "back": [
+      "wwkkkkwwwwwwwwwwwwwwkkkk",
+      "wkkkkkkwwwwwwwwwwwwwkkkk",
+      "wkkkkkkwwwwwwwkkkkwwwwwl",
+      "wkkkkkkwwwwwwkkkkkkkwwwl",
+      "wkkkkkkwwwwwwkkkkkkkwwwl",
+      "llkkkklllllllkkkkkkkllll"
+    ]
+  }
+}

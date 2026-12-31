@@ -1,4 +1,7 @@
+import { faultsOf } from './caps'
 import { inkOf, piecesIn } from './costumes'
+import type { Slot } from '../types'
+import { layersOf } from './characters'
 import { readJson, Wrong, plain } from './json'
 import type { Json } from './json'
 import { HEIGHT } from './pixels'
@@ -18,6 +21,15 @@ export const isOwn = (id: string): boolean => /^own:(?:[\p{L}\p{N} _-]{1,60}\/)?
 /** The pack that something hangs in: `''` for a file that is in no folder of its own, and `null` for what he comes with. */
 export const packOf = (id: string): string | null => (!isOwn(id) ? null : id.includes('/') ? id.slice(OWN.length, id.indexOf('/')) : '')
 
+/**
+ * Where he is drawn: in the app and VS Code's chat panel, and in a terminal, whose dots are eight times as large. Something is only ever for one of them, and
+ * the folder that its file is in says for which. Another place is one more word here, with the size of a dot there.
+ */
+export const SURFACES = ['desktop', 'cli'] as const
+export type Surface = (typeof SURFACES)[number]
+/** How many of his pixels a letter of a picture stands for, across and down. */
+const DOT: Readonly<Record<Surface, readonly [across: number, down: number]>> = { desktop: [1, 1], cli: [2, 4] }
+
 /** Rows of letters, one for each of his pixels, with `.` for none. */
 export type Rows = readonly string[]
 type Colors = Readonly<Record<string, string>>
@@ -30,9 +42,33 @@ export type OwnClothes = { picture: Rows; back?: Rows; up: number; sleeves?: str
 /** Where an accessory goes. `down` moves it from there. */
 export const PLACES = ['eyes', 'nose', 'neck', 'hand', 'back'] as const
 export type OwnAccessory = { on: (typeof PLACES)[number]; picture: Rows; down: number }
-export type Costume = { name: string; colors: Colors; hat?: OwnHat; clothes?: OwnClothes; accessory?: OwnAccessory }
+/** What there is to wear in a terminal, in its own dots: on him, and on a mini if it is for them too. */
+export type OwnCap = { his: Rows; mini?: Rows }
+/**
+ * All that ever happens to somebody in the place of a mini: it comes, works, gets a message, is clicked, is done or has to give up, walks
+ * along as a place gets free, and goes.
+ */
+export const MOMENTS = ['arrives', 'working', 'message', 'clicked', 'done', 'failed', 'walks', 'leaves'] as const
+export type Moment = (typeof MOMENTS)[number]
+/** The same for one in his own place, who has far more to do. The first three have to be there, and there is always one of them to go on with for the others. */
+export const HIS_MOMENTS = ['idle', 'working', 'finish', 'arrives', 'thinking', 'compacting', 'stuck', 'message', 'clicked', 'sleeps'] as const
+export type HisMoment = (typeof HIS_MOMENTS)[number]
+export const NEEDED = ['idle', 'working', 'finish'] as const satisfies readonly HisMoment[]
+/** One picture for a while, in tenths of a second. It gets to `at` meanwhile, so far to the right and up, with a hop on the way if it is to `jump`. */
+export type OwnStep = { show: string; takes: number; at?: readonly [x: number, y: number]; jump: number }
+/**
+ * Somebody else in the place of a mini, with `animations`, or in his own, with `clawd`, or in either. Of a mini only what it does at its work has to be there. They
+ * share their pictures, and in his place those are twice as large, as he is.
+ */
+export type OwnCharacter = {
+  pictures: Readonly<Record<string, Rows>>
+  animations?: { readonly [moment in Moment]?: readonly OwnStep[] } & { working: readonly OwnStep[] }
+  clawd?: { readonly [moment in HisMoment]?: readonly OwnStep[] } & { readonly [moment in (typeof NEEDED)[number]]: readonly OwnStep[] }
+}
+/** One for a terminal has a `cap` and nothing else, and one for the app has no such thing. A character is nothing to wear, so it is alone in its file. */
+export type Costume = { name: string; colors: Colors; hat?: OwnHat; clothes?: OwnClothes; accessory?: OwnAccessory; character?: OwnCharacter; cap?: OwnCap }
 /** Someone in a team: the name of a costume file, or of a single thing for each slot, his own or somebody's. */
-export type Member = string | { readonly [slot in 'hat' | 'clothes' | 'accessory']?: string }
+export type Member = string | { readonly [slot in Slot]?: string }
 /** Him and his minis, dressed at once. With fewer than five of them they take turns. */
 export type Team = { name: string; him: Member; minis: readonly Member[] }
 
@@ -138,7 +174,7 @@ const colorsOf = (value: Json = {}): Colors =>
     }),
   )
 /** A picture, all its rows as long as each other, from so wide to so wide and at most so high. */
-const rowsOf = (where: string, value: Json, colors: Colors, [least, most]: readonly [number, number], highest: number): Rows => {
+const rowsOf = (where: string, value: Json, colors: Colors, [least, most]: readonly [number, number], highest: number, finest: number = MOST_PIECES, piecesOf: (rows: Rows) => readonly unknown[] = piecesIn): Rows => {
   if (!Array.isArray(value) || value.length === 0) return no(where, 'has to be a list of rows, such as ["..rr..", ".rrrr."]')
   const rows = value.map((row: Json, i) => (typeof row === 'string' ? row : no(`${where}, row ${i + 1}`, 'has to be a text in " "')))
   const [{ length: wide } = ''] = rows
@@ -154,17 +190,25 @@ const rowsOf = (where: string, value: Json, colors: Colors, [least, most]: reado
   })
   if (wide < least || wide > most) no(where, `is ${wide} wide, and it has to be ${least === most ? least : `${least} to ${most}`}`)
   if (rows.every(row => /^\.*$/.test(row))) no(where, 'has nothing in it')
-  const { length: pieces } = piecesIn(rows)
-  if (pieces > MOST_PIECES) no(where, `is too fine: it comes to ${pieces} pieces, and ${MOST_PIECES} is the most. Use fewer colors and larger areas`)
+  const { length: pieces } = piecesOf(rows)
+  if (pieces > finest) no(where, `is too fine: it comes to ${pieces} pieces, and ${finest} is the most. Use fewer colors and larger areas`)
 
   return rows
 }
+const SLOTS = ['hat', 'clothes', 'accessory'] as const
 /** What is on its back, which is as large as its front. */
 const backOf = (where: string, value: Json, colors: Colors, front: Rows): Rows => {
   const [{ length: wide } = ''] = front
   const back = rowsOf(where, value, colors, [wide, wide], front.length)
 
   return back.length === front.length ? back : no(where, `has ${back.length} rows and the front has ${front.length}`)
+}
+
+/** A picture that is spelled in the dots of a place, in his pixels. */
+const inPixels = (rows: Rows, surface: Surface): Rows => {
+  const [across, down] = DOT[surface]
+
+  return across === 1 && down === 1 ? rows : rows.flatMap(row => Array<string>(down).fill([...row].map(letter => letter.repeat(across)).join('')))
 }
 
 const eyesOf = (where: string, value: Json): OwnEyes => {
@@ -180,6 +224,15 @@ const hatOf = (value: Json, colors: Colors): OwnHat => {
   if (picture.length - down > HAT_HIGH) no('hat', `stands ${picture.length - down} rows above his head, and ${HAT_HIGH} is the most there is room for. Take rows out, or have more of them come down over his head with "down"`)
 
   return { picture, down, ...given(fields, 'back', back => backOf('hat: back', back, colors, picture)), ...given(fields, 'eyes', eyes => eyesOf('hat: eyes', eyes)) }
+}
+/** In dots, how wide what is worn in a terminal may be, and how many rows of it there is room for over a head: his, and that of a mini, which is half as wide. */
+const CAP = { hat: [16, 4], mini: [6, 3] } as const
+const capOf = (where: keyof typeof CAP, value: Json, colors: Colors): Rows => {
+  const [wide, high] = CAP[where]
+  const picture = rowsOf(where, fieldsOf(where, value, ['picture']).picture ?? null, colors, [2, wide], high)
+  if ((picture[0]?.length ?? 0) % 2 === 1) no(where, `is ${picture[0]?.length} wide. That has to be an even number, or it isn’t in the middle of the head`)
+
+  return picture
 }
 const clothesOf = (value: Json, colors: Colors): OwnClothes => {
   const fields = fieldsOf('clothes', value, ['picture', 'back', 'up', 'sleeves', 'eyes'])
@@ -204,17 +257,93 @@ const accessoryOf = (value: Json, colors: Colors): OwnAccessory => {
 
   return { on, picture: rowsOf('accessory', fields.picture ?? null, colors, [1, wide], high), down: whole('accessory: down', fields.down ?? 0, [-8, 8]) }
 }
+/** In a terminal everyone wears one thing at most, and that on their head: his clothes would share their characters with his legs, and there are only two colors to each of those. */
+const cliCostumeOf = (all: Json): Costume => {
+  const { clothes, accessory } = Object(all) as Fields
+  if (clothes !== undefined || accessory !== undefined) no('', `in a terminal there are only hats, and no ${clothes === undefined ? 'accessories' : 'clothes'}. For the app and VS Code this file goes into costumes-desktop`)
+  const fields = fieldsOf('', all, ['name', 'colors', 'hat', 'mini'])
+  const [name, colors] = [nameOf(fields.name), colorsOf(fields.colors)]
+  if (fields.hat === undefined) return no('', 'there is nothing to wear in it: it needs a hat')
+
+  return { name, colors, cap: { his: capOf('hat', fields.hat, colors), ...given(fields, 'mini', mini => capOf('mini', mini, colors)) } }
+}
+/** How many pictures of its own a character may have, how large, how many pieces there may be to one, and how many steps to a moment. */
+const FIGURE = { pictures: 24, wide: 36, high: 44, pieces: 110, steps: 80 } as const
+/** The most each moment may take, in tenths of a second: he doesn't wait for a character any longer than for a mini. */
+const TAKES: Readonly<Record<Moment, number>> = { arrives: 20, working: 300, message: 14, clicked: 30, done: 30, failed: 21, walks: 20, leaves: 15 }
+/** The same in his own place. What goes on for as long as it takes may be as long as his work. */
+const HE_TAKES: Readonly<Record<HisMoment, number>> = { idle: 300, working: 300, finish: 30, arrives: 40, thinking: 300, compacting: 300, stuck: 300, message: 30, clicked: 30, sleeps: 300 }
+const figureStepOf = (where: string, value: Json, names: readonly string[]): OwnStep => {
+  const fields = fieldsOf(where, value, ['show', 'takes', 'at', 'jump'])
+
+  return {
+    show: names.find(name => name === fields.show) ?? no(`${where}: show`, `has to be one of its pictures: ${list(names)}`),
+    takes: numberIn(`${where}: takes`, fields.takes ?? null, [1, 100]),
+    jump: numberIn(`${where}: jump`, fields.jump ?? 0, [0, 24]),
+    ...given(fields, 'at', at => numbers(`${where}: at`, at, [[-24, 24], [-FIGURE.high, 24]], 'two numbers: how far to the right, and how far up') as readonly [number, number]),
+  }
+}
+const figureStepsOf = (where: string, value: Json, names: readonly string[], isInside = false): OwnStep[] => {
+  if (!Array.isArray(value) || value.length === 0) return no(where, 'has to be a list of steps, such as [{ "show": "stand", "takes": 5 }]')
+
+  return together(value.map((one: Json, i) => () => {
+    const here = `${where}, step ${i + 1}`
+    if (Object(one).repeat === undefined) return [figureStepOf(here, one, names)]
+    if (isInside) no(here, 'is a repeat in a repeat')
+    const fields = fieldsOf(here, one, ['repeat', 'steps'])
+    const again = figureStepsOf(here, fields.steps ?? null, names, true)
+
+    return Array.from({ length: whole(`${here}: repeat`, fields.repeat ?? null, [1, 50]) }, () => again).flat()
+  })).flat()
+}
+/** What it does at each of these moments, as far as that is told. */
+const animationsOf = <M extends string>(where: string, value: Json | undefined, names: readonly string[], all: readonly M[], takes: Readonly<Record<M, number>>): { [moment in M]?: OwnStep[] } => {
+  const moments: Readonly<Record<string, Json | undefined>> = fieldsOf(where, value, all)
+
+  return Object.fromEntries(
+    together(
+      all.flatMap(is => {
+        const its = moments[is]
+        return its === undefined ? [] : [() => {
+          const steps = figureStepsOf(`${where}: ${is}`, its, names)
+          const took = steps.reduce((sum, one) => sum + one.takes, 0)
+          if (steps.length > FIGURE.steps) no(`${where}: ${is}`, `has ${steps.length} steps with all that is repeated, and ${FIGURE.steps} is the most`)
+          if (took > takes[is]) no(`${where}: ${is}`, `takes ${took} tenths of a second, and ${takes[is]} is the most`)
+          return [is, steps] as const
+        }]
+      }),
+    ),
+  ) as { [moment in M]?: OwnStep[] }
+}
+const characterOf = (value: Json, colors: Colors): OwnCharacter => {
+  const fields = fieldsOf('character', value, ['pictures', 'animations', 'clawd'])
+  const named = Object.entries(fieldsOf('character: pictures', fields.pictures, Object.keys(Object(fields.pictures))))
+  if (named.length === 0 || named.length > FIGURE.pictures) no('character: pictures', `are ${named.length}, and it needs 1 to ${FIGURE.pictures}`)
+  const pictures = Object.fromEntries(together(named.map(([name, picture]) => () => [name, rowsOf(`character: ${plain(name)}`, picture, colors, [2, FIGURE.wide], FIGURE.high, FIGURE.pieces, layersOf)] as const)))
+  const names = Object.keys(pictures)
+  if (fields.animations === undefined && fields.clawd === undefined) no('character', 'needs “animations” to take the place of a mini, or “clawd” to take his')
+  const animations = fields.animations === undefined ? undefined : animationsOf('character', fields.animations, names, MOMENTS, TAKES)
+  if (animations !== undefined && animations.working === undefined) no('character: animations', 'need “working”, which is what it does at its laptop')
+  const clawd = fields.clawd === undefined ? undefined : animationsOf('character: clawd', fields.clawd, names, HIS_MOMENTS, HE_TAKES)
+  const missing = clawd === undefined ? [] : NEEDED.filter(is => clawd[is] === undefined)
+  if (missing.length > 0) no('character: clawd', `needs ${missing.map(is => `“${is}”`).join(' and ')}: in his place it has to have “idle”, “working” and “finish”`)
+
+  return { pictures, ...(animations && { animations: { working: [], ...animations } }), ...(clawd && { clawd: { idle: [], working: [], finish: [], ...clawd } }) }
+}
 const costumeOf = (all: Json): Costume => {
-  const fields = fieldsOf('', all, ['name', 'colors', 'hat', 'clothes', 'accessory'])
+  const fields = fieldsOf('', all, ['name', 'colors', 'hat', 'clothes', 'accessory', 'character'])
   const name = nameOf(fields.name)
   const colors = colorsOf(fields.colors)
+  if (fields.character !== undefined) {
+    if (SLOTS.some(slot => fields[slot] !== undefined)) no('', 'a character wears nothing: draw that in its pictures, or make a costume of it in a file of its own')
+    return { name, colors, character: characterOf(fields.character, colors) }
+  }
   const parts: Omit<Costume, 'name' | 'colors'> = Object.assign({}, ...together<object>([() => given(fields, 'hat', hat => hatOf(hat, colors)), () => given(fields, 'clothes', clothes => clothesOf(clothes, colors)), () => given(fields, 'accessory', one => accessoryOf(one, colors))]))
 
-  return Object.keys(parts).length === 0 ? no('', 'there is nothing to wear in it: it needs a hat, clothes or an accessory') : { name, colors, ...parts }
+  return Object.keys(parts).length === 0 ? no('', 'there is nothing to wear in it: it needs a hat, clothes, an accessory or a character') : { name, colors, ...parts }
 }
 
 const MINIS = 5
-const SLOTS = ['hat', 'clothes', 'accessory'] as const
 const memberOf = (where: string, value: Json | undefined): Member => {
   if (typeof value === 'string') return plain(value, 60)
   if (typeof value !== 'object' || value === null) return no(where, 'has to be the name of a costume file, such as "beekeeper", or something such as { "hat": "Top hat", "clothes": "Suit" }')
@@ -230,12 +359,12 @@ const teamOf = (all: Json): Team => {
   return { name: nameOf(fields.name), him: memberOf('team: him', him), minis: together(minis.map((mini: Json, i) => () => memberOf(`team: mini ${i + 1}`, mini))) }
 }
 
-const thingOf = (name: string, value: Json, colors: Colors): Thing => {
+const thingOf = (name: string, value: Json, colors: Colors, surface: Surface): Thing => {
   const where = `things: ${name}`
   const fields = fieldsOf(where, value, ['picture', 'comes', 'behind', 'onHead'])
 
   return {
-    picture: rowsOf(where, fields.picture ?? null, colors, [1, 40], 36),
+    picture: inPixels(rowsOf(where, fields.picture ?? null, colors, [1, 40 / DOT[surface][0]], 36 / DOT[surface][1]), surface),
     comes: oneOf(`${where}: comes`, fields.comes ?? 'below', COMES),
     isBehind: isYes(`${where}: behind`, fields.behind ?? false),
     isOnHead: isYes(`${where}: onHead`, fields.onHead ?? false),
@@ -282,7 +411,7 @@ const stepsOf = (where: string, value: Json | undefined, things: Act['things'], 
     return Array.from({ length: whole(`${here}: repeat`, fields.repeat ?? null, [1, 50]) }, () => again).flat()
   })).flat()
 }
-const actOf = (all: Json): Act => {
+const actOf = (surface: Surface) => (all: Json): Act => {
   const fields = fieldsOf('', all, ['name', 'when', 'from', 'colors', 'things', 'steps'])
   const name = nameOf(fields.name)
   const when = oneOf('when', fields.when ?? null, WHENS)
@@ -290,7 +419,7 @@ const actOf = (all: Json): Act => {
   const colors = colorsOf(fields.colors)
   const named = Object.entries(fieldsOf('things', fields.things ?? {}, Object.keys(Object(fields.things))))
   if (named.length > MOST_THINGS) no('things', `are ${named.length}, and ${MOST_THINGS} is the most`)
-  const things = Object.fromEntries(together(named.map(([key, thing]) => () => [plain(key), thingOf(plain(key), thing, colors)] as const)))
+  const things = Object.fromEntries(together(named.map(([key, thing]) => () => [plain(key), thingOf(plain(key), thing, colors, surface)] as const)))
   const pieces = Object.values(things).reduce((sum, { picture }) => sum + piecesIn(picture).length, 0)
   if (pieces > MOST_IN_THINGS) no('things', `are too fine together: they come to ${pieces} pieces, and ${MOST_IN_THINGS} is the most`)
   const steps = stepsOf('step', fields.steps, things)
@@ -316,10 +445,12 @@ const found =
     }
   }
 export const costumeFrom = found(costumeOf)
+const wearableOf = (make: (all: Json) => Costume) => found((all): Costume | Team => (Object.hasOwn(Object(all), 'team') ? teamOf(all) : make(all)))
+const [wearables, acts] = [{ desktop: wearableOf(costumeOf), cli: wearableOf(cliCostumeOf) }, { desktop: found(actOf('desktop')), cli: found(actOf('cli')) }]
 /** What may be in the folder with the costumes: one of them, or a team. */
-export const wearableFrom = found((all): Costume | Team => (Object.hasOwn(Object(all), 'team') ? teamOf(all) : costumeOf(all)))
+export const wearableFrom = (text: string, surface: Surface = 'desktop'): Found<Costume | Team> => wearables[surface](text)
 export const isTeam = (one: Costume | Team): one is Team => Object.hasOwn(one, 'minis')
-export const actFrom = found(actOf)
+export const actFrom = (text: string, surface: Surface = 'desktop'): Found<Act> => acts[surface](text)
 
 // ---- What could be better ----
 
@@ -341,4 +472,10 @@ export const hintsForAct = ({ things, steps }: Act): string[] => {
   const unused = Object.keys(things).filter(name => !steps.some(({ move }) => Object.hasOwn(move, name)))
 
   return [...new Set(fast)].slice(0, 3).concat(unused.map(name => `“${name}” is never there: a step has to "move" it somewhere.`))
+}
+/** What would not come out as it is spelled in a terminal, wherever a character begins there. */
+export const hintsForCli = ({ colors, cap }: Costume): string[] => {
+  const colorOf = (letter: string): string => inkOf(letter, colors) ?? letter
+
+  return cap === undefined ? [] : [...faultsOf(WIDE, cap.his, colorOf), ...(cap.mini === undefined ? ['Only Clawd can wear it: it has no "mini", which is what one of his minis would have on.'] : faultsOf(WIDE / 2, cap.mini, colorOf).map(fault => `On a mini: ${fault}`))]
 }

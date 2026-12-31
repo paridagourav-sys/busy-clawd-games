@@ -1,0 +1,32 @@
+{
+  "name": "Laboratory",
+  "team": {
+    "him": {
+      "hat": "Bright idea",
+      "clothes": "Lab coat",
+      "accessory": "Round glasses"
+    },
+    "minis": [
+      {
+        "clothes": "Lab coat",
+        "accessory": "Round glasses"
+      },
+      {
+        "hat": "Graduation cap",
+        "clothes": "Lab coat"
+      },
+      {
+        "clothes": "Lab coat",
+        "accessory": "Snorkel"
+      },
+      {
+        "hat": "Sprout",
+        "clothes": "Lab coat"
+      },
+      {
+        "clothes": "Lab coat",
+        "accessory": "Moustache"
+      }
+    ]
+  }
+}

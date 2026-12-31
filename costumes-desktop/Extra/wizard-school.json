@@ -1,0 +1,32 @@
+{
+  "name": "Wizard school",
+  "team": {
+    "him": {
+      "hat": "Wizard’s hat",
+      "clothes": "Wizard’s robe",
+      "accessory": "White beard"
+    },
+    "minis": [
+      {
+        "hat": "Wizard’s hat",
+        "clothes": "Wizard’s robe"
+      },
+      {
+        "hat": "Frog hood"
+      },
+      {
+        "hat": "Wizard’s hat",
+        "clothes": "Hoodie",
+        "accessory": "Little bird"
+      },
+      {
+        "hat": "Cat ears",
+        "accessory": "Whiskers"
+      },
+      {
+        "hat": "Stack of books",
+        "clothes": "Wizard’s robe"
+      }
+    ]
+  }
+}

@@ -1,4 +1,4 @@
-import { body, CLAY, dressed, ease, GOLD, GRAY, GREEN, HAND, hand, INK, keys, legs, LINE, MINT, paint, PALE, PAPER, pick, put, r, stub, times, within } from './pixels'
+import { body, CLAY, dotted, dressed, ease, GOLD, GRAY, GREEN, HAND, hand, INK, keys, legs, LINE, MINT, paint, PALE, PAPER, pick, put, r, stub, times, within } from './pixels'
 import type { Desk } from './nap'
 import type { Kind, Turn } from './repertoire'
 
@@ -52,6 +52,7 @@ const [OPENS, FIELD, TYPES, TYPED, PRESSES, SHUTS, AGAIN] = [11, 23, 27, 44, 53,
 const ICONS = [GOLD, MINT] as const
 /** Whether something is being typed there just then, which he does. */
 export const isTypingAt = (way: number, t: number): boolean => way === 0 && isIn(t % AGAIN, TYPES, TYPED)
+const POINTER = ['kkk', 'kk.', 'k.k'] as const
 /** The same in a terminal, with as few pieces as still say it, each of whole dots: an icon, a window with a line and a button, and an arrowhead. */
 const coarseDesktop = (x: number, y: number, w: number, h: number, t: number): void => {
   const [n, p, dot] = [Math.floor(t / AGAIN) % ICONS.length, t % AGAIN, paint.isCoarsest ? 4 : 2]
@@ -69,7 +70,7 @@ const coarseDesktop = (x: number, y: number, w: number, h: number, t: number): v
   const field = [left + 4, top + 4 + dot * 2] as const
   const press = [left + wide - 6, top + tall - 2] as const
   const [a, b] = through(p, [[0, ...rest], [8, x + 8, icon + 4], [15, x + 8, icon + 4], [FIELD, ...field], [TYPED, ...field], [PRESSES - 2, ...press], [SHUTS, ...press], [AGAIN, ...rest]])
-  within(x, y, x + w, y + h, () => times(3, i => r(2 * Math.round(a / 2), dot * Math.round(b / dot) + i * dot, 2 + i * 2, dot, INK)))
+  within(x, y, x + w, y + h, () => dotted(4 * Math.round(a / 4), b, POINTER, { k: INK }))
 }
 const desktop = (x: number, y: number, w: number, h: number, t: number): void => {
   if (paint.isCoarse) return coarseDesktop(x, y, w, h, t)

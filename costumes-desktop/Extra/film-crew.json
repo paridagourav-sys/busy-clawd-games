@@ -1,0 +1,33 @@
+{
+  "name": "Film crew",
+  "team": {
+    "him": {
+      "hat": "Beret",
+      "clothes": "Striped jumper",
+      "accessory": "Sunglasses"
+    },
+    "minis": [
+      {
+        "hat": "Clapperboard",
+        "clothes": "Hoodie"
+      },
+      {
+        "hat": "Headphones",
+        "clothes": "Hoodie",
+        "accessory": "Work badge"
+      },
+      {
+        "clothes": "Tuxedo",
+        "accessory": "Sunglasses"
+      },
+      {
+        "hat": "Big bow",
+        "accessory": "Heart glasses"
+      },
+      {
+        "hat": "Cap",
+        "accessory": "3D glasses"
+      }
+    ]
+  }
+}

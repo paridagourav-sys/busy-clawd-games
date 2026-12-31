@@ -1,0 +1,19 @@
+{
+  "name": "Welding torch",
+  "accessory": {
+    "on": "hand",
+    "picture": [
+      "...a....",
+      ".a.o.a..",
+      "..oYo...",
+      "aoYwYoa.",
+      "..oYo...",
+      ".a.o.a..",
+      "...a....",
+      "...ll...",
+      "...ll...",
+      "..KKKK..",
+      "..KKKK.."
+    ]
+  }
+}

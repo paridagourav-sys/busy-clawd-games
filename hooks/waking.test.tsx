@@ -1,13 +1,14 @@
 import { expect } from 'claude-code/testing'
 
 import type { Doing, Everyone, Spent } from '../types'
+import { cells } from './cells'
 import { greet, press, step } from './clicks'
 import { IDLES } from './idles'
 import { begin, betweenOf, dropOf, FRAMES_PER_TICK, goOnMoving, hear, idleOf, isMoving, move, stillOf, stillTimeOf, tick, timeOf } from './motion'
 import type { Live } from './motion'
 import { STILL_PAGE } from './nap'
 import { test } from './patient'
-import { GRAY, HEIGHT, INK, LEFT, PALE, WIDTH } from './pixels'
+import { CLAY, GRAY, HEIGHT, INK, LEFT, paint, PALE, WIDTH } from './pixels'
 import { deliver } from './post'
 import { COMPUTERS, frame, HELPER_WIDTH, PER_COLUMN, PER_ROW } from './scenes'
 import type { Part, Scene } from './scenes'
@@ -202,6 +203,21 @@ test('clicked, he opens one eye for a moment and sleeps on', () => {
         expect([computer, isStill, eyes.has('1 1'), eyes.has('2 0'), open >= 20 && open <= 40, shutEyes(play(1)), live.scene]).toEqual([computer, isStill, true, false, true, 2, scene])
       }
     }
+  }
+  // In a terminal as well, where there is nothing in between, and his other eye stays shut.
+  for (const isCoarsest of [false, true]) {
+    Object.assign(paint, { isCoarse: true, isCoarsest })
+    const { play, click } = film(out())
+    play(33)
+    click()
+    const eyes = new Set<string>()
+    play(75, parts => {
+      const rows = cells(parts, 0, isCoarsest ? 'quarters' : 'blocks')
+      const lids = rows.flat().map(({ text, backgroundColor }) => (backgroundColor === CLAY ? [...text].filter(one => /[━▂]/.test(one)).length : 0)).reduce((sum, one) => sum + one, 0)
+      eyes.add(`${openEyes(parts)} ${isCoarsest ? lids : shutEyes(parts)}`)
+    })
+    Object.assign(paint, { isCoarse: false, isCoarsest: false })
+    expect([isCoarsest, [...eyes].sort()]).toEqual([isCoarsest, ['0 2', '1 1']])
   }
   // Not on his way down, nor once it rings.
   const { live, tell, play, click, set } = film(doing('think'))

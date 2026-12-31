@@ -1,0 +1,45 @@
+{
+  "name": "Duck suit",
+  "clothes": {
+    "up": 11,
+    "sleeves": "O",
+    "picture": [
+      "...YYYYYYYYYYYYYYYYYY...",
+      "YYYYYYYYYYYYYYYYYYYYYYYY",
+      "YYYYYYYYYYYYYYYYYYYYYYYY",
+      "YYYYYYYYYYYYYYYYYYYYYYYY",
+      "YYY..................YYY",
+      "YYY..................YYY",
+      "YYY..................YYY",
+      "YYY..................YYY",
+      "YYY..................YYY",
+      "YYY..................YYY",
+      "YYYYYYYYYYYYYYYYYYYYYYYY",
+      "YYYYYYYYYYYYYYYYYYYYYYYY",
+      "YYYYYYhhhhhhhhhhhhYYYYYY",
+      "YYYYhhhhhhhhhhhhhhhhYYYY",
+      "YYYYhhhhhhhhhhhhhhhhYYYY",
+      "YYYYhhhhhhhhhhhhhhhhYYYY",
+      "YYYYhhhhhhhhhhhhhhhhYYYY"
+    ],
+    "back": [
+      "...YYYYYYYYYYYYYYYYYY...",
+      "YYYYYYYYYYYYYYYYYYYYYYYY",
+      "YYYYYYYYYYYYYYYYYYYYYYYY",
+      "YYYYYYYYYYYYYYYYYYYYYYYY",
+      "YYYYYYYYYYYYYYYYYYYYYYYY",
+      "YYYYYYYYYYYYYYYYYYYYYYYY",
+      "YYYYYYYYYYYYYYYYYYYYYYYY",
+      "YYYYYYYYYYYYYYYYYYYYYYYY",
+      "YYYYYYYYYYYYYYYYYYYYYYYY",
+      "YYYYYYYYYYYYYYYYYYYYYYYY",
+      "YYYYYYYYYYYYYYYYYYYYYYYY",
+      "YYYYYYYYYYYYYYYYYYYYYYYY",
+      "YYYYYYYYYYYYYYYYYYYYYYYY",
+      "YYYYYYYYYYYYYYYYYYYYYYYY",
+      "YYYYYYYYYYYYYYYYYYYYYYYY",
+      "YYYYYYYYYYYYYYYYYYYYYYYY",
+      "YYYYYYYYYYYYYYYYYYYYYYYY"
+    ]
+  }
+}

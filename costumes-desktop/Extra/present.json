@@ -1,0 +1,21 @@
+{
+  "name": "Present",
+  "clothes": {
+    "picture": [
+      "mmmmmmmmmmmrrrrmmmmmmmmmmm",
+      "mmmmmmmmmmmrrrrmmmmmmmmmmm",
+      "mmmmmmmmmmmrrrrmmmmmmmmmmm",
+      "rrrrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrrrr",
+      "mmmmmmmmmmmrrrrmmmmmmmmmmm"
+    ],
+    "back": [
+      "mmmmmmmmmmmrrrrmmmmmmmmmmm",
+      "mmmmmmmmmmmrrrrmmmmmmmmmmm",
+      "mmmmmmmmmmmrrrrmmmmmmmmmmm",
+      "rrrrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrrrr",
+      "mmmmmmmmmmmrrrrmmmmmmmmmmm"
+    ]
+  }
+}

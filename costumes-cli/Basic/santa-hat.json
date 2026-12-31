@@ -1,0 +1,16 @@
+{
+  "name": "Santa hat",
+  "hat": {
+    "picture": [
+      ".........rrww.",
+      ".......rrrrrr.",
+      ".......wwwwwww"
+    ]
+  },
+  "mini": {
+    "picture": [
+      "..rrww",
+      "wwwwww"
+    ]
+  }
+}

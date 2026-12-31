@@ -1,0 +1,22 @@
+{
+  "name": "Waistcoat and tie",
+  "clothes": {
+    "sleeves": "w",
+    "picture": [
+      "TTTTTTddwwwggwwwddTTTTTT",
+      "TTTTTTTddwwggwwddTTTTTTT",
+      "TTTTTTTTddwggwddTTTTTTTT",
+      "TTTTTTTTTddggddTTTTTTTTT",
+      "TTTddddTTTTggTTTTddddTTT",
+      "TTTTTTTTTTggggTTTTTTTTTT"
+    ],
+    "back": [
+      "TTTTTTTTTTTTTTTTTTTTTTTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTT"
+    ]
+  }
+}

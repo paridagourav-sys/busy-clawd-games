@@ -60,10 +60,10 @@ for (const which of WINDOWS) {
     const keys = await keysOf(ui)
     const steps = (...ids: string[]): string[] => ids.flatMap(id => [`less-${id}`, `more-${id}`])
     const size = which === 'terminal' ? [] : steps('size')
-    const own = which === 'terminal' ? { looks: ['style-auto', 'style-blocks', 'style-quarters'], place: ['fullscreen-on', 'fullscreen-off', 'classic-off', 'classic-on'] } : { looks: [], place: [] }
+    const own = which === 'terminal' ? { looks: ['style-auto', 'style-blocks', 'style-quarters'], place: ['stand-right', 'stand-center', 'stand-left', 'fullscreen-on', 'fullscreen-off', 'classic-off', 'classic-on'] } : { looks: [], place: which === 'vscode' ? ['editor-on', 'editor-off'] : [] }
     expect(keys).toEqual(['side-cosmetics', 'side-animations', 'side-settings', ...size, ...steps('company'), 'movement-system', 'movement-always', ...own.looks, ...steps(...IDS), ...own.place, 'back-to-normal'])
     const texts = await said(ui)
-    const headings = [...HEADINGS, ...(which === 'terminal' ? ['Where he is'] : [])]
+    const headings = [...HEADINGS, ...(own.place.length > 0 ? ['Where he is'] : [])]
     expect(texts.filter(text => headings.includes(text))).toEqual(headings)
     for (const id of DIAL_IDS) expect([id, texts.some(text => text === DIALS[id].title || text.startsWith(`${DIALS[id].title}: `))]).toEqual([id, id !== 'size' || which !== 'terminal'])
     for (const [id, all, comes] of stepsIn(which)) expect([id, await labelOf(ui, `less-${id}`)]).toEqual([id, expect.stringMatching(new RegExp(`, ${all[comes]} now( \\(no further\\))?$`))])

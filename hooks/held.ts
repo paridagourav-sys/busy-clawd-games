@@ -55,5 +55,7 @@ export const lettingGo = (u: number, at: number, draw: () => void, from?: Point,
   draw()
   if (!isBehind) fall()
 }
+/** Whether his left hand is full in a terminal, where all he ever holds is his note. Only the other one types then. */
+export const hasNote = (): boolean => paint.isCoarse && dressed.hold !== undefined && paint.isLetGo !== true
 /** The end of his left arm as he stands on his feet, for something that goes behind him and is drawn before he is. */
 export const HIS_HAND: Point = [10, 36]

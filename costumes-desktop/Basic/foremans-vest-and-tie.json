@@ -1,0 +1,22 @@
+{
+  "name": "Foreman’s vest and tie",
+  "clothes": {
+    "sleeves": "w",
+    "picture": [
+      "LLLLLLLwwwwuuwwwwLLLLLLL",
+      "LLLLLLLwwwwuuwwwwLLLLLLL",
+      "LLLLLLLwwwwuuwwwwLLLLLLL",
+      "pppppppwwwwuuwwwwppppppp",
+      "pppppppwwwuuuuwwwppppppp",
+      "LLLLLLLwwwuuuuwwwLLLLLLL"
+    ],
+    "back": [
+      "LLLLLLLLLLLLLLLLLLLLLLLL",
+      "LLLLLLLLLLLLLLLLLLLLLLLL",
+      "LLLLLLLLLLLLLLLLLLLLLLLL",
+      "pppppppppppppppppppppppp",
+      "pppppppppppppppppppppppp",
+      "LLLLLLLLLLLLLLLLLLLLLLLL"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Neckerchief",
+  "accessory": {
+    "on": "neck",
+    "picture": [
+      "rrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrr",
+      ".........rrRRrr.........",
+      "........rrrRRrrr........",
+      ".......rrrr..rrrr.......",
+      ".......rrr....rrr.......",
+      "........r......r........"
+    ]
+  }
+}

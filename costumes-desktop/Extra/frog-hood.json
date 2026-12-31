@@ -1,0 +1,42 @@
+{
+  "name": "Frog hood",
+  "hat": {
+    "down": 10,
+    "picture": [
+      "..GGGGGG..........GGGGGG..",
+      ".GGwwwwGG........GGwwwwGG.",
+      ".GGwiiwGG........GGwiiwGG.",
+      ".GGwiiwGG........GGwiiwGG.",
+      ".GGGGGGGGGGGGGGGGGGGGGGGG.",
+      "GGGGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGGGG",
+      "GG......................GG",
+      "GG......................GG",
+      "GG......................GG",
+      "GG......................GG",
+      "GG......................GG",
+      "GG......................GG",
+      "GG......................GG",
+      "GG......................GG",
+      "GG......................GG"
+    ],
+    "back": [
+      "..GGGGGG..........GGGGGG..",
+      ".GGGGGGGG........GGGGGGGG.",
+      ".GGGGGGGG........GGGGGGGG.",
+      ".GGGGGGGG........GGGGGGGG.",
+      ".GGGGGGGGGGGGGGGGGGGGGGGG.",
+      "GGGGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGGGG"
+    ]
+  }
+}

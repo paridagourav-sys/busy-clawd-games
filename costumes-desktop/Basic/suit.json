@@ -1,0 +1,22 @@
+{
+  "name": "Suit",
+  "clothes": {
+    "sleeves": "n",
+    "picture": [
+      "nnnnnnnNwwwrrwwwNnnnnnnn",
+      "nnnnnnnNwwwrrwwwNnnnnnnn",
+      "nnnnnnnnNwwRRwwNnnnnnnnn",
+      "nnnnnnnnNwwrrwwNnnnnnnnn",
+      "nnnnnnnnnNwrrwNnnnnnnnnn",
+      "nnnnnnnnnNrrrrNnnnnnnnnn"
+    ],
+    "back": [
+      "nnnnnnnnnnnnnnnnnnnnnnnn",
+      "nnnnnnnnnnnnnnnnnnnnnnnn",
+      "nnnnnnnnnnnnnnnnnnnnnnnn",
+      "nnnnnnnnnnnnnnnnnnnnnnnn",
+      "nnnnnnnnnnnnnnnnnnnnnnnn",
+      "nnnnnnnnnnnnnnnnnnnnnnnn"
+    ]
+  }
+}

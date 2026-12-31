@@ -1,0 +1,45 @@
+{
+  "name": "Penguin",
+  "clothes": {
+    "up": 11,
+    "sleeves": "k",
+    "picture": [
+      "...kkkkkkkkkkkkkkkkkk...",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkk..................kkk",
+      "kkk..................kkk",
+      "kkk..................kkk",
+      "kkk..................kkk",
+      "kkk..................kkk",
+      "kkk..................kkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkwwwwwwwwwwwwkkkkkk",
+      "kkkkwwwwwwwwwwwwwwwwkkkk",
+      "kkkkwwwwwwwwwwwwwwwwkkkk",
+      "kkkkwwwwwwwwwwwwwwwwkkkk",
+      "kkkkwwwwwwwwwwwwwwwwkkkk"
+    ],
+    "back": [
+      "...kkkkkkkkkkkkkkkkkk...",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk"
+    ]
+  }
+}

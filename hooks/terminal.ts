@@ -1,5 +1,6 @@
-import type { EngineInterface } from 'claude-code'
+import type { EngineInterface, RenderInput } from 'claude-code'
 
+import type { Stand } from '../types'
 import { ACROSS, columnsFor, styleFor } from './cells'
 import type { Style } from './cells'
 import { HELPER_WIDTH, MOST_HELPERS } from './pixels'
@@ -56,14 +57,23 @@ export const roomInClassic = (columns: number, rows: number): number | undefined
   return free < 0 || rows < LEAST_ROWS ? undefined : Math.min(MOST_HELPERS, Math.floor(free / (HELPER_WIDTH / ACROSS)))
 }
 
+/**
+ * Whether he has rows of his own in the fullscreen layout as well. Beside the message box nothing comes further in than 40 columns
+ * from the right, so for the center and the left he stands above it, unless the window is too low to spare them. Both places are
+ * drawn apart from each other, so this only goes by what both are told, or he would now and then be in the two of them.
+ */
+export const isInBand = (side: Stand, viewport: RenderInput<'AbovePrompt'>['viewport']): boolean => side !== 'right' && viewport?.isFullscreen === true && viewport.rows >= LEAST_ROWS
+
 /** What `/clawd` says if there is no place for him, or not even in the other layout as everything is read out, and if nothing can be opened at all, and what a right-click says if only that one doesn't open it. */
 export const NO_PLACE = 'Clawd lives in the fullscreen layout: type /tui fullscreen. Or type /clawd on, and he comes by here while Claude works.'
 export const READ_OUT = 'Clawd is only a drawing, so he isn’t there in screen reader mode.'
 /** What it says in the classic layout after `/clawd on` and `/clawd off`. */
 export const COMES = `Clawd now stands above the message box while Claude works, if the window is at least ${LEAST_ROWS} rows high. Type /clawd off to stop that, or /clawd for his wardrobe.`
 export const STAYS_AWAY = 'Clawd stays away from this layout. Type /clawd on to have him back, or /tui fullscreen for the layout he lives in.'
-/** And in the fullscreen one. */
+/** And where he is unless he was sent away: in the fullscreen one, and in VS Code. */
 export const HERE_AGAIN = 'Clawd is back. Type /clawd off to send him away, or /clawd for his wardrobe.'
-export const SENT_AWAY = 'Clawd is gone from the terminal. Type /clawd on to have him back.'
+export const sentAwayFrom = (place: string): string => `Clawd is gone from ${place}. Type /clawd on to have him back.`
+/** What it says after `/clawd left` and the like. */
+export const STANDS = { right: 'Clawd now stands at the right end.', center: 'Clawd now stands in the middle.', left: 'Clawd now stands on the left.' } as const
 export const TYPE_IT = 'Type /clawd to open Clawd’s wardrobe'
-export const NOWHERE = 'Clawd’s wardrobe can’t be opened here. He is in the desktop app, and in a terminal’s fullscreen layout.'
+export const NOWHERE = 'Clawd’s wardrobe can’t be opened here. He is in the desktop app, in VS Code’s chat panel, and in a terminal’s fullscreen layout.'

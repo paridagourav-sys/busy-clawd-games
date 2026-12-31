@@ -1,0 +1,17 @@
+{
+  "name": "Builder’s helmet",
+  "hat": {
+    "down": 1,
+    "picture": [
+      ".........YYYY.........",
+      ".....YYYOYYYYOYYY.....",
+      "...YYYYYOYYYYOYYYYY...",
+      "..YYYYYYOYYYYOYYYYYY..",
+      "..YYYYYYOYYYYOYYYYYY..",
+      "..YYYYYYOYYYYOYYYYYY..",
+      "..YYYYYYYYYYYYYYYYYY..",
+      "YYYYYYYYYYYYYYYYYYYYYY",
+      "OOOOOOOOOOOOOOOOOOOOOO"
+    ]
+  }
+}

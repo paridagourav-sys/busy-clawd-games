@@ -1,0 +1,21 @@
+{
+  "name": "Striped apron",
+  "clothes": {
+    "picture": [
+      "......w..........w......",
+      ".....uuwwuuwwuuwwuu.....",
+      ".....uuwwuuwwuuwwuu.....",
+      ".....uuwwuuwwuuwwuu.....",
+      "wwwwwuuwwuuwwuuwwuuwwwww",
+      ".....uuwwuuwwuuwwuu....."
+    ],
+    "back": [
+      "........................",
+      "........................",
+      "........................",
+      "..........ww.ww.........",
+      "wwwwwwwwwwwwwwwwwwwwwwww",
+      "..........ww.ww........."
+    ]
+  }
+}

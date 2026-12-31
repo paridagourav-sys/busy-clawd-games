@@ -1,0 +1,18 @@
+{
+  "name": "Tie",
+  "accessory": {
+    "on": "neck",
+    "picture": [
+      ".uuuu.",
+      ".uuuu.",
+      "..uu..",
+      ".uuuu.",
+      ".bbbb.",
+      "uuuuuu",
+      "bbbbbb",
+      "uuuuuu",
+      ".uuuu.",
+      "..uu.."
+    ]
+  }
+}

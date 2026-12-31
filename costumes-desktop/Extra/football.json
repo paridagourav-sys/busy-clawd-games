@@ -1,0 +1,19 @@
+{
+  "name": "Football",
+  "hat": {
+    "down": 1,
+    "picture": [
+      "...lllllll....",
+      "..llwwwwwwl...",
+      ".llwwwkkwwwl..",
+      "llwwwkkkkwwwl.",
+      "lwwwwkkkkwwww.",
+      "lwkwwwkkwwwkw.",
+      "lwkkwwwwwwkkw.",
+      "lwkkwwwwwwkkw.",
+      ".lwwwwkkwwww..",
+      "..lwwkkkkww...",
+      "...lwkkkkw...."
+    ]
+  }
+}

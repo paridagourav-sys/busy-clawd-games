@@ -1,0 +1,21 @@
+{
+  "name": "Fleece",
+  "clothes": {
+    "picture": [
+      "lwwwwwwwwwwwwwwwwwwwwwwwwwwww.",
+      "lwwwwwwwwwwwwwwwwwlllwwwwwwwwl",
+      "wwwwwwlllwwwwwwwwwwwwwwwwwwwww",
+      "lwwwwwwwwwwwwwwwwwwwwwwwwwwww.",
+      "..lwwwwww..llllwww..lwwlllw...",
+      "..lwwwwww..lwwwwww..lwwwwww..."
+    ],
+    "back": [
+      "lwwwwwwwwwwwwwwwwwwwwwwwwwwww.",
+      "lwwwwwwwwwwwwwwwwwwwwwwwwwwwwl",
+      "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+      "lwwwwwwwwwwwwwwwwwwwwwwwwwwww.",
+      "..lwwwwww..lwwwwww..lwwwwww...",
+      "..lwwwwww..lwwwwww..lwwwwww..."
+    ]
+  }
+}

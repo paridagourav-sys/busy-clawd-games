@@ -1,0 +1,22 @@
+{
+  "name": "Varsity jacket",
+  "clothes": {
+    "sleeves": "r",
+    "picture": [
+      "rrrrrrwwwwwwwwwwwwrrrrrr",
+      "rrrrrrrrrrrwwrrrrrrrrrrr",
+      "rrrrrrrrrrrwwrrroooorrrr",
+      "rrrrrrrrrrrwwrrroorrrrrr",
+      "rrrrrrrrrrrwwrrroorrrrrr",
+      "rrrrrrrrrrrwwrrroooorrrr"
+    ],
+    "back": [
+      "rrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrr"
+    ]
+  }
+}

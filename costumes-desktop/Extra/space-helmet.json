@@ -1,0 +1,42 @@
+{
+  "name": "Space helmet",
+  "hat": {
+    "down": 10,
+    "picture": [
+      "......lllllllllllllllll.......",
+      "....lllwwwwwwwwwwwwwwwwll.....",
+      "...llwwwwwwwwwwwwwwwwwwwwl....",
+      "..llwwwwwwwwwwwwwwwwwwwwwwl...",
+      ".llwwwwwwwwwwwwwwwwwwwwwwwwl..",
+      ".lwwwwwwwwwwwwwwwwwwwwwwwwww..",
+      ".lwwwyyyyyyyyyyyyyyyyyyyywww..",
+      ".lwwy....................yww..",
+      ".lwwy....................yww..",
+      "rrwwy....................ywwrr",
+      "rrwwy....................ywwrr",
+      "rrwwy....................ywwrr",
+      "rrwwy....................ywwrr",
+      ".lwwy....................yww..",
+      ".lwwy...................lyww..",
+      ".lwwwyyyyyyyyyyyyyyyyyyyywww.."
+    ],
+    "back": [
+      "......lllllllllllllllll.......",
+      "....lllwwwwwwwwwwwwwwwwll.....",
+      "...llwwwwwwwwwwwwwwwwwwwwl....",
+      "..llwwwwwwwwwwwwwwwwwwwwwwl...",
+      ".llwwwwwwwwwwwwwwwwwwwwwwwwl..",
+      ".lwwwwwwwwwwwwwwwwwwwwwwwwww..",
+      ".lwwwwwwwwwwwwwwwwwwwwwwwwww..",
+      ".lwwwwwwwwwwwwwwwwwwwwwwwwww..",
+      ".lwwwwwwwwwwwwwwwwwwwwwwwwww..",
+      "rrwwwwwwwwwwwwwwwwwwwwwwwwwwrr",
+      "rrwwwwwwwwwwwwwwwwwwwwwwwwwwrr",
+      "rrwwwwwwwwwwwwwwwwwwwwwwwwwwrr",
+      "rrwwwwwwwwwwwwwwwwwwwwwwwwwwrr",
+      ".lwwwwwwwwwwwwwwwwwwwwwwwwww..",
+      ".lwwwwwwwwwwwwwwwwwwwwwwwwww..",
+      ".lwwwwwwwwwwwwwwwwwwwwwwwwww.."
+    ]
+  }
+}

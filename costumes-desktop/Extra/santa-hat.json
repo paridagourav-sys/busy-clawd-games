@@ -1,0 +1,18 @@
+{
+  "name": "Santa hat",
+  "hat": {
+    "down": 1,
+    "picture": [
+      "......................llll",
+      "...................rrrlwww",
+      "...................rrrlwww",
+      "................rrrrrrlwww",
+      "................rrrrrrr...",
+      "..............rrrrrrrrr...",
+      "..............rrrrrrrrr...",
+      "...........lllrrrrrrrrrll.",
+      "...........lwwwwwwwwwwwww.",
+      "...........lwwwwwwwwwwwww."
+    ]
+  }
+}

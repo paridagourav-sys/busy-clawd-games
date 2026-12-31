@@ -1,0 +1,16 @@
+{
+  "name": "Cowboy hat",
+  "hat": {
+    "down": 1,
+    "picture": [
+      "......TTT....TTT......",
+      "......TTTTTTTTTT......",
+      "......TTTTTTTTTT......",
+      "......TTTTTTTTTT......",
+      "TT....hhhhhhhhhh....TT",
+      "TTT...TTTTTTTTTT...TTT",
+      ".TTTTTTTTTTTTTTTTTTTT.",
+      "...TTTTTTTTTTTTTTTT..."
+    ]
+  }
+}

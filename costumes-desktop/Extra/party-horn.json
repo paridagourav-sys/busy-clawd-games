@@ -1,0 +1,13 @@
+{
+  "name": "Party horn",
+  "accessory": {
+    "on": "eyes",
+    "down": 3,
+    "picture": [
+      ".....................uu.",
+      "....................u..u",
+      "...........oowwuuwwuu..u",
+      "...........oowwuuwwuu.u."
+    ]
+  }
+}

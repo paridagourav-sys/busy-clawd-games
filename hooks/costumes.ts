@@ -163,36 +163,6 @@ export const yearBand = (year: number): string[] => [...[...spell(NUMBERS, Strin
 /** On a mini there is only room for the last two, if they are to be read. */
 export const smallYearBand = (year: number): string[] => [...spell(SMALL_NUMBERS, String(year).slice(-2)).map(row => `..${row}...`), '.kkkkkkkkkkkk.']
 export const YEAR = yearFor(new Date())
-/** The same three wide and four high, for a coarse drawing: that is one character of `blocks` high. */
-const COARSE_NUMBERS = [
-  'ooo .o. oo. ooo o.o ooo o.. ooo ooo ooo',
-  'o.o oo. ..o .oo o.o oo. ooo ..o ooo o.o',
-  'o.o .o. .o. ..o ooo ..o o.o .o. o.o ooo',
-  'ooo ooo ooo ooo ..o oo. ooo .o. ooo ..o',
-]
-const COARSE_YEAR = picture(...spell(COARSE_NUMBERS, String(YEAR).slice(-2)).flatMap(row => Array<string>(2).fill([...row].map(dot => dot.repeat(2)).join(''))))
-/** The last two as well, on a band as high as they are, or they would come out in pieces. Where they can't be read they are only two lumps of gold. */
-const coarseYear = (x: number, y: number): void => {
-  const top = 8 * Math.round((y - 4) / 8) - 8
-  r(x, top, 24, y - top, ink('k'))
-  if (paint.isCoarsest) [4, 14].forEach(q => r(x + q, top, 6, 4, GOLD))
-  else COARSE_YEAR(x + 5, top)
-}
-const withCoarse = (one: Hat, coarse: Hat['draw']): Hat => ({ ...one, draw: orCoarse(one.draw, coarse) })
-/** White in a terminal, where nothing has an edge around it: as white as paper it would be gone on a white background. */
-export const WHITISH = '#d8ded8'
-/** A helmet without its ribs. Its brim has a color of its own only where that is as high as half a character, or there would be three in one with him under it. */
-const coarseHelmet = (x: number, y: number, color: string, brim: string): void => {
-  r(x + 6, y - 10, 12, 2, color)
-  r(x + 2, y - 8, 20, 4, color)
-  r(x, y - 4, 24, 4, paint.isCoarsest ? brim : color)
-}
-/** Has something drawn in a simpler way where there is no room for the finer one. */
-const orCoarse =
-  <A extends readonly number[]>(draw: (...at: A) => void, coarse: (...at: A) => void) =>
-  (...at: A): void =>
-    (paint.isCoarse ? coarse : draw)(...at)
-
 export const HATS: Record<string, Hat> = {
   chef: hat(
     'Chef’s hat',
@@ -1000,7 +970,7 @@ export const HATS: Record<string, Hat> = {
     ],
     ['......kWWk', '..kWWkkWW.', 'kWWkkW....', 'kkWWkkWWkk', 'kkkkkkkkkk', 'kWWWWkWWWk', 'kkkkkkkkkk'],
   ),
-  year: withCoarse(hat('New Year headband', 0, 1, yearBand(YEAR), smallYearBand(YEAR).map(row => row.slice(2, 11)), { back: yearBand(YEAR).map(row => [...row].reverse().join('')) }), coarseYear),
+  year: hat('New Year headband', 0, 1, yearBand(YEAR), smallYearBand(YEAR).map(row => row.slice(2, 11)), { back: yearBand(YEAR).map(row => [...row].reverse().join('')) }),
   clock: hat(
     'Alarm clock',
     6,
@@ -1051,87 +1021,73 @@ export const HATS: Record<string, Hat> = {
     ['.vvv..vvv.', 'vvvvvvvvvv', 'vWvWvvWvWv', 'vvWvvvvWvv', '.vvv..vvv.'],
     { view: [0, 24, Infinity, 4] },
   ),
-  helmet: withCoarse(
-    hat(
-      'Builder’s helmet',
-      -1,
-      1,
-      [
-        '...........YYYY...........',
-        '.......YYYOYYYYOYYY.......',
-        '.....YYYYYOYYYYOYYYYY.....',
-        '....YYYYYYOYYYYOYYYYYY....',
-        '....YYYYYYOYYYYOYYYYYY....',
-        '....YYYYYYOYYYYOYYYYYY....',
-        '....YYYYYYYYYYYYYYYYYY....',
-        '..YYYYYYYYYYYYYYYYYYYYYY..',
-        '..OOOOOOOOOOOOOOOOOOOOOO..',
-      ],
-      ['....YY....', '..YOYYOY..', '.YYOYYOYY.', '.YYOYYOYY.', 'YYYYYYYYYY', 'OOOOOOOOOO'],
-    ),
-    (x, y) => coarseHelmet(x, y, ink('Y'), ink('O')),
+  helmet: hat(
+    'Builder’s helmet',
+    -1,
+    1,
+    [
+      '...........YYYY...........',
+      '.......YYYOYYYYOYYY.......',
+      '.....YYYYYOYYYYOYYYYY.....',
+      '....YYYYYYOYYYYOYYYYYY....',
+      '....YYYYYYOYYYYOYYYYYY....',
+      '....YYYYYYOYYYYOYYYYYY....',
+      '....YYYYYYYYYYYYYYYYYY....',
+      '..YYYYYYYYYYYYYYYYYYYYYY..',
+      '..OOOOOOOOOOOOOOOOOOOOOO..',
+    ],
+    ['....YY....', '..YOYYOY..', '.YYOYYOYY.', '.YYOYYOYY.', 'YYYYYYYYYY', 'OOOOOOOOOO'],
   ),
-  foreman: withCoarse(
-    hat(
-      'Foreman’s helmet',
-      -1,
-      1,
-      [
-        '...........wwww...........',
-        '.......wwwlwwwwlwww.......',
-        '.....wwwwwlwwwwlwwwww.....',
-        '....wwwwwwlwwwwlwwwwww....',
-        '....wwwwwwlwwwwlwwwwww....',
-        '....wwwwwwlwwwwlwwwwww....',
-        '....wwwwwwwwwwwwwwwwww....',
-        '..wwwwwwwwwwwwwwwwwwwwww..',
-        '..yyyyyyyyyyyyyyyyyyyyyy..',
-      ],
-      ['....ww....', '..wlwwlw..', '.wwlwwlww.', '.wwlwwlww.', 'wwwwwwwwww', 'yyyyyyyyyy'],
-    ),
-    (x, y) => coarseHelmet(x, y, WHITISH, GRAY),
+  foreman: hat(
+    'Foreman’s helmet',
+    -1,
+    1,
+    [
+      '...........wwww...........',
+      '.......wwwlwwwwlwww.......',
+      '.....wwwwwlwwwwlwwwww.....',
+      '....wwwwwwlwwwwlwwwwww....',
+      '....wwwwwwlwwwwlwwwwww....',
+      '....wwwwwwlwwwwlwwwwww....',
+      '....wwwwwwwwwwwwwwwwww....',
+      '..wwwwwwwwwwwwwwwwwwwwww..',
+      '..yyyyyyyyyyyyyyyyyyyyyy..',
+    ],
+    ['....ww....', '..wlwwlw..', '.wwlwwlww.', '.wwlwwlww.', 'wwwwwwwwww', 'yyyyyyyyyy'],
   ),
-  welder: withCoarse(
-    hat(
-      'Welding mask',
-      0,
-      12,
-      [
+  welder: hat(
+    'Welding mask',
+    0,
+    12,
+    [
+      '.........YYYYYY.........',
+      '.....YYYYYYYYYYYYYY.....',
+      '...YYYYYYYYYYYYYYYYYY...',
+      '...YYYYYYYYYYYYYYYYYY...',
+      '..YYYYYYYYYYYYYYYYYYYY..',
+      '.OOOOOOOOOOOOOOOOOOOOOO.',
+      ...Array<string>(2).fill('kkkkkkkkkkkkkkkkkkkkkkkk'),
+      ...Array<string>(7).fill('kkGGGGGGGGGGGGGGGGGGGGkk'),
+      'kkkkkkkkkkkkkkkkkkkkkkkk',
+      '.kkkkkkkkkkkkkkkkkkkkkk.',
+      '...kkkkkkkkkkkkkkkkkk...',
+    ],
+    ['..YYYYYY..', '.YYYYYYYY.', 'OOOOOOOOOO', 'kkkkkkkkkk', 'kGGGGGGGGk', 'kGGGGGGGGk', '.kkkkkkkk.'],
+    {
+      view: [2, 22, 9, 2],
+      isSealed: true,
+      // Only the strap goes round the back of his head.
+      back: [
         '.........YYYYYY.........',
         '.....YYYYYYYYYYYYYY.....',
         '...YYYYYYYYYYYYYYYYYY...',
         '...YYYYYYYYYYYYYYYYYY...',
         '..YYYYYYYYYYYYYYYYYYYY..',
         '.OOOOOOOOOOOOOOOOOOOOOO.',
-        ...Array<string>(2).fill('kkkkkkkkkkkkkkkkkkkkkkkk'),
-        ...Array<string>(7).fill('kkGGGGGGGGGGGGGGGGGGGGkk'),
-        'kkkkkkkkkkkkkkkkkkkkkkkk',
-        '.kkkkkkkkkkkkkkkkkkkkkk.',
-        '...kkkkkkkkkkkkkkkkkk...',
+        ...Array<string>(4).fill('.'.repeat(24)),
+        ...Array<string>(2).fill('k'.repeat(24)),
+        ...Array<string>(6).fill('.'.repeat(24)),
       ],
-      ['..YYYYYY..', '.YYYYYYYY.', 'OOOOOOOOOO', 'kkkkkkkkkk', 'kGGGGGGGGk', 'kGGGGGGGGk', '.kkkkkkkk.'],
-      {
-        view: [2, 22, 9, 2],
-        isSealed: true,
-        // Only the strap goes round the back of his head.
-        back: [
-          '.........YYYYYY.........',
-          '.....YYYYYYYYYYYYYY.....',
-          '...YYYYYYYYYYYYYYYYYY...',
-          '...YYYYYYYYYYYYYYYYYY...',
-          '..YYYYYYYYYYYYYYYYYYYY..',
-          '.OOOOOOOOOOOOOOOOOOOOOO.',
-          ...Array<string>(4).fill('.'.repeat(24)),
-          ...Array<string>(2).fill('k'.repeat(24)),
-          ...Array<string>(6).fill('.'.repeat(24)),
-        ],
-      },
-    ),
-    (x, y) => {
-      coarseHelmet(x, y, ink('Y'), ink('O'))
-      if (isBack()) return
-      r(x, y, 24, 12, ink('k'))
-      r(x + 2, y + 2, 20, 8, ink('G'))
     },
   ),
 }
@@ -1260,26 +1216,17 @@ const SUIT = [
   'jjjjjjjjjjlllljjjjjjjjjj',
   'jjjjjjjjjjjlljjjjjjjjjjj',
 ]
-/** In a terminal the white of his shirt goes on to the end of its character, which is eight high, and his tie begins in the next. The first has some of his face in it, so there is only one more color to it. */
-const coarseShirt = (x: number, top: number, tie: string): void => {
-  const from = Math.max(top + (paint.isCoarsest ? 4 : 2), 8 * Math.ceil((top + paint.drop) / 8) - paint.drop)
-  r(x, top, 8, 20, PAPER)
-  r(x, from, 8, 20, dressed.isTied === true ? PAPER : tie)
-}
 const suitOf = (suit: Suit): Clothes => {
   const [tied, open] = [pictureIn(SUIT, inksOf(suit)), pictureIn(SUIT, inksOf(suit, true))]
-  // The cuff of his shirt would be a loose white dot in a terminal.
-  const [cuffed, plain] = [sleeve('j', 'p', suit.jacket), sleeve('j', 'j', suit.jacket)]
 
   return {
     name: suit.name,
     icon: small(['jlWWttWWlj', 'jllWttWllj', 'jjlWttWljj', 'jjllttlljj', 'jjjlttljjj', 'jjjjlljjjj', 'jjjjjjjjjj'], inksOf(suit)),
-    arm: (x, y, isRight) => (paint.isCoarse ? plain : cuffed)?.(x, y, isRight),
+    arm: sleeve('j', 'p', suit.jacket),
     body: (x, y, h) =>
       within(x, y + COLLAR, x + 24, y + h, () => {
         r(x, y + COLLAR, 24, 20, suit.jacket)
         const at = x + paint.turned
-        if (paint.isCoarse) return coarseShirt(at + 8, y + COLLAR, suit.tie)
         // From behind there is its collar, and the slit in the middle.
         if (paint.turned !== 0)
           [at - 24, at + 24].forEach(behind => {
@@ -1934,13 +1881,6 @@ const BEAK = picture('...aaaa...', '.aaaaaaaa.', 'aaaaaaaaaa', 'AAAAAAAAAA', '.A
 const HORN = picture('..........uu.', '.........u..u', 'ooWWuuWWuu..u', 'ooWWuuWWuu.u.')
 const TEDDY = picture('.TT..TT.', '.TTTTTT.', '.TiTTiT.', '.ThiihT.', '..TTTT..', '.TThhTT.', 'TTThhTTT', '.TTTTTT.', '.TT..TT.')
 const SPARKLER = picture('...a...', '.a.o.a.', '..oYo..', 'aoYWYoa', '..oYo..', '.a.o.a.', '...a...', '...y...', '...y...', '...y...')
-const COARSE_TEDDY = picture('TT..TT', 'TT..TT', 'TTTTTT', 'TTTTTT', 'TThhTT', 'TThhTT', 'TTTTTT', 'TTTTTT')
-/** Only its spark: with a stick under it, it would be a cross. */
-const coarseSparkler = (x: number, y: number): void => {
-  const thick = paint.isCoarsest ? 4 : 2
-  r(x + 2, y - thick * 3, 2, thick * 3, GOLD)
-  r(x, y - thick * 2, 6, thick, GOLD)
-}
 /** The same on either side of him, spelled out as it is on the left, `across` wide and from `up` rows under the top of his head. */
 const pair = (across: number, up: number, ...rows: readonly string[]): ((x: number, y: number) => void) => {
   const [left, right] = [picture(...rows), picture(...rows.map(row => [...row].reverse().join('')))]
@@ -2195,14 +2135,14 @@ export const ACCESSORIES: Record<string, Accessory> = {
     icon: small(['TT....TT', 'TTTTTTTT', 'TTiTTiTT', 'TThiihTT', '.TTTTTT.', 'TTThhTTT', 'TTThhTTT']),
     view: [2, 24, Infinity],
     isHeld: true,
-    over: orCoarse((x, _, floor) => TEDDY(x - 6, floor - 9), (x, _, floor) => COARSE_TEDDY(x - 6, floor - 8)),
+    over: (x, _, floor) => TEDDY(x - 6, floor - 9),
   },
   sparkler: {
     name: 'Sparkler',
     icon: small(['...a...', '.a.Y.a.', '..YWY..', 'aYWWWYa', '..YWY..', '.a.y.a.', '...y...']),
     view: [2, 24, Infinity],
     isHeld: true,
-    over: orCoarse((x, _, floor) => SPARKLER(x - 6, floor - 10), (x, _, floor) => coarseSparkler(x - 6, floor - 4)),
+    over: (x, _, floor) => SPARKLER(x - 6, floor - 10),
   },
   hammer: tool('Builder’s hammer', ['.yyyyyyy', 'yyyyyyyy', 'y..tt...', '...tt...', '...tt...', '...tt...'], '.yyyyyyy', 'yyyyyyyy', 'yyyyyyyy', 'y..tt...', ...Array<string>(6).fill('...tt...')),
   wrench: tool('Wrench', ['ll..ll', 'll..ll', 'llllll', '..rr..', '..rr..', '..rr..', '..rr..'], '.ll..ll.', 'll....ll', 'll....ll', 'llllllll', '.llllll.', ...Array<string>(7).fill('...rr...')),

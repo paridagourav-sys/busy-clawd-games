@@ -1,0 +1,15 @@
+{
+  "name": "Beret",
+  "hat": {
+    "down": 1,
+    "picture": [
+      "........RR..........",
+      "....rrrrrrrrrr......",
+      "..rrrrrrrrrrrrrr....",
+      "rrrrrrrrrrrrrrrrrr..",
+      "rrrrrrrrrrrrrrrrrrr.",
+      ".rrrrrrrrrrrrrrrrrr.",
+      "....RRRRRRRRRRRRR..."
+    ]
+  }
+}

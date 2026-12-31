@@ -1,0 +1,17 @@
+{
+  "name": "Angel wings",
+  "accessory": {
+    "on": "back",
+    "down": -1,
+    "picture": [
+      "llll.....",
+      "lwwwl....",
+      "wwwwwll..",
+      "wwwwwwwll",
+      "lwwwwwwww",
+      "lwwwwwwww",
+      "..lwwwwww",
+      "...lwwwww"
+    ]
+  }
+}

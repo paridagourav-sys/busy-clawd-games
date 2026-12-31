@@ -1,11 +1,12 @@
 import type { ClientPointerEvent } from 'claude-code'
 
 import { IDLES } from './idles'
-import { FRAMES_PER_TICK, hasMoment, isAtNote, isAway, isNapping, timeOf, wake } from './motion'
+import { FRAMES_PER_TICK, hasMoment, isAtNote, isAway, isNapping, poke, pokeHim, timeOf, wake } from './motion'
 import type { Live } from './motion'
+import { coarseEyes, MINI_TOP } from './minis'
 import { LIES } from './nap'
-import { CLAY, clicked, dressed, eyes, HAND, HEIGHT, INK, LEFT, LINE, miniEyes, paint, put } from './pixels'
-import { frame, HELPER_WIDTH, isScreenAct, MOST_HELPERS, PER_COLUMN, PER_ROW } from './scenes'
+import { CLAY, clicked, dressed, eyes, HAND, HEIGHT, INK, LEFT, LINE, miniEyes, paint, put, STEP } from './pixels'
+import { frame, HELPER_WIDTH, isScreenAct, MOST_HELPERS, PER_COLUMN, PER_ROW, WIDTH } from './scenes'
 import type { Idle, Part, Scene } from './scenes'
 import { isNoticing } from './trying'
 
@@ -108,6 +109,11 @@ const restOfMini = (id: number, now: number): number => {
 // ---- What a click does ----
 
 const greetHim = (live: Live, parts: readonly Part[], his: number): void => {
+  if (pokeHim(live)) {
+    // Fast asleep with nothing else to do, whoever it is gets up.
+    if (live.scene === 'sleep' && live.wanted === 'sleep') wake(live)
+    return
+  }
   const { him } = of(live)
   // Nor once there is something else for him to do: he is finishing off already.
   if (him.hello !== undefined || live.arriving !== undefined || live.swap !== undefined || live.finishing !== undefined || live.rung !== undefined || live.scene === 'done' || isAtNote(live) || isNoticing(live)) return
@@ -130,9 +136,10 @@ const greetHim = (live: Live, parts: readonly Part[], his: number): void => {
   const at = idle === undefined ? now : restInIdle(idle, idle.t + live.part)
   him.hello = { age: 0, lasts: isStanding ? WAVE : SMILE, isWaving: isStanding, at, scene, computer, idle }
   // They are all to the right of him. Nearer by, that color is the thin edge of his hat.
-  if (isAsleep) him.hello.zs = parts.filter(([x, , , , color]) => x >= his + LEFT + 42 && color === LINE).sort(([, a], [, b]) => a - b)
+  if (isAsleep) him.hello.zs = parts.filter(([x, , , , color]) => x >= his + LEFT + 42 && x < his + WIDTH && color === LINE).sort(([, a], [, b]) => a - b)
 }
 const greetMini = (live: Live, helper: Live['helpers'][number]): void => {
+  if (poke(helper)) return
   const { minis } = of(live)
   const mini = minis.get(helper.id) ?? { rested: 0 }
   // Not one that is off, still on its way up, changing or reading a message.
@@ -145,18 +152,19 @@ const greetMini = (live: Live, helper: Live['helpers'][number]): void => {
  * Takes a press to whoever is under it in the picture `draw` answers. Only what is painted counts. The right button on him
  * asks for his wardrobe, whatever he is doing, and leaves him to it.
  */
-export const press = (live: Live, room: number, event: ClientPointerEvent, draw: () => readonly Part[], open: () => void = () => undefined): void => {
+export const press = (live: Live, room: number, event: ClientPointerEvent, draw: () => readonly Part[], open: () => void = () => undefined, isOnRight = false): void => {
   if (event.type !== 'down' || (event.button !== 'left' && event.button !== 'right')) return
   const parts = draw()
   const x = (event.fine?.x ?? event.x + 0.5) * PER_COLUMN
   const y = (event.fine?.y ?? event.y + 0.5) * PER_ROW
   if (!parts.some(([left, top, w, h]) => x >= left && x < left + w && y >= top && y < top + h)) return
   // Wherever he has wandered off to, no mini is there.
-  const his = isAway(live) ? 0 : room * HELPER_WIDTH
-  if (event.button === 'right') return x >= his ? open() : undefined
-  if (x >= his) return greetHim(live, parts, his)
+  const his = isOnRight || isAway(live) ? 0 : room * HELPER_WIDTH
+  const isHis = x >= his && x < his + (isOnRight ? WIDTH : Number.POSITIVE_INFINITY)
+  if (event.button === 'right') return isHis ? open() : undefined
+  if (isHis) return greetHim(live, parts, his)
   // The nearest to him comes first, wherever each has walked to.
-  const helper = live.helpers.find(({ place, isHidden }) => isHidden !== true && x >= his - (place + 1) * HELPER_WIDTH)
+  const helper = live.helpers.find(({ place, isHidden }) => isHidden !== true && (isOnRight ? x < WIDTH + (place + 1) * HELPER_WIDTH : x >= his - (place + 1) * HELPER_WIDTH))
   if (helper !== undefined) greetMini(live, helper)
 }
 
@@ -261,7 +269,8 @@ const drawHim = (hello: Hello, isStill: boolean, left: number, y: number, gap: n
   if (hello.isPeeking === true) {
     // Once there is something else for him, both of them open.
     if (letGo !== undefined) return false
-    eyes(left, y, isStill || (frames >= LID && frames < PEEK - LID) ? 'peek' : 'stir', gap)
+    // A terminal has nothing between an eye that is shut and one that is open.
+    eyes(left, y, isStill || paint.isCoarse || (frames >= LID && frames < PEEK - LID) ? 'peek' : 'stir', gap)
 
     return true
   }
@@ -291,26 +300,30 @@ const drawMini = (hello: Hello, isStill: boolean): boolean => {
   const turn = isStill ? 0 : turnOf(hello)
   const smile = (by: number): void =>
     miniEyes().forEach(eye => {
-      // That small, a smile would only be a smudge.
-      if (paint.isCoarse) return put(eye, top + 2, 1, 2, INK)
       const q = eye - by
       put(q - 1, top + 3, 1, 1, INK)
       put(q, top + 2, 1, 1, INK)
       put(q + 1, top + 3, 1, 1, INK)
     })
-  if (isStill && frames >= 0) {
+  if (isStill && frames >= 0 && paint.isCoarse) coarseEyes(MINI_TOP, 'happy')
+  else if (isStill && frames >= 0) {
     clicked.face?.(4, top + 2)
     smile(0)
   }
   if (isStill) return frames >= 0
-  const by = half(armOf(hello) / 2)
+  // In a terminal it goes by whole steps, from the keys up, wherever it was over them.
+  const by = paint.isCoarse ? STEP * Math.round(armOf(hello) / 4.5) : half(armOf(hello) / 2)
   clicked.arm?.forEach(at => {
     const piece = paint.parts[at]
-    if (piece !== undefined) paint.parts[at] = [piece[0], piece[1] - by, piece[2], piece[3], piece[4]]
+    if (piece !== undefined) paint.parts[at] = [piece[0], paint.isCoarse ? Math.min(piece[1], HEIGHT - 2 * STEP - by) : piece[1] - by, piece[2], piece[3], piece[4]]
   })
   clicked.sew?.(by)
   // One that has just finished has its own smile.
   if (turn === 0 || letGo?.isAll === true) return false
+  if (paint.isCoarse) {
+    coarseEyes(MINI_TOP, turn === 1 ? 'happy' : 'open')
+    return true
+  }
   clicked.face?.(half(4 - turn), top + 2)
   if (turn === 1) smile(1)
   else miniEyes().forEach(q => put(half(q - turn), top + 2, 1, 2, INK))

@@ -1,0 +1,34 @@
+{
+  "name": "Wild West",
+  "team": {
+    "him": {
+      "hat": "Cowboy hat",
+      "clothes": "Sheriff",
+      "accessory": "Neckerchief"
+    },
+    "minis": [
+      {
+        "hat": "Cowboy hat",
+        "clothes": "Dungarees"
+      },
+      {
+        "hat": "Cow’s horns",
+        "clothes": "Cow"
+      },
+      {
+        "hat": "Cowboy hat",
+        "clothes": "Waistcoat and tie",
+        "accessory": "Moustache"
+      },
+      {
+        "hat": "Cowboy hat",
+        "accessory": "Neckerchief"
+      },
+      {
+        "hat": "Straw hat",
+        "clothes": "Dungarees",
+        "accessory": "Moustache"
+      }
+    ]
+  }
+}

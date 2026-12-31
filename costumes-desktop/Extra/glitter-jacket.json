@@ -1,0 +1,22 @@
+{
+  "name": "Glitter jacket",
+  "clothes": {
+    "sleeves": "k",
+    "picture": [
+      "OOOOOOOkrrrwwrrrkOOYOOOO",
+      "OOYOOOOkrrrRRrrrkOOOOOOO",
+      "OOOOOOOkrrrwwrrrkOOOOOYO",
+      "OOOOOYOkwwwwwwwwkOOOOOOO",
+      "OOOOOOOkwwwwiwwwkOYOOOOO",
+      "OYOOOOOkwwwwwwwwkOOOOOOO"
+    ],
+    "back": [
+      "OOOOOOOOOOOOOOOOOOOYOOOO",
+      "OOYOOOOOOOOOOOOOOOOOOOOO",
+      "OOOOOOOOOOOOOOOOOOOOOOYO",
+      "OOOOOYOOOOOOOOOOOOOOOOOO",
+      "OOOOOOOOOOOOOOOOOOYOOOOO",
+      "OYOOOOOOOOOOOOOOOOOOOOOO"
+    ]
+  }
+}

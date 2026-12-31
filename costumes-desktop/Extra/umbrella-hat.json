@@ -1,0 +1,18 @@
+{
+  "name": "Umbrella hat",
+  "hat": {
+    "down": 1,
+    "picture": [
+      "........lll.lll.........",
+      ".......lrwwrrwwr........",
+      ".....rrrwwwrrwwwrrr.....",
+      "...rrrrwwwwrrwwwwrrrr...",
+      ".rrrrrwwwwrrrrwwwwrrrrr.",
+      "rrrrrrwwwwrrrrwwwwrrrrrr",
+      "rr..rrlww.rrrrlww.rr..rr",
+      "...........KK...........",
+      "...........KK...........",
+      "........KKKKKKKK........"
+    ]
+  }
+}

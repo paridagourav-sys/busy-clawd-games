@@ -1,0 +1,14 @@
+{
+  "name": "Sleep mask",
+  "hat": {
+    "down": 3,
+    "picture": [
+      "...vvvvvvv....vvvvvvv...",
+      "..vvvvvvvvvvvvvvvvvvvv..",
+      "VVvvwvvvwvvvvvvwvvvwvvVV",
+      "VVvvvwwwvvvvvvvvwwwvvvVV",
+      "..vvvvvvvvvvvvvvvvvvvv..",
+      "...vvvvvvv....vvvvvvv..."
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "Gentleclawds",
+  "team": {
+    "him": {
+      "hat": "Top hat",
+      "clothes": "Suit",
+      "accessory": "Monocle with glass"
+    },
+    "minis": [
+      {
+        "hat": "Bowler hat",
+        "clothes": "Suit",
+        "accessory": "Moustache"
+      },
+      {
+        "hat": "Top hat",
+        "clothes": "Waistcoat and tie"
+      },
+      {
+        "hat": "Bowler hat",
+        "clothes": "Tuxedo",
+        "accessory": "Plain monocle"
+      },
+      {
+        "hat": "Straw hat",
+        "clothes": "Waistcoat and tie",
+        "accessory": "Moustache"
+      },
+      {
+        "hat": "Top hat",
+        "clothes": "Tuxedo"
+      }
+    ]
+  }
+}

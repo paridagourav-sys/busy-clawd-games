@@ -1,0 +1,22 @@
+{
+  "name": "Sheriff",
+  "clothes": {
+    "sleeves": "h",
+    "picture": [
+      "TTTTTTTdhhxxxxhhdTTTTTTT",
+      "TTTTTTTdhhhhhhhhdTTToTTT",
+      "TTTTTTTdhhhhhhhhdToooooT",
+      "TTTTTTTdhhhhhhhhdTToooTT",
+      "TTTTTTTdhhhhhhhhdTToToTT",
+      "TTTTTTTdhhhhhhhhdTTTTTTT"
+    ],
+    "back": [
+      "TTTTTTTTTTTTTTTTTTTTTTTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTT"
+    ]
+  }
+}

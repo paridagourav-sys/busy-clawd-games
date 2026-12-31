@@ -1,0 +1,22 @@
+{
+  "name": "Holiday shirt",
+  "clothes": {
+    "sleeves": "q",
+    "picture": [
+      "qqqwqqqqxxxxxxxxqqqoooqq",
+      "qqwwwqqqqxxxxxxqqqqqoqqq",
+      "qqqwqqqqqqxxxxqqwqqqqqqq",
+      "qqqqqqqoqqqqqqqwwwqqqqqq",
+      "qqqqqqoooqqqqqqqwqqqqqwq",
+      "qqqqqqqoqqqqqqqqqqqqqwww"
+    ],
+    "back": [
+      "qqqwqqqqqqqqqqqqqqqoooqq",
+      "qqwwwqqqqqqqqqqqqqqqoqqq",
+      "qqqwqqqqqqqqqqqqwqqqqqqq",
+      "qqqqqqqoqqqqqqqwwwqqqqqq",
+      "qqqqqqoooqqqqqqqwqqqqqwq",
+      "qqqqqqqoqqqqqqqqqqqqqwww"
+    ]
+  }
+}

@@ -3,21 +3,23 @@ import { expect } from 'claude-code/testing'
 import type { Engine } from 'claude-code/testing'
 
 import type { Doing, Look } from '../types'
-import { cells } from './cells'
+import { CAPS, isCap } from './caps'
+import { BLOCKS, cells } from './cells'
+import type { Run, Style } from './cells'
 import { isGreeting, press } from './clicks'
 import { IDLES } from './idles'
-import { begin, betweenOf, dropOf, FRAMES_PER_TICK, hear, idleOf, isAtNote, move, seatOf, stillOf, stillTimeOf, tick, timeOf } from './motion'
+import { begin, betweenOf, dropOf, FRAMES_PER_TICK, hear, idleOf, isAtNote, move, seatOf, stillOf, stillTimeOf, tick, timeOf, wake } from './motion'
 import type { Live } from './motion'
-import { NOTE_LASTS, TAKES_IT } from './note'
+import { NOTE_LASTS, TAKES_IT, YELLOW } from './note'
 import type { Note } from './note'
 import { test } from './patient'
-import { GOLD, HAND, paint } from './pixels'
+import { CLAY, GOLD, HAND, INK, paint, PALE } from './pixels'
 import { deliver } from './post'
-import { COMPUTERS, frame, HEIGHT, PER_COLUMN, PER_ROW, WIDTH } from './scenes'
-import type { Part, Scene } from './scenes'
-import { WARDROBE } from './wardrobe'
+import { COMPUTERS, frame, HEIGHT, HELPER_WIDTH, PER_COLUMN, PER_ROW, WIDTH } from './scenes'
+import type { Between, Part, Scene } from './scenes'
+import { everyoneFrom, WARDROBE } from './wardrobe'
 
-// A loop or a reminder waits: a yellow note on his forehead, which he takes off and reads when it goes off.
+// A loop or a reminder waits: a yellow note on his forehead, which he takes off and reads when it goes off. In a terminal he holds it in his hand.
 
 const at = (now: Partial<Doing> = {}): Doing => ({ act: 'idle', task: 'reply', computer: 2, helpers: [], born: 0, ...now })
 const NOTE: Partial<Doing> = { note: true }
@@ -253,17 +255,196 @@ test('with less motion it is simply there, or not', () => {
   play(live, 30, parts => expect(noteIn(parts)).toBe(undefined), true)
 })
 
-test('in a terminal it is two characters wide and one high, clear of his eyes, in either style', () => {
-  for (const style of ['blocks', 'quarters'] as const) {
-    for (const [scene, computer] of [['idle', 0], ['sleep', 0], ['think', 0], ['think', 1], ['think', 2], ['think', 3], ['think', 4]] as const) {
-      Object.assign(paint, { isCoarse: true, isCoarsest: style === 'quarters' })
-      const parts = frame(scene, 20, computer, { act: 'read', t: 20 }, undefined, 0, undefined, false, { note: WORN, aloft: 0 })
-      Object.assign(paint, { isCoarse: false, isCoarsest: false })
-      const [x = 1] = noteIn(parts) ?? []
-      const text = JSON.stringify(cells(parts, 0, style))
-      expect([style, scene, computer, x % 4, text.includes(GOLD)]).toEqual([style, scene, computer, 0, true])
+// ---- In a terminal ----
+
+type Dot = readonly [x: number, y: number, color: string]
+/** Every dot there is, half a character wide, read back from the characters. */
+const dotsOf = (rows: readonly (readonly Run[])[], deep: number): Dot[] =>
+  rows.flatMap((runs, row) => {
+    let column = 0
+    return runs.flatMap(({ text, color, backgroundColor }) =>
+      [...text].flatMap(one => {
+        const mask = Math.max(0, BLOCKS.indexOf(one))
+        const its = Array.from({ length: deep * 2 }, (_, k): Dot => [column * 2 + (k % 2), row * deep + Math.floor(k / 2), (((mask >> ((Math.floor(k / 2) * 8) / deep + (k % 2))) & 1) === 1 ? color : backgroundColor) ?? ''])
+        column += 1
+        return its.filter(([, , ink]) => ink !== '')
+      }),
+    )
+  })
+const coarsely = (style: Style, draw: () => Part[], room = 0): Dot[] => {
+  Object.assign(paint, { isCoarse: true, isCoarsest: style === 'quarters' })
+  try {
+    return dotsOf(cells(draw(), room, style), style === 'quarters' ? 2 : 4)
+  } finally {
+    Object.assign(paint, { isCoarse: false, isCoarsest: false })
+  }
+}
+const isYellow = ([, , color]: Dot): boolean => color === YELLOW
+/** The left, top, right and bottom of some dots. */
+const boxOf = (dots: readonly Dot[]): readonly [number, number, number, number] => [Math.min(...dots.map(([x]) => x)), Math.min(...dots.map(([, y]) => y)), Math.max(...dots.map(([x]) => x)), Math.max(...dots.map(([, y]) => y))]
+const shapeOf = (dots: readonly Dot[]): string => {
+  const [left, top] = boxOf(dots)
+  return JSON.stringify(dots.map(([x, y]) => [y - top, x - left]).sort())
+}
+const HATS = [undefined, ...Object.keys(CAPS)]
+const SITTING = ['think', 'pause', 'lost', 'command', 'reply', 'code', 'read', 'web', 'team'] as const
+/** Wherever he has it in his hand for long. */
+const HOLDS: readonly (readonly [Scene, number])[] = [...(['idle', 'ponder', 'done'] as const).map(scene => [scene, 0] as const), ...SITTING.flatMap(scene => Array.from({ length: COMPUTERS }, (_, computer) => [scene, computer] as const))]
+/** Six dots by four rows, less a line of three and the end of his arm. */
+const WHOLE = { quarters: 20, blocks: 40 } as const
+const seenThere = (style: 'quarters' | 'blocks', scene: Scene, t: number, computer: number, hat: string | undefined, note: Note = WORN): Dot[] =>
+  coarsely(style, () => frame(scene, t, computer, { act: 'code', t }, undefined, 0, undefined, false, { note, cheer: -1, outfit: { ...(hat !== undefined && { hat }) } }))
+
+test('in a terminal he holds it in his left hand wherever he is: always the same sheet, clear of him, his hat and his thought', () => {
+  for (const style of ['quarters', 'blocks'] as const) {
+    for (const hat of HATS) {
+      const shapes = new Set<string>()
+      for (const [scene, computer] of HOLDS) {
+        for (const t of [0, 7, 20, 33, 50]) {
+          const dots = seenThere(style, scene, t, computer, hat)
+          const its = dots.filter(isYellow)
+          const [left, top, right, low] = boxOf(its)
+          shapes.add(shapeOf(its))
+          expect([style, hat, scene, computer, its.length]).toEqual([style, hat, scene, computer, WHOLE[style]])
+          // Nothing of his hat, or of his thought, within a dot of it, and of him only his arm.
+          const near = dots.filter(([x, y, color]) => x >= left - 1 && x <= right + 1 && y >= top - 1 && y <= low + 1 && (isCap(color) || color === PALE) && y < 5 * (style === 'quarters' ? 2 : 4))
+          expect([style, hat, scene, computer, t, near]).toEqual([style, hat, scene, computer, t, []])
+          expect(dots.filter(([x, y, color]) => x <= right + 1 && y >= top && color === INK)).toEqual([])
+          // It is in his hand: his arm goes on into it.
+          expect(dots.some(([x, y, color]) => x === right && y > top && y < low && color === CLAY)).toBe(true)
+        }
+      }
+      expect([style, hat, shapes.size]).toEqual([style, hat, 1])
     }
   }
+})
+
+test('there his other hand types on, and the left one is not on the keys as well', () => {
+  for (let computer = 0; computer < COMPUTERS; computer++) {
+    const hands = (note?: Note): number[] => Array.from({ length: 24 }, (_, t) => {
+      Object.assign(paint, { isCoarse: true, isCoarsest: true })
+      const parts = frame('reply', t, computer, { act: 'reply', t }, undefined, 0, undefined, false, { ...(note && { note }) })
+      Object.assign(paint, { isCoarse: false, isCoarsest: false })
+      return parts.filter(([x, , w, h, color]) => color === HAND && w === h && x < 12 + 24).length
+    })
+    // Those on the left. The right one is where it always was.
+    expect([computer, Math.max(...hands(WORN))]).toEqual([computer, 0])
+  }
+})
+
+/** The same live, as a terminal shows it. */
+const liveIn = (doing: Doing, hat?: string): Live => {
+  const live = begin(doing, everyoneFrom({ him: { ...(hat !== undefined && { hat }) }, minis: [] }))
+  live.isInTerminal = true
+  return live
+}
+const watching = (live: Live, frames: number, see: (dots: Dot[], i: number) => void): void => {
+  play(live, 0)
+  for (let i = 1; i <= frames; i++) {
+    if (i % FRAMES_PER_TICK === 0) tick(live, false)
+    deliver(live, 0, false)
+    move(live, 0, false)
+    see(coarsely('quarters', () => drawn(live)), i)
+  }
+}
+
+test('there it flaps as it goes off, he looks over at it, raises it to his eyes and lowers it again', () => {
+  for (const hat of [undefined, 'top']) {
+    for (const from of [{ act: 'idle' }, ...Array.from({ length: COMPUTERS }, (_, computer) => ({ act: 'team', computer }) as const)] as const) {
+      const live = liveIn(at({ ...NOTE, ...from }), hat)
+      watching(live, 60, () => undefined)
+      const rest = coarsely('quarters', () => drawn(live)).filter(isYellow)
+      const eyesIn = (dots: readonly Dot[]): number => Math.min(...dots.filter(([x, , color]) => color === INK && x > 7 && x < 20).map(([x]) => x))
+      goesOff(live)
+      const [flapping, high, looks] = [new Set<string>(), new Set<number>(), new Set<number>()]
+      watching(live, 100, dots => {
+        const its = dots.filter(isYellow)
+        if (live.swap !== undefined || live.note?.t === undefined) return
+        // All of it is there in every frame.
+        expect([hat, from, its.length >= WHOLE.quarters]).toEqual([hat, from, true])
+        const { t } = live.note
+        if (t < TAKES_IT) flapping.add(shapeOf(its))
+        else if (t > 13 && t < 21) high.add(boxOf(its)[1])
+        if (t > 4 && t < 16) looks.add(eyesIn(dots))
+      })
+      expect([hat, from, flapping.size, [...high]]).toEqual([hat, from, 3, [boxOf(rest)[1] - 1]])
+      // Both his eyes go to it, as far as his face goes and no further.
+      const side = Math.min(...coarsely('quarters', () => drawn(live)).filter(([, , color]) => color === CLAY).map(([x]) => x))
+      expect([hat, from, looks.size, [...looks][0] !== undefined && ([...looks][0] ?? 0) > side]).toEqual([hat, from, 1, true])
+      expect(live.note?.t).toBe(undefined)
+    }
+  }
+})
+
+test('there it comes and goes by whole rows, and is gone once nothing waits any more', () => {
+  const live = liveIn(at({ act: 'team' }))
+  watching(live, 30, dots => expect(dots.filter(isYellow)).toEqual([]))
+  hear(live, at({ ...NOTE, act: 'team' }))
+  const many: number[] = []
+  watching(live, 30, dots => void many.push(dots.filter(isYellow).length))
+  expect([many.at(-1), many.every((one, i) => one % 2 === 0 && one >= Math.min(18, many[i - 1] ?? 0))]).toEqual([WHOLE.quarters, true])
+  hear(live, at({ act: 'team', calls: 1 }))
+  hear(live, at({ act: 'think', calls: 1 }))
+  many.length = 0
+  watching(live, 110, dots => void many.push(dots.filter(isYellow).length))
+  expect([many.at(-1), live.note, live.scene]).toEqual([0, undefined, 'think'])
+  // He reads it first, and then it goes for good.
+  const gone = many.indexOf(0)
+  expect([gone > 60, many.slice(gone).every(one => one === 0)]).toEqual([true, true])
+})
+
+test('there he lets go of it as he falls asleep, and picks it up again however he wakes', () => {
+  for (const wakes of ['a click', 'the note'] as const) {
+    const live = liveIn(at(NOTE), 'wizard')
+    const floor = 11
+    watching(live, 30, () => undefined)
+    live.wanted = 'sleep'
+    let last = boxOf(coarsely('quarters', () => drawn(live)).filter(isYellow))
+    const goes = (dots: readonly Dot[]): void => {
+      const now = boxOf(dots.filter(isYellow))
+      // It is always all in sight, and goes where it goes without a jump.
+      expect([wakes, now[2] - now[0], Math.abs(now[3] - last[3]) <= 2, Math.abs(now[0] - last[0]) <= 3, now[3] <= floor]).toEqual([wakes, 5, true, true, true])
+      last = now
+    }
+    watching(live, 60, goes)
+    expect([wakes, live.scene, last[1], last[3]]).toEqual([wakes, 'sleep', floor, floor])
+    if (wakes === 'a click') wake(live)
+    else hear(live, { ...live.doing, ...RINGS })
+    watching(live, 40, goes)
+    expect([wakes, live.scene, last[3] < floor]).toEqual([wakes, 'idle', true])
+  }
+})
+
+test('there it is all in sight through all he does to pass the time, and never under his hat', () => {
+  const wrong = new Set<string>()
+  for (const hat of HATS) {
+    IDLES.forEach(({ id, name, lasts, isInApp }, which) => {
+      if (isInApp === true) return
+      for (const free of id === 'moonwalk' || id === 'trip' ? [0, 38, 114] : [0]) {
+        const room = free / HELPER_WIDTH
+        for (let t = 0; t < lasts; t += 1) {
+          const dots = coarsely('quarters', () => frame('idle', 0, 0, undefined, { helpers: [], room }, 0, { which, t, free }, false, { note: WORN, outfit: { ...(hat !== undefined && { hat }) } }), room)
+          const its = dots.filter(isYellow)
+          const [left, top, right, low] = boxOf(its)
+          const isInHand = its.length === WHOLE.quarters
+          const isFlat = low - top <= 1 && right - left === 5
+          // Down behind the message box with him there is less of it, or none, and dust flies up in front of it as he falls flat on his face.
+          if (id === 'trip' ? its.length === 0 : id !== 'peek' && !isInHand && !isFlat && its.length !== 24) wrong.add(`${hat ?? 'nothing'}, ${name}, ${free} free, at ${t}: ${its.length}`)
+          if (dots.some(([x, y, color]) => isCap(color) && x <= right + 1 && x >= left - 1 && y >= top && y <= low)) wrong.add(`${hat ?? 'nothing'}, ${name}, ${free} free, at ${t}: touches his hat`)
+        }
+      }
+    })
+  }
+  expect([...wrong].slice(0, 12)).toEqual([])
+})
+
+test('there it is out of the way while he compacts, out of usage, and while there is a phone in its place', () => {
+  const its = (scene: Scene, t: number, between: Between): number => coarsely('quarters', () => frame(scene, t, 2, { act: 'zeds', t }, undefined, 0, undefined, false, { note: WORN, ...between })).filter(isYellow).length
+  expect([its('compact', 20, {}), its('compact', 0, { press: { n: 0, p: 0, up: 0, sat: 0 } })]).toEqual([0, WHOLE.quarters])
+  for (const scene of ['nap', 'flop', 'spent'] as const) expect([scene, its(scene, 0, {}) > 0, its(scene, 30, {}), its(scene, 90, {})]).toEqual([scene, true, 0, 0])
+  expect([its('ponder', 5, { phone: { t: 8, gone: 0 } }), its('ponder', 30, {})]).toEqual([0, WHOLE.quarters])
+  // Nor is it in his hand before he has turned up himself.
+  expect(its('idle', 0, { arriving: { which: 0, t: 20 } })).toBe(0)
 })
 
 // ---- What he hears of it ----

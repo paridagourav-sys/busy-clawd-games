@@ -222,7 +222,7 @@ const engine = (on: On): Map<string, unknown> => {
   })
   return kept
 }
-const pane = <S extends 'desktop' | 'terminal'>(surface: S, bodyColumns: number) =>
+const pane = <S extends 'desktop' | 'vscode'>(surface: S, bodyColumns: number) =>
   ({ plugin: 'busy-clawd-games', component: 'Pane', requestId: 'wardrobe', props: { title: 'x', isFocused: false, bodyColumns, placement: 'dock', scroll: { offset: 0, bodyRows: 40 }, view: {} }, surface }) as const
 type Ui = Pick<Mounted<'desktop', 'Pane'>, 'find' | 'findAll' | 'press'>
 const labels = async (ui: Ui, ...keys: string[]): Promise<(string | undefined)[]> => {
@@ -300,10 +300,10 @@ test('of this folder and this session only one is ever ticked, and it is the one
   await ui.unmount()
 })
 
-test('in a terminal it is a list, and works just the same', async ($, on) => {
+test('where there are no pictures it is a list, and works just the same', async ($, on) => {
   engine(on)
-  await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
-  const ui = (await $.ui.mount(pane('terminal', 40))) as unknown as Ui
+  await $.session.start({ cwd: '/', surface: 'vscode', isInteractive: true })
+  const ui = (await $.ui.mount(pane('vscode', 40))) as unknown as Ui
   if ((await labels(ui, 'scopes'))[0]?.startsWith('[x]')) await ui.press({ key: 'scopes' })
   expect(await labels(ui, ...PANEL_KEYS)).toEqual(['[ ] Costumes by folder and session', undefined, undefined, undefined, undefined, undefined])
   await ui.press({ key: 'scopes' })

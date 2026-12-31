@@ -1,0 +1,22 @@
+{
+  "name": "Santa suit",
+  "clothes": {
+    "sleeves": "w",
+    "picture": [
+      "rrrrrrwwwwwwwwwwwwrrrrrr",
+      "rrrrrrrrrrwwwwrrrrrrrrrr",
+      "rrrrrrrrrrwwwwrrrrrrrrrr",
+      "kkkkkkkkkooooookkkkkkkkk",
+      "kkkkkkkkkooooookkkkkkkkk",
+      "rrrrrrrrrrwwwwrrrrrrrrrr"
+    ],
+    "back": [
+      "rrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrr",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "rrrrrrrrrrrrrrrrrrrrrrrr"
+    ]
+  }
+}

@@ -179,11 +179,15 @@ test('on the screen he notices within two seconds what was picked in another ses
     await him.advance(1)
   }
   await him.advance(1000)
+  // He may have been about to look, so that is over with first.
+  await passes(2100)
   kept.set('movement', 'always')
-  const before = asked
+  const [before, from] = [asked, performance.now()]
   // A minute goes by for him, and next to nothing for anyone else.
   await him.advance(60_000)
-  expect([asked - before <= 1, (await toldOf(him)).moves]).toEqual([true, undefined])
+  // On a slow computer even that may take its two seconds, and then he is right to know.
+  const isQuick = performance.now() - from < 1900
+  expect([asked - before <= 1, isQuick && (await toldOf(him)).moves]).toEqual([true, isQuick && undefined])
   await passes(2100)
   expect((await toldOf(him)).moves).toBe(true)
   // Once for each two seconds, and then only again after the next two.

@@ -1,0 +1,12 @@
+Put animations for a terminal in this folder. Those for the desktop app and VS Code go in animations-desktop. Each is one file that ends in .json, and he has it within a few seconds.
+
+The easiest way is to ask Claude Code in a terminal: "make busy-clawd an animation in which he waves". To give one to a friend, send the file.
+By hand: each step says how he is at its end, and "takes" how long he has for it, in tenths of a second. Save this as wave.json:
+
+{
+  "name": "Waves",
+  "when": "waiting",
+  "steps": [
+    { "repeat": 2, "steps": [{ "takes": 4, "arms": [0, 8] }, { "takes": 4, "arms": [0, 0] }] }
+  ]
+}

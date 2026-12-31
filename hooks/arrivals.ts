@@ -1,6 +1,6 @@
 import { body, dressed, ease, eyes, GRAY, GREEN, HAND, INK, legs, LINE, MINT, paint, PALE, PAPER, r, RED, stub, within } from './pixels'
 import type { Look } from './pixels'
-import { pickPlace } from './repertoire'
+import { fits, pickPlace } from './repertoire'
 import type { Chosen, Kind, Turn } from './repertoire'
 import { dress } from './wardrobe'
 
@@ -137,7 +137,7 @@ const sprouts = (t: number): void => {
 /** From the feet up, and with his hat last. */
 const SLABS = [[44, 48], [40, 44], [36, 40], [32, 36], [-20, 32]] as const
 const buildsUp = (t: number): void => {
-  if (t >= 27) return him({ squash: 2 * arc(t, 31, 37), look: t < 31 ? 'shut' : 'open' })
+  if (t >= 27) return him({ squash: paint.isCoarse ? 0 : 2 * arc(t, 31, 37), look: t < 31 ? 'shut' : 'open' })
   SLABS.forEach(([top, low], i) => {
     const near = along(t, i * 5, i * 5 + 4)
     if (near === 0) return
@@ -200,6 +200,6 @@ export const ARRIVALS = ARRIVE.turns
  * Another one than the last time, by its place in the list, or `undefined` if he is simply to be there. `last` is an id, or its
  * place if an older version kept it.
  */
-export const nextArrival = (last: unknown, chosen: Chosen = {}): number | undefined =>
-  pickPlace(ARRIVE, chosen, typeof last === 'number' ? ARRIVALS[last]?.id : String(last))
+export const nextArrival = (last: unknown, chosen: Chosen = {}, isInTerminal = false): number | undefined =>
+  pickPlace(ARRIVE, chosen, typeof last === 'number' ? ARRIVALS[last]?.id : String(last), fits(isInTerminal))
 export const arrive = (which: number, t: number): void => ARRIVALS[which]?.draw(t)

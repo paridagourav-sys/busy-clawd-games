@@ -8,6 +8,7 @@ import { register } from './register'
 import { asItCame, tick, tickOnly } from './repertoire'
 import type { Chosen } from './repertoire'
 import { SPENT } from './spent'
+import { terminal } from './terminal'
 import { spentNow } from './usage'
 
 // When he runs out of usage, what he does then, and when he looks whether there is some again. His hooks are called one by
@@ -324,6 +325,25 @@ test('only this one: he is at it at once, whichever it is, and every time after 
     await ticks(now => asItCame(SPENT, now))
     await draws()
     expect([turn.id, his()?.how === turn.id]).toEqual([turn.id, turn !== BAR])
+  }
+})
+
+test('in a terminal he sleeps on his keyboard every time, whatever is ticked, and nobody in the app misses a turn for it', async () => {
+  const kept = store.get('spent')
+  terminal.isHere = true
+  try {
+    for (const pick of [(now: Chosen) => asItCame(SPENT, now), ...[NIGHTCAP, BAR, SLUMP].map(turn => (now: Chosen) => tickOnly(SPENT, turn, now))]) {
+      await afresh()
+      await ticks(pick)
+      windows = [FIVE(HOUR)]
+      for (let i = 0; i < 3; i++) {
+        await runsOut(i > 0)
+        expect([act(), his()?.how, his()?.isAtDesk, crew()?.computer]).toEqual(['spent', 'slump', true, 2])
+      }
+    }
+    expect(store.get('spent')).toBe(kept)
+  } finally {
+    terminal.isHere = false
   }
 })
 

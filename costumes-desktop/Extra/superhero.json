@@ -1,0 +1,22 @@
+{
+  "name": "Superhero",
+  "clothes": {
+    "sleeves": "b",
+    "picture": [
+      "..rrrrrrrrrrrrrrrrrrrrrrrr..",
+      "..rrbbbbbbbbbbbbbbbbbbbbrr..",
+      ".rrrbbbbbbbbbbobbbbbbbbbrrr.",
+      ".rrrbbbbbbbbooooobbbbbbbrrr.",
+      "rrrrbbbbbbbbbooobbbbbbbbrrrr",
+      "rrrrbbbbbbbbbobobbbbbbbbrrrr"
+    ],
+    "back": [
+      "..rrrrrrrrrrrrrrrrrrrrrrrr..",
+      "..rrrrrrrrrrrrrrrrrrrrrrrr..",
+      ".rrrrrrrrrrrrrrrrrrrrrrrrrr.",
+      ".rrrrrrrrrrrrrrrrrrrrrrrrrr.",
+      "rrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrrrrrr"
+    ]
+  }
+}

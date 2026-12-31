@@ -1,0 +1,16 @@
+{
+  "name": "Work badge",
+  "accessory": {
+    "on": "neck",
+    "picture": [
+      ".gg......gg",
+      "..gg....gg.",
+      "lllggggggll",
+      "lwwwwwwwwww",
+      "lwuuwllllww",
+      "lwuuwwwwwww",
+      "lwuuwlllwww",
+      "lwwwwwwwwww"
+    ]
+  }
+}

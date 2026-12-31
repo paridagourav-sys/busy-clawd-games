@@ -1,0 +1,31 @@
+{
+  "name": "Football team",
+  "team": {
+    "him": {
+      "hat": "Cap",
+      "clothes": "Varsity jacket",
+      "accessory": "Moustache"
+    },
+    "minis": [
+      {
+        "hat": "Headband",
+        "clothes": "Football shirt"
+      },
+      {
+        "hat": "Football",
+        "clothes": "Football shirt"
+      },
+      {
+        "clothes": "Football shirt"
+      },
+      {
+        "hat": "Cap",
+        "clothes": "Raincoat"
+      },
+      {
+        "hat": "Beanie",
+        "clothes": "Football shirt"
+      }
+    ]
+  }
+}

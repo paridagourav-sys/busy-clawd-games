@@ -1,0 +1,16 @@
+{
+  "name": "Round glasses",
+  "accessory": {
+    "on": "eyes",
+    "picture": [
+      ".lkkkk.........lkkkk..",
+      "lkwwwwk.......lkwwwwk.",
+      "kwwwwwwk......kwwwwwwk",
+      "kwwwwwwkkkkkkkkwwwwwwk",
+      "kwwwwwwk......kwwwwwwk",
+      "kwwwwwwk......kwwwwwwk",
+      ".kwwwwk........kwwwwk.",
+      "..kkkk..........kkkk.."
+    ]
+  }
+}

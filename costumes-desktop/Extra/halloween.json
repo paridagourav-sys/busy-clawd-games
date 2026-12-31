@@ -1,0 +1,32 @@
+{
+  "name": "Halloween",
+  "team": {
+    "him": {
+      "hat": "Pumpkin",
+      "clothes": "Skeleton",
+      "accessory": "Bat wings"
+    },
+    "minis": [
+      {
+        "clothes": "Ghost"
+      },
+      {
+        "hat": "Wizard’s hat",
+        "clothes": "Graduation gown"
+      },
+      {
+        "hat": "Cat ears",
+        "clothes": "Skeleton",
+        "accessory": "Whiskers"
+      },
+      {
+        "hat": "Pumpkin",
+        "accessory": "Bat wings"
+      },
+      {
+        "hat": "Big bow",
+        "clothes": "Ghost"
+      }
+    ]
+  }
+}

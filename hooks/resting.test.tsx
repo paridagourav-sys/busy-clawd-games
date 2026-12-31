@@ -67,6 +67,8 @@ const runsOut = async ($: Engine, clock: { advance: (ms: number) => Promise<unkn
 }
 
 for (const surface of SURFACES) {
+  /** What he does if only that is ticked. In a terminal the others can't be made out, so there he sleeps instead. */
+  const insteadOf = (only: string): string => (surface === 'terminal' ? 'slump' : only)
   test(`ticked, unticked and "only this one" while he is out of usage, he is at it a moment later (${surface})`, async ($, on) => {
     const kept = new Map<string, unknown>()
     const clock = engine(on, kept)
@@ -84,22 +86,22 @@ for (const surface of SURFACES) {
       const { act, spent } = await toldOf(him)
       expect([surface, act, spent?.how, seenAt(await look(him))]).toEqual([surface, 'spent', how, how])
     }
-    // The bar is there, but not ticked, as it comes. In a terminal it says that he only goes there in the app.
-    expect([(await labels()).map(label => label.replace(/^\[.\] |, ticked$/g, '')), await ticked()]).toEqual([['Asleep on his keyboard', 'Nightcap and cocoa', surface === 'terminal' ? 'At the bar (in the app)' : 'At the bar'], [true, true, false]])
+    // The bar is there, but not ticked, as it comes. In a terminal it says which are only in the app.
+    const there = surface === 'terminal' ? ' (in the app)' : ''
+    expect([(await labels()).map(label => label.replace(/^\[.\] |, ticked$/g, '')), await ticked()]).toEqual([['Asleep on his keyboard', `Nightcap and cocoa${there}`, `At the bar${there}`], [true, true, false]])
     const how = (await toldOf(him)).spent?.how ?? ''
     await at(how)
     const other = how === 'slump' ? 'nightcap' : 'slump'
     await ui.press({ key: `tick-${how}-spent` })
-    await at(other)
+    await at(insteadOf(other))
     // The last one can't be unticked, and one that is ticked besides doesn't call him away.
     await ui.press({ key: `tick-${other}-spent` })
     await ui.press({ key: 'tick-bar-spent' })
-    await at(other)
-    // In a terminal nobody could make out who is at the bar, so there he sleeps instead.
+    await at(insteadOf(other))
     for (const only of ['bar', 'nightcap', 'slump', 'bar']) {
       await ui.press({ key: `only-${only}-spent` })
       expect(await ticked()).toEqual(['slump', 'nightcap', 'bar'].map(id => id === only))
-      await at(only === 'bar' && surface === 'terminal' ? 'slump' : only)
+      await at(insteadOf(only))
     }
     await ui.press({ key: 'all-spent' })
     expect([await ticked(), kept.get('choices')]).toEqual([[true, true, false], {}])
@@ -122,16 +124,16 @@ for (const surface of SURFACES) {
       await ui.press({ key })
     }
     await press('animations', 'kind-spent')
-    for (const only of surface === 'desktop' ? ['slump', 'nightcap', 'bar'] : ['slump', 'nightcap']) {
+    for (const only of ['slump', 'nightcap', 'bar']) {
       await press('animations', `only-${only}-spent`)
       await clock.advance(50)
       await him.advance(1000)
       const still = await film(him, 90)
-      expect([surface, only, still.size, seenAt([...still][0] ?? '')]).toEqual([surface, only, 1, only])
+      expect([surface, only, still.size, seenAt([...still][0] ?? '')]).toEqual([surface, only, 1, insteadOf(only)])
       await press('settings', 'movement-always')
       // He types, sips or breathes, or the two at the bar have their round.
       expect([surface, only, (await film(him, surface === 'desktop' ? 700 : 300)).size > 3]).toEqual([surface, only, true])
-      expect((await toldOf(him)).spent?.how).toBe(only)
+      expect((await toldOf(him)).spent?.how).toBe(insteadOf(only))
       await press('settings', 'movement-system')
       await film(him, 4)
       expect([surface, only, (await film(him, 60)).size]).toEqual([surface, only, 1])

@@ -1,0 +1,22 @@
+{
+  "name": "Bathrobe",
+  "clothes": {
+    "sleeves": "w",
+    "picture": [
+      "bbbbbbbwwxxxxxxwwbbbbbbb",
+      "bbbbbbbbwwxxxxwwbbbbbbbb",
+      "bbbbbbbbbwwxxwwbbbbbbbbb",
+      "bbbbbbbbbbwwwwbbbbbbbbbb",
+      "wwwwwwwwwwwwwwwwwwwwwwww",
+      "bbbbbbbbbbwwwwbbbbbbbbbb"
+    ],
+    "back": [
+      "bbbbbbbbbbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbbbbbbbbbb",
+      "wwwwwwwwwwwwwwwwwwwwwwww",
+      "bbbbbbbbbbbbbbbbbbbbbbbb"
+    ]
+  }
+}

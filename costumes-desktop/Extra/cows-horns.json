@@ -1,0 +1,16 @@
+{
+  "name": "Cow’s horns",
+  "hat": {
+    "down": 5,
+    "picture": [
+      "....hh..................hh....",
+      "....hhh................hhh....",
+      ".....hhh..............hhh.....",
+      "......hhhhkkkkkkkkkkhhhh......",
+      ".......kkkkkkkkkkkkkkkk.......",
+      "kkkk....kkkkkkkkkkkkkk....kkkk",
+      "kkkkk....................kkkkk",
+      ".kkk......................kkk."
+    ]
+  }
+}

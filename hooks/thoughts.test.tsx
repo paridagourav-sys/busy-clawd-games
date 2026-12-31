@@ -2,15 +2,21 @@ import type { On } from 'claude-code'
 import { expect, mock } from 'claude-code/testing'
 
 import type { Act, Dials, Doing } from '../types'
+import { cap, CAPS } from './caps'
+import { BLOCKS, cells, STYLES } from './cells'
+import type { Run, Style } from './cells'
 import { greet, press, step as answer, typing } from './clicks'
 import { sillyChance } from './dials'
 import { begin, betweenOf, dropOf, hear, isMoving, move, stillOf, tick, timeOf } from './motion'
 import type { Live } from './motion'
 import { test } from './patient'
+import { LETTER } from './mail'
+import { LANDS } from './phone'
+import { BLUE, drawnBy, paint } from './pixels'
 import { deliver } from './post'
-import { COMPUTERS, frame, HEIGHT, PER_COLUMN, PER_ROW, WIDTH } from './scenes'
-import type { Part } from './scenes'
-import { crammed, maybeSilly, SILLIES, sillyFor, whereIs } from './thoughts'
+import { COMPUTERS, computerAt, frame, HEIGHT, HOPPER, PER_COLUMN, PER_ROW, WIDTH } from './scenes'
+import type { Between, Part } from './scenes'
+import { crammed, maybeSilly, SILLIES, sillyFor, thought, whereIs } from './thoughts'
 import { THERE_IS } from './wardrobe'
 
 // What he does now and then instead of only thinking: how each goes, when it comes, and that it never keeps him.
@@ -311,6 +317,229 @@ test('wherever the loop of his plain thought is, these four begin with just what
       }
     }
   }
+})
+
+// ---- In a terminal ----
+
+/** Draws as he is drawn there, and puts it back for whoever is next. */
+const coarsely = <T,>(style: Style, draw: () => T): T => {
+  Object.assign(paint, { isCoarse: true, isCoarsest: style === 'quarters' })
+  try {
+    return draw()
+  } finally {
+    Object.assign(paint, { isCoarse: false, isCoarsest: false })
+  }
+}
+/** Where he may be as he thinks. On the giant keyboard he stands on either of two keys. */
+const PLACES: readonly { name: string; computer?: number; beat?: number }[] = [{ name: 'on his feet' }, ...Array.from({ length: COMPUTERS }, (_, computer) => ({ name: computerAt(computer).id, computer })), { name: 'on the other key', computer: HOPPER, beat: 8 }]
+type Place = (typeof PLACES)[number]
+const HATS = [undefined, ...Object.keys(CAPS)]
+/** Him there, `t` into it. */
+const thinks = ({ computer, beat = 0 }: Place, hat: string | undefined, t: number, more: Between = {}, down = 0): Part[] =>
+  frame(computer === undefined ? 'ponder' : 'think', Math.floor(t), computer ?? 0, { act: 'code', t: 50 }, { helpers: [], room: 0 }, down, undefined, false, { beat, outfit: { ...(hat !== undefined && { hat }) }, ...more })
+/** Every character of a frame, by its row and column, with its two colors. */
+const charactersOf = (parts: readonly Part[], style: Style): string[][] => cells(parts, 0, style).map(row => row.flatMap(({ text, color, backgroundColor }: Run) => [...text].map(one => (one === ' ' && backgroundColor === undefined ? '' : `${one} ${color} ${backgroundColor}`))))
+/** The color of every dot of one, two across and two or four down. */
+const dotsOf = (parts: readonly Part[], style: Style): (string | undefined)[][] =>
+  cells(parts, 0, style).flatMap(row => [0, 2].map(j => row.flatMap(({ text, color, backgroundColor }) => [...text].flatMap(one => [0, 1].map(i => ((BLOCKS.indexOf(one) >> (j * 2 + i)) & 1) === 1 ? color : backgroundColor)))))
+/** Where he is himself: his left side and the top of his head. */
+const himIn = (parts: readonly Part[]): Part => parts.findLast(([, , w, h, color]) => w === 24 && h > 8 && color === CLAY) ?? [0, 0, 0, 0, '']
+/** Where the bubble is, by its characters: the first column and row, and how many there are each way. All that is as pale and over where his arms are, to the left of the middle of him, is his thought. */
+const bubbleIn = (parts: readonly Part[], style: Style): { column: number; row: number; wide: number; tall: number; is: string } => {
+  const [side, head] = himIn(parts)
+  const all = charactersOf(parts, style).slice(0, Math.ceil(head / 8)).flatMap((row, j) => row.flatMap((one, i) => (i * 4 < side + 12 && one.includes(PALE) ? [[i, j, one] as const] : [])))
+  const [column, row] = [Math.min(...all.map(([i]) => i)), Math.min(...all.map(([, j]) => j))]
+
+  return { column, row, wide: Math.max(...all.map(([i]) => i)) + 1 - column, tall: Math.max(...all.map(([, j]) => j)) + 1 - row, is: JSON.stringify(all.map(([i, j, one]) => [i - column, j - row, one])) }
+}
+/** What it is in dots, half a character each. */
+const spelledIn = (parts: readonly Part[], style: Style): string => {
+  const { column, row } = bubbleIn(parts, style)
+
+  return dotsOf(parts, style).slice(row * 2, row * 2 + 4).map(line => line.slice(column * 2, column * 2 + 10).map(dot => (dot === PALE ? '.' : dot === INK ? 'o' : ' ')).join('')).join('|')
+}
+/** The bubble with nothing in it, and with one dot, two and three. */
+const EMPTY = '..........|..........|..........|     ..   '
+const SPELLED = ['..........|.oo.......|..........|     ..   ', '..........|.oo.oo....|..........|     ..   ', '..........|.oo.oo.oo.|..........|     ..   ']
+
+test('in a terminal his thought is the same whole bubble in every frame, wherever he is and whatever he wears', () => {
+  for (const style of STYLES) {
+    const seen = new Map<string, string>()
+    const places = new Set<string>()
+    for (const place of PLACES) {
+      for (const hat of HATS) {
+        for (let t = 0; t < 32; t++) {
+          const parts = coarsely(style, () => thinks(place, hat, t))
+          const { column, row, wide, tall, is } = bubbleIn(parts, style)
+          // A whole box, a tail, and dots that are all as large and as far apart.
+          const dots = spelledIn(parts, style)
+          if (dots !== SPELLED[[0, 1, 2, 1][Math.floor(t / 8)] ?? 0] || wide !== 5 || tall !== 2) expect([style, place.name, hat, t, dots]).toBe('whole')
+          seen.set(is, dots)
+          places.add(`${place.name} ${hat} ${column} ${row}`)
+        }
+      }
+    }
+    // Not a character is different but for the dots, and it never moves while he thinks.
+    expect([style, seen.size, new Set(seen.values()).size, places.size]).toEqual([style, 3, 3, PLACES.length * HATS.length])
+  }
+})
+
+test('there it is the same over a letter that takes him long, at every computer', () => {
+  for (const style of STYLES) {
+    for (const place of PLACES.filter(({ computer }) => computer !== undefined)) {
+      for (const hat of HATS) {
+        for (const [turn, isGetting] of LETTER.turns.flatMap(({ id }) => [[id, false], [id, true]] as const)) {
+          const reads = coarsely(style, () => frame('think', 40, place.computer ?? 0, { act: 'code', t: 50 }, { helpers: [], room: 0 }, 0, undefined, false, { beat: place.beat ?? 0, outfit: { ...(hat !== undefined && { hat }) }, show: { way: turn, isGetting, age: 200, t: 40, over: 1, read: 75, line: 75 } }))
+          // How long it has been there is up to the letter, so it may have one dot, two or three.
+          const usual = [0, 8, 16].map(t => JSON.stringify(bubbleIn(coarsely(style, () => thinks(place, hat, t)), style)))
+          expect([style, place.name, hat, turn, isGetting, usual.includes(JSON.stringify(bubbleIn(reads, style)))]).toEqual([style, place.name, hat, turn, isGetting, true])
+        }
+      }
+    }
+  }
+})
+
+test('there it hangs up to his left, close by, never over his hat or right beside it, and on the screen, also with the largest hat there can be', () => {
+  const [block, brim] = [Array.from({ length: 4 }, () => 'v'.repeat(16)), ['....vvvvvvvv....', 'vvvvvvvvvvvvvvvv', 'vvvvvvvvvvvvvvvv']]
+  Object.assign(CAPS, { block: cap('A block', block, undefined), brim: cap('A thick brim', brim, undefined) })
+  try {
+    for (const style of STYLES) {
+      for (const place of PLACES) {
+        for (const hat of [...HATS, 'block', 'brim']) {
+          const parts = coarsely(style, () => thinks(place, hat, 20))
+          const { column, row, wide, tall } = bubbleIn(parts, style)
+          const [side, head] = himIn(parts)
+          const about = [style, place.name, hat, column, row]
+          // Its right end is at his left side or a character before that, and its tail ends no more than a character over his head.
+          const [right, low] = [(column + wide) * 4, (row + tall) * 8]
+          // For a block as large as that there is no more room at the very left.
+          if (hat !== 'block') expect([...about, wide, tall, right <= side + 2 && right >= side - 6, low <= head && low >= head - 16]).toEqual([...about, 5, 2, true, true])
+          const worn = parts.filter(([, , , , color]) => /[A-F]/.test(color))
+          const body = parts.filter(([x, y, , , color]) => color === PALE && x < side && y < head)
+          expect([...about, body.length > 0 && body.every(([x, y]) => x >= 0 && y >= 0)]).toEqual([...about, true])
+          if (hat !== 'block') expect([...about, worn.some(([x, y, w, h]) => body.some(one => meet(one, [x - 2, y, w + 4, h, ''])))]).toEqual([...about, false])
+        }
+      }
+    }
+  } finally {
+    for (const name of ['block', 'brim']) delete CAPS[name]
+  }
+})
+
+test('there it comes up from its tail in a few steps, each a part of the next, and stays on whole characters as he bobs', () => {
+  for (const style of STYLES) {
+    const at = (size: number): Set<string> => new Set(dotsOf(coarsely(style, () => drawnBy(() => thought(24, 28, 16, size))), style).flatMap((row, y) => row.flatMap((dot, x) => (dot === undefined ? [] : [`${x} ${y}`]))))
+    const steps = [0, 1, 2, 3, 4, 5, 6].map(i => at(i / 6))
+    expect([style, steps.map(({ size }) => size)]).toEqual([style, [0, 2, 14, 14, 32, 32, 32]])
+    steps.forEach((step, i) => expect([style, i, [...(steps[i - 1] ?? [])].every(one => step.has(one))]).toEqual([style, i, true]))
+    // As he comes up from behind the message box he goes a little too far first.
+    for (const place of PLACES) {
+      const [still, ...others] = [0, -1.5, -0.5, 1, 2.5].map(down => coarsely(style, () => bubbleIn(thinks(place, 'crown', 20, {}, down), style)))
+      others.forEach(one => expect([style, place.name, one]).toEqual([style, place.name, still]))
+    }
+  }
+})
+
+test('there what hops out of the phone ends up as that bubble, and the phone is gone from under it by then', () => {
+  for (const style of STYLES) {
+    for (const hat of HATS) {
+      const at = (t: number): Part[] => coarsely(style, () => thinks({ name: 'on his feet' }, hat, 0, { phone: { t, gone: 0 }, aloft: t < LANDS ? 0 : 1 }))
+      const plain = bubbleIn(coarsely(style, () => thinks({ name: 'on his feet' }, hat, 0)), style)
+      expect([style, hat, bubbleIn(at(LANDS), style)]).toEqual([style, hat, plain])
+      let last: Part | undefined
+      for (let t = 5; t < LANDS; t += 1 / 3) {
+        const parts = at(t)
+        const pale = parts.filter(([x, , , , color]) => color === PALE && x < 40)
+        const [left, top] = [Math.min(...pale.map(([x]) => x)), Math.min(...pale.map(([, y]) => y))]
+        const now: Part = [left, top, Math.max(...pale.map(([x, , w]) => x + w)) - left, Math.max(...pale.map(([, y, , h]) => y + h)) - top, PALE]
+        // It is there all the while, only ever goes up, and no more than a character and a half at once.
+        expect([style, hat, t, pale.length > 0, last === undefined || (now[1] <= last[1] && last[1] - now[1] <= 12 && Math.abs(now[0] - last[0]) <= 4)]).toEqual([style, hat, t, true, true])
+        // Once it is off the screen of the phone it is over it, and clear of his hat.
+        if (now[1] + now[3] <= 24) expect([style, hat, t, parts.some(([x, y, w, , color]) => color === '#7f958a' && x < 20 && w === 12 && y < now[1] + now[3])]).toEqual([style, hat, t, false])
+        expect([style, hat, t, parts.some(one => /[A-F]/.test(one[4]) && pale.some(other => meet(one, other)))]).toEqual([style, hat, t, false])
+        last = now
+      }
+    }
+  }
+})
+
+/** Where his screen begins, or a frame around it. */
+const screenAt = ({ computer }: Place): number => (computer === undefined ? WIDTH : computerAt(computer).place.glass[0] + 10)
+const juggles = (place: Place, hat: string | undefined, t: number, into = 1): Part[] => thinks(place, hat, t, { silly: { which: nth('juggle'), t, into } })
+const ballsIn = (parts: readonly Part[], place: Place): Part[] => parts.filter(([x, , w, h, color]) => color === BLUE && w === 4 && h === 4 && x < screenAt(place))
+/** What is wrong with where his three dots are in a frame, if anything. */
+const faultsIn = (parts: readonly Part[], place: Place, style: Style): string[] => {
+  const balls = ballsIn(parts, place)
+  const [side, head] = himIn(parts)
+  const worn = parts.filter(([, , , , color]) => /[A-F]/.test(color))
+  const pale = parts.filter(([x, y, , , color]) => color === PALE && x < side + 2 && y < head)
+  const dots = dotsOf(parts, style).reduce((sum, row) => sum + row.slice(0, Math.floor(screenAt(place) / 2)).filter(dot => dot === BLUE).length, 0)
+
+  return [
+    ...(balls.some((one, i) => balls.slice(i + 1).some(other => meet([one[0], one[1], 5, 4, ''], [other[0], other[1], 5, 4, '']))) ? ['two in one place'] : []),
+    ...(balls.some(one => meet(one, [side, head, 24, 16, ''])) ? ['over his face'] : []),
+    ...(balls.some(one => worn.some(other => meet(one, other))) ? ['over his hat'] : []),
+    ...(balls.some(one => pale.some(other => meet(one, other))) ? ['in the bubble'] : []),
+    ...(balls.some(([x, y]) => x < 0 || y < 0) ? ['off the screen'] : []),
+    // Each is two dots by one, whatever is around it.
+    ...(dots !== balls.length * 2 ? ['cut'] : []),
+  ]
+}
+
+test('there he juggles all three over his head, from hand to hand, never over his face, his hat or the bubble, and that stays as it is', () => {
+  const wrong = new Set<string>()
+  for (const style of STYLES) {
+    for (const place of PLACES) {
+      for (const hat of HATS) {
+        const about = `${style} ${place.name} ${hat}`
+        const { is: bare } = bubbleIn(coarsely(style, () => juggles(place, hat, 40)), style)
+        let [lost, longest, most, left, right] = [0, 0, 0, 0, 0]
+        // In blocks every ball is on the same dots, so a few of the frames will do.
+        for (const t of momentsOf('juggle').filter((_, i) => style === 'quarters' || i % 4 === 0)) {
+          const parts = coarsely(style, () => juggles(place, hat, t))
+          faultsIn(parts, place, style).forEach(fault => wrong.add(`${about} at ${t}: ${fault}`))
+          const { is, wide, tall } = bubbleIn(parts, style)
+          const [balls, dots] = [ballsIn(parts, place), spelledIn(parts, style)]
+          // They leave it one by one and come back one by one, and it is whole all the while.
+          if (t >= 12 && t < 74 && (![EMPTY, ...SPELLED].includes(dots) || dots.split('oo').length - 1 + balls.length > 3)) wrong.add(`${about} at ${t}: the bubble is ${dots}`)
+          if (t < 24 || t >= 60) continue
+          if (is !== bare || dots !== EMPTY || wide !== 5 || tall !== 2) wrong.add(`${about} at ${t}: the bubble is ${dots}`)
+          lost = balls.length < 2 ? lost + 1 : 0
+          longest = Math.max(longest, lost)
+          most = Math.max(most, balls.length)
+          // Over his head from one side to the other, and his hands go up for them, but not at once.
+          const [side] = himIn(parts)
+          const arms = parts.filter(([, , w, h, color]) => (w === 5 || w === 4) && h === 4 && color === CLAY)
+          const [one, other] = [arms.find(([x]) => x < side), arms.findLast(([x, , w]) => x + w > side + 24)]
+          left = Math.max(left, one === undefined || other === undefined ? 0 : other[1] - one[1])
+          right = Math.max(right, one === undefined || other === undefined ? 0 : one[1] - other[1])
+        }
+        // None is out of sight for longer than a moment, a third of a second.
+        if (longest > 10 || most !== 3 || left < 3 || right < 3) wrong.add(`${about}: ${longest} frames with fewer than two, ${most} at most, hands ${left} and ${right}`)
+      }
+    }
+  }
+  expect([...wrong].slice(0, 12)).toEqual([])
+})
+
+test('there he puts all three back as he is called away, one after the other, wherever they are', () => {
+  const wrong = new Set<string>()
+  for (const place of PLACES) {
+    for (const hat of [undefined, 'crown', 'top']) {
+      for (let t = 0; t < 86; t += 2) {
+        let last = 3
+        for (let i = 1; i <= 12; i++) {
+          const parts = coarsely('quarters', () => juggles(place, hat, t, (1 + Math.cos((i / 12) * Math.PI)) / 2))
+          faultsIn(parts, place, 'quarters').forEach(fault => wrong.add(`${place.name} ${hat} at ${t}, ${i} later: ${fault}`))
+          last = ballsIn(parts, place).length
+        }
+        if (last > 0) wrong.add(`${place.name} ${hat} at ${t}: ${last} left`)
+        const [plain, back] = [thinks(place, hat, t), juggles(place, hat, t, 0)].map((_, i) => bubbleIn(coarsely('quarters', () => (i === 0 ? thinks(place, hat, t) : juggles(place, hat, t, 0))), 'quarters'))
+        if (JSON.stringify(plain) !== JSON.stringify(back)) wrong.add(`${place.name} ${hat} at ${t}: not his plain thought`)
+      }
+    }
+  }
+  expect([...wrong].slice(0, 12)).toEqual([])
 })
 
 // ---- Which one, and how often ----

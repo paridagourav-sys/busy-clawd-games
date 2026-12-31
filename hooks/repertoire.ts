@@ -20,6 +20,8 @@ export type Kind<T extends Turn = Turn> = { id: string; title: string; when: str
  * everyone, whatever they chose before it was, but for whoever wanted only one of a kind every time, or none.
  */
 export type Chosen = Readonly<Record<string, boolean>>
+/** Whether he can do one where he is. */
+export const fits = (isInTerminal = false) => ({ isInApp }: Turn): boolean => !isInTerminal || isInApp !== true
 
 const keyOf = (kind: Kind, turn: Turn): string => `${kind.id}/${turn.id}`
 /** Stands for all of a kind that isn't in there by itself, also for what it doesn't have yet. */

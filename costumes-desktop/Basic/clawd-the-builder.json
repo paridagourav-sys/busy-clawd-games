@@ -1,0 +1,37 @@
+{
+  "name": "Clawd the Builder",
+  "team": {
+    "him": {
+      "hat": "Builder’s helmet",
+      "clothes": "Builder’s dungarees",
+      "accessory": "Builder’s hammer"
+    },
+    "minis": [
+      {
+        "hat": "Builder’s helmet",
+        "clothes": "Check shirt and tool belt",
+        "accessory": "Builder’s hammer"
+      },
+      {
+        "hat": "Builder’s helmet",
+        "clothes": "Dungarees",
+        "accessory": "Wrench"
+      },
+      {
+        "hat": "Foreman’s helmet",
+        "clothes": "Foreman’s vest and tie",
+        "accessory": "Clipboard"
+      },
+      {
+        "hat": "Builder’s helmet",
+        "clothes": "Painter’s overalls",
+        "accessory": "Paint roller"
+      },
+      {
+        "hat": "Welding mask",
+        "clothes": "Leather apron",
+        "accessory": "Welding torch"
+      }
+    ]
+  }
+}

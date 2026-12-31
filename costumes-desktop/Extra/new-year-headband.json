@@ -1,0 +1,30 @@
+{
+  "name": "New Year headband",
+  "hat": {
+    "down": 1,
+    "picture": [
+      "oooo...ooo..oooo..ooooo.",
+      "...oo.oo.oo....oo....oo.",
+      "...oo.oo.oo....oo....oo.",
+      ".OOO..OO.OO..OOO....OO..",
+      "OO....OO.OO.OO......OO..",
+      "OO....OO.OO.OO.....OO...",
+      "OOOOO..OOO..OOOOO..OO...",
+      "..k.....k.....k.....k...",
+      "..k.....k.....k.....k...",
+      "kkkkkkkkkkkkkkkkkkkkkkkk"
+    ],
+    "back": [
+      ".ooooo..oooo..ooo...oooo",
+      ".oo....oo....oo.oo.oo...",
+      ".oo....oo....oo.oo.oo...",
+      "..OO....OOO..OO.OO..OOO.",
+      "..OO......OO.OO.OO....OO",
+      "...OO.....OO.OO.OO....OO",
+      "...OO..OOOOO..OOO..OOOOO",
+      "...k.....k.....k.....k..",
+      "...k.....k.....k.....k..",
+      "kkkkkkkkkkkkkkkkkkkkkkkk"
+    ]
+  }
+}

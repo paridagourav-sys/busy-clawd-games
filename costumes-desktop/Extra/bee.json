@@ -1,0 +1,21 @@
+{
+  "name": "Bee",
+  "clothes": {
+    "picture": [
+      "oooooooooooooooooooooooo",
+      "dddddddddddddddddddddddd",
+      "dddddddddddddddddddddddd",
+      "oooooooooooooooooooooooo",
+      "oooooooooooooooooooooooo",
+      "dddddddddddddddddddddddd"
+    ],
+    "back": [
+      "oooooooooooooooooooooooo",
+      "dddddddddddddddddddddddd",
+      "dddddddddddddddddddddddd",
+      "oooooooooooooooooooooooo",
+      "oooooooooooooooooooooooo",
+      "dddddddddddddddddddddddd"
+    ]
+  }
+}

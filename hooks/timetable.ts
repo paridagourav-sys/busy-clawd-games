@@ -73,6 +73,12 @@ async function keepTime($: EngineInterface): Promise<void> {
   }
   if ((await read($, rings)) !== ring.join('/')) await update($, rings, () => ring.join('/'))
 }
+/** Whether it is the season for a hat now. Whoever draws by this is asked to again when that begins or ends. */
+export async function isSeasonNow($: EngineInterface): Promise<boolean> {
+  await read($, rings)
+
+  return isInSeason(await $.clock.now())
+}
 /** Follows the season as well, for as long as nobody has picked anything. */
 export async function followSeason($: EngineInterface, isWanted: boolean): Promise<void> {
   if (isWanted === isUnpicked) return

@@ -1,0 +1,16 @@
+{
+  "name": "Hard hat",
+  "hat": {
+    "down": 1,
+    "picture": [
+      ".......YYYYYY.......",
+      "....YYYOYYYYOYYY....",
+      "...YYYYOYYYYOYYYY...",
+      "..YYYYYOYYYYOYYYYY..",
+      "..YYYYYOYYYYOYYYYY..",
+      "..YYYYYOYYYYOYYYYY..",
+      "OOOOOOOOOOOOOOOOOOOO",
+      "OOOOOOOOOOOOOOOOOOOO"
+    ]
+  }
+}

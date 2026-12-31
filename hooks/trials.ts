@@ -1,5 +1,5 @@
-import { CLAY, ease, GOLD, half, INK, LINE, MINT, paint, PALE, PAPER, put, r, RED, times, within } from './pixels'
-import { isTicked } from './repertoire'
+import { CLAY, dotted, ease, GOLD, half, INK, LINE, MINT, paint, PALE, PAPER, put, r, RED, times, within } from './pixels'
+import { fits, isTicked } from './repertoire'
 import type { Chosen, Kind, Turn } from './repertoire'
 
 /**
@@ -8,7 +8,7 @@ import type { Chosen, Kind, Turn } from './repertoire'
  * All times are in tenths of a second.
  */
 const TRIALS = [
-  { id: 'pile', name: 'A pile grows as the conversation fills up', isExtra: true },
+  { id: 'pile', name: 'A pile grows as the conversation fills up', isExtra: true, isInApp: true },
   { id: 'page', name: 'Your page comes up if you write while he works', isExtra: true },
   { id: 'mishap', name: 'A red line if a command fails', isExtra: true },
   { id: 'lock', name: 'A padlock if you are signed out', isExtra: true },
@@ -16,8 +16,8 @@ const TRIALS = [
 ] as const satisfies readonly Turn[]
 export type Trial = (typeof TRIALS)[number]['id']
 export const TRIAL: Kind = { id: 'trial', title: 'Experimental', when: 'Being tried out, and off unless ticked', isEach: true, mayBeNone: true, without: 'He is just as he always was.', turns: TRIALS }
-/** Whether one of them is on. Only a tick of its own does that. */
-export const isTrying = (id: Trial, chosen: Chosen): boolean => TRIAL.turns.some(turn => turn.id === id && isTicked(TRIAL, turn, chosen))
+/** Whether one of them is on. Only a tick of its own does that, and in a terminal none that is only for the app. */
+export const isTrying = (id: Trial, chosen: Chosen, isInTerminal = false): boolean => TRIAL.turns.some(turn => turn.id === id && fits(isInTerminal)(turn) && isTicked(TRIAL, turn, chosen))
 
 /** What there is of them at his side and about him, which is laid over whatever he does. */
 export type Trying = { pile?: Pile | undefined; page?: Slip | undefined; minds?: Minds | undefined }
@@ -44,10 +44,6 @@ const ASKEW = [0, 0.5, -0.5, 0.5, 1, 0, -0.5, 0, 0.5, -0.5, 1, 0] as const
 export type Pile = { high: number; drop: number; give: number; falls?: number | undefined }
 const stack = (high: number, give: number): void => {
   if (high < 0.5) return
-  if (paint.isCoarse) {
-    const step = paint.isCoarsest ? 4 : 2
-    return times(Math.round(high / step), i => r(-12, 48 - (i + 1) * step, 12, step, i % 2 === 0 ? LINE : PALE))
-  }
   const top = 48 - half(high)
   times(Math.ceil((48 - top) / PAGE), i => {
     const y = Math.max(top, 46 - i * PAGE)
@@ -62,9 +58,8 @@ const stack = (high: number, give: number): void => {
   // As it comes up it goes a touch too far, and it goes on under the edge.
   put(SIDE, 48, WIDE, 4, PAPER)
 }
-/** The next page, on its way down from the top. Drawn coarsely it would only be a line, and it is simply there. */
+/** The next page, on its way down from the top. */
 const fallen = (high: number, p: number): void => {
-  if (paint.isCoarse) return
   const y = half(-3 + (49.5 - high) * p ** 2)
   put(SIDE - 0.5, y - 0.5, WIDE + 1, 2.5, LINE)
   put(SIDE, y, WIDE, 1.5, PAPER)
@@ -115,7 +110,8 @@ export const beside = ({ pile, page }: Trying): void => {
   const { drop } = paint
   paint.drop = 0
   if (page !== undefined) slip(page)
-  if (pile !== undefined) {
+  // Drawn coarsely it is only a gray block, so there is none.
+  if (pile !== undefined && !paint.isCoarse) {
     paint.drop = pile.drop
     if (pile.falls !== undefined) fallen(pile.high, pile.falls)
     stack(pile.high, pile.give)
@@ -190,13 +186,15 @@ const [EVERY, SHEET, TURNS] = [24, 400, 5] as const
 export const STILL_PLAN = 300
 const stroke = (x: number, y: number, [a, b, c, d]: Stroke, long: number): void => {
   const all = Math.max(Math.abs(c - a), Math.abs(d - b))
-  const [n, thick] = [Math.floor(Math.min(all, long)), paint.isCoarse ? 2 : 1]
+  const n = Math.floor(Math.min(all, long))
   if (n <= 0) return
-  if (b === d) return r(x + Math.min(a, a + Math.sign(c - a) * n), y + b, n, thick, WHITE)
-  if (a === c) return r(x + a, y + Math.min(b, b + Math.sign(d - b) * n), thick, n, WHITE)
+  if (b === d) return r(x + Math.min(a, a + Math.sign(c - a) * n), y + b, n, 1, WHITE)
+  if (a === c) return r(x + a, y + Math.min(b, b + Math.sign(d - b) * n), 1, n, WHITE)
   // A slope goes a whole pixel at a time.
   times(n, j => r(x + a + ((c - a) * j) / all, y + b + ((d - b) * (j + 0.5)) / all, 1.5, 1.5, WHITE))
 }
+/** The same in a terminal, where lines are too thick for that: it goes up from the ground, a layer at a time. */
+const COARSE_HOUSE = ['....ww....', '..wwwwww..', 'wwwwwwwwww', '.www..www.', '.www..www.'] as const
 /** A blueprint, on which a small house is drawn line by line. Once it has stood there for a while an empty sheet comes down over it. */
 export const blueprint = (x: number, y: number, w: number, h: number, t: number): void => {
   const u = t % SHEET
@@ -205,6 +203,11 @@ export const blueprint = (x: number, y: number, w: number, h: number, t: number)
   if (!paint.isCoarse) {
     times(Math.ceil(w / 6) - 1, i => r(x + i * 6 + 4, y, 1, h, GRID))
     times(Math.ceil(h / 6) - 1, i => r(x, y + i * 6 + 5, w, 1, GRID))
+  }
+  if (paint.isCoarse) {
+    const built = Math.min(COARSE_HOUSE.length, Math.floor((u + EVERY) / (1.6 * EVERY)))
+    const top = 4 * Math.round((y + (h - 20) / 2) / 4)
+    return within(x, y + edge, x + w, y + h, () => dotted(4 * Math.round((x + (w - 20) / 2) / 4), top + 4 * (COARSE_HOUSE.length - built), COARSE_HOUSE.slice(COARSE_HOUSE.length - built), { w: WHITE }))
   }
   within(x, y + edge, x + w, y + h, () => HOUSE.forEach((line, i) => stroke(x + Math.round((w - 23) / 2), y + Math.round((h - 17) / 2), line, u - i * EVERY - 4)))
 }

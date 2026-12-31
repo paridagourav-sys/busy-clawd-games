@@ -1,0 +1,17 @@
+{
+  "name": "Elf’s hat",
+  "hat": {
+    "down": 1,
+    "picture": [
+      "..........oo..",
+      ".......GG.oo..",
+      ".....GGGGGG...",
+      "....GGGGGGG...",
+      "...GGGGGGGG...",
+      "..GGGGGGGGGG..",
+      ".GGGGGGGGGGGG.",
+      "rrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrr"
+    ]
+  }
+}

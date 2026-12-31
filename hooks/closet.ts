@@ -2,16 +2,18 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface } from 'claude-code'
 
 import type { Change, Everyone, Picked, Unkept } from '../types'
+import { lookAtHatstand } from './hatstand'
 import { holds, isSame, keeper } from './keeper'
 import type { Access } from './keeper'
 import { lookAtPlaces, placedNow } from './places'
 import { isInSeason } from './schedule'
+import { terminal } from './terminal'
 import { dressOver, followSeason, lookAtSchedule, scheduledNow } from './timetable'
 import { everyoneFrom, favouritesFrom, isSameEveryone, NOBODY } from './wardrobe'
 
 export { everyoneFrom, isSameEveryone } from './wardrobe'
 
-/** What everyone wears, and the favourites. */
+/** What everyone wears in the app, and the favourites. In a terminal they have things of their own on, which `hatstand.ts` has. */
 
 const closet = atom({ plugin: 'busy-clawd-games', key: 'outfit' } as const, null as Picked | null)
 const favourites = atom({ plugin: 'busy-clawd-games', key: 'favourites' } as const, null as readonly Everyone[] | null)
@@ -102,6 +104,8 @@ export async function wornByAll($: EngineInterface): Promise<Everyone> {
 
 /** Takes over what was last picked, saved and scheduled, in this session or another. */
 export async function lookAgain($: EngineInterface): Promise<void> {
+  // Nothing of all that is in a terminal.
+  if (terminal.isHere) return lookAtHatstand($)
   await Promise.all([worn.lookAgain(heldWorn($)), saved.lookAgain(heldSaved($)), lookAtSchedule($), lookAtPlaces($)].map(looking => looking.catch(() => undefined)))
   await followSeason($, worn.known().now.isUnpicked === true)
 }

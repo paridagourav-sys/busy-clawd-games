@@ -1,0 +1,26 @@
+{
+  "name": "Nurse’s cap",
+  "hat": {
+    "down": 1,
+    "picture": [
+      ".lllllllllllll..",
+      "llwwwwwwwwwwwwl.",
+      "lwwwwwwwwwwwwww.",
+      "lwwwwrrwwrrwwww.",
+      "lwwwwrrrrrrwwww.",
+      "lwwwwwrrrrwwwww.",
+      "lwwwwwwrrwwwwww.",
+      ".lwwwwwwwwwwww.."
+    ],
+    "back": [
+      ".lllllllllllll..",
+      "llwwwwwwwwwwwwl.",
+      "lwwwwwwwwwwwwww.",
+      "lwwwwwwwwwwwwww.",
+      "lwwwwwwwwwwwwww.",
+      "lwwwwwwwwwwwwww.",
+      "lwwwwwwwwwwwwww.",
+      ".lwwwwwwwwwwww.."
+    ]
+  }
+}

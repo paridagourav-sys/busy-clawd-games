@@ -1,0 +1,11 @@
+Each folder in here is a collection: costumes, teams, characters and animations that belong together. It goes by the folder's name in the wardrobe.
+
+Did somebody give you a collection? Put its folder in here, just as it is, and he has it within a few seconds. To give one of yours to a friend, send them its folder.
+
+Inside a collection there are up to four folders:
+  costumes-desktop     for the desktop app and VS Code
+  animations-desktop   for the desktop app and VS Code
+  costumes-cli         for a terminal
+  animations-cli       for a terminal
+
+"Yours" is for whatever is in no collection. "Basic" and "Extra" are what he comes with. "pictures" is only what Claude looks at when it makes something.

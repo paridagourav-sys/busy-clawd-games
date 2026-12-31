@@ -1,0 +1,13 @@
+{
+  "name": "Bow tie",
+  "accessory": {
+    "on": "neck",
+    "picture": [
+      "uuu......uuu",
+      "uuuuunnuuuuu",
+      "uuuuunnuuuuu",
+      "uuuuunnuuuuu",
+      "uuu......uuu"
+    ]
+  }
+}

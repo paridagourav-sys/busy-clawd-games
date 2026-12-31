@@ -1,0 +1,19 @@
+{
+  "name": "Christmas tree",
+  "hat": {
+    "down": 1,
+    "picture": [
+      ".....oo.....",
+      "....oooo....",
+      ".....gg.....",
+      "....gggg....",
+      "...grrggg...",
+      "...grrggg...",
+      "....gggg....",
+      "..gggggoog..",
+      "..rrgggoogg.",
+      ".grrggggggg.",
+      "gggggggggggg"
+    ]
+  }
+}

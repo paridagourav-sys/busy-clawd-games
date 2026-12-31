@@ -1,0 +1,16 @@
+{
+  "name": "Bowler hat",
+  "hat": {
+    "down": 1,
+    "picture": [
+      "......dddddd......",
+      "....dddddddddd....",
+      "...dddddddddddd...",
+      "...dddddddddddd...",
+      "...dddddddddddd...",
+      "...TTTTTTTTTTTT...",
+      "dd.dddddddddddd.dd",
+      ".dddddddddddddddd."
+    ]
+  }
+}

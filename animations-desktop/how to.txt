@@ -1,0 +1,12 @@
+Put animations for the desktop app and VS Code in this folder. Those for a terminal go in animations-cli. Each is one file that ends in .json, and he has it within a few seconds.
+
+The easiest way is to ask Claude Code: "make busy-clawd an animation in which he flies a kite". To give one to a friend, send the file.
+By hand: each step says how he is at its end, and "takes" how long he has for it, in tenths of a second. Save this as nod.json:
+
+{
+  "name": "Nods twice",
+  "when": "waiting",
+  "steps": [
+    { "repeat": 2, "steps": [{ "takes": 3, "dip": 2, "eyes": [0, 1] }, { "takes": 3, "dip": 0, "eyes": [0, 0] }] }
+  ]
+}

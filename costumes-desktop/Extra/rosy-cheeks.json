@@ -1,0 +1,11 @@
+{
+  "name": "Rosy cheeks",
+  "accessory": {
+    "on": "eyes",
+    "down": 4,
+    "picture": [
+      "cccc..............cccc",
+      "cccc..............cccc"
+    ]
+  }
+}

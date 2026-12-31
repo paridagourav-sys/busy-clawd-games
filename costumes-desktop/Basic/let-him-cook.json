@@ -1,0 +1,33 @@
+{
+  "name": "Let Him Cook",
+  "team": {
+    "him": {
+      "hat": "Chef’s hat",
+      "clothes": "Chef’s jacket",
+      "accessory": "Moustache"
+    },
+    "minis": [
+      {
+        "hat": "Chef’s hat",
+        "clothes": "Striped apron"
+      },
+      {
+        "hat": "Fried egg",
+        "clothes": "Chef’s jacket"
+      },
+      {
+        "hat": "Chef’s hat",
+        "clothes": "Chef’s jacket",
+        "accessory": "Neckerchief"
+      },
+      {
+        "clothes": "Tuxedo",
+        "accessory": "Moustache"
+      },
+      {
+        "hat": "Mushroom",
+        "clothes": "Striped apron"
+      }
+    ]
+  }
+}

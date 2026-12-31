@@ -1,0 +1,19 @@
+{
+  "name": "Chef’s hat",
+  "hat": {
+    "down": 1,
+    "picture": [
+      "...lllllllll....",
+      ".lllwwwwwwwwll..",
+      "llwwwwwwwwwwwwl.",
+      "lwwwwwwwwwwwwww.",
+      "lwwwwwwwwwwwwww.",
+      "lwwwwwwwwwwwwww.",
+      ".lwwwwwwwwwwww..",
+      "..lwwlwwwwlww...",
+      "..lwwlwwwwlww...",
+      "...pppppppppp...",
+      "...pppppppppp..."
+    ]
+  }
+}

@@ -1,9 +1,10 @@
 import { expect, test } from 'claude-code/testing'
 
 import './arcade'
-import { ARRIVALS } from './arrivals'
+import { ARRIVALS, nextArrival } from './arrivals'
 import { COMPUTERS } from './scenes'
 import { CREWS } from './crews'
+import { filmOf, MOST } from './film'
 import { isOwn } from './format'
 import { GAMES } from './games'
 import { IDLES } from './idles'
@@ -13,6 +14,9 @@ import type { Part } from './pixels'
 import { KIND_OF, teach } from './puppet'
 import { frame } from './scenes'
 import type { Between } from './scenes'
+import { SHELVES } from './reels'
+import { fits } from './repertoire'
+import type { Turn } from './repertoire'
 import { hangUp } from './tailor'
 import { SILLY } from './thoughts'
 import { WARDROBE } from './wardrobe'
@@ -87,3 +91,24 @@ test('what he sees in his thought can be put away at any moment, at every comput
     }
   })
 })
+
+test('in a terminal he does none of them, as they are drawn for the app', () => {
+  const isOurs = (id: string | undefined): boolean => ACTS.some(([one]) => one === id)
+  for (const { turns } of Object.values(KIND_OF)) for (const turn of turns as readonly Turn[]) expect([turn.id, isOurs(turn.id) && fits(true)(turn)]).toEqual([turn.id, false])
+  for (let i = 0; i < 100; i++) expect(isOurs(ARRIVALS[nextArrival(undefined, {}, true) ?? -1]?.id)).toBe(false)
+})
+
+// In VS Code the wardrobe shows each of them as a film, which only has room for so much.
+/** Its fog drifts out of the picture there, and he doesn't. On the message box there is room for all of it. */
+const DRIFTS_OUT = 'elden-ring/fog-gate'
+for (const [id, { when }] of ACTS) {
+  test(`${id} can be filmed for VS Code, and nothing of it is cut off`, () => {
+    const shelf = SHELVES.find(({ kind }) => kind.id === KIND_OF[when].id)
+    if (shelf === undefined) throw new Error(`no films of ${when}`)
+    const which = shelf.kind.turns.findIndex(turn => turn.id === id)
+    const reel = shelf.reel(which)
+    const [x, y, w, h] = shelf.view
+    const cut = reel.moments.filter(t => shelf.draw(which, t).some(([a, b, c, d]) => a < x || b < y || a + c > x + w || b + d > y + h))
+    expect([id, cut, filmOf(t => shelf.draw(which, t), reel, shelf.view).plays.length <= MOST]).toEqual([id, id === DRIFTS_OUT ? cut : [], true])
+  })
+}

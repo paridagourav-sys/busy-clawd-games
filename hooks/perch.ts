@@ -25,13 +25,14 @@ const PER_ROW_UP = 0.1
  * How many rows up he does best to stand, with this around: as low as can be with nothing of Claude Code's in front of him.
  * Where that is higher than he may go, whatever hides the least of him. An older Claude Code may not say what is around.
  */
-export const bestUp = (beneath: ClientSurface['beneath'] | undefined, room: number, rows: number, hasMini: boolean): number => {
+export const bestUp = (beneath: ClientSurface['beneath'] | undefined, room: number, rows: number, hasMini: boolean, isOnRight = false): number => {
   /** Whether something covers any of these columns in a row, counted from the lowest. */
   const isTaken = (row: number, from: number, to: number): boolean =>
     beneath?.some(({ kind, x, y, columns, rows: high }) => kind === 'interface' && x < to && x + columns > from && y < rows - row && y + high > rows - row - 1) === true
-  const [his, end] = [columnsFor(room) - WIDTH / ACROSS, columnsFor(room)]
+  const [all, own] = [columnsFor(room), WIDTH / ACROSS]
+  const [his, end, first, last] = isOnRight ? [0, own, own, all] : [all - own, all, 0, all - own]
   const costOf = (up: number): number =>
-    MISSED.reduce<number>((sum, much, i) => sum + (isTaken(up + i, his, end) ? much : 0), up * PER_ROW_UP) + (hasMini ? OF_MINI.reduce<number>((sum, much, i) => sum + (isTaken(up + i, 0, his) ? much : 0), 0) : 0)
+    MISSED.reduce<number>((sum, much, i) => sum + (isTaken(up + i, his, end) ? much : 0), up * PER_ROW_UP) + (hasMini ? OF_MINI.reduce<number>((sum, much, i) => sum + (isTaken(up + i, first, last) ? much : 0), 0) : 0)
   const ups = Array.from({ length: Math.max(0, rows - ROWS) + 1 }, (_, up) => up)
 
   return ups.reduce((best, up) => (costOf(up) < costOf(best) ? up : best))

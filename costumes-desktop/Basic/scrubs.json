@@ -1,0 +1,22 @@
+{
+  "name": "Scrubs",
+  "clothes": {
+    "sleeves": "m",
+    "picture": [
+      "mmmmmmggxxxxxxxxggmmmmmm",
+      "mmmmmmmggxxxxxxggmmmmmmm",
+      "mmmmmmmmggxxxxggmmmmmmmm",
+      "mmmmmmmmmggxxggmmggggmmm",
+      "mmmmmmmmmmmmmmmmmmmmmmmm",
+      "mmmmmmmmmmmmmmmmmmmmmmmm"
+    ],
+    "back": [
+      "mmmmmmmmmmmmmmmmmmmmmmmm",
+      "mmmmmmmmmmmmmmmmmmmmmmmm",
+      "mmmmmmmmmmmmmmmmmmmmmmmm",
+      "mmmmmmmmmmmmmmmmmmmmmmmm",
+      "mmmmmmmmmmmmmmmmmmmmmmmm",
+      "mmmmmmmmmmmmmmmmmmmmmmmm"
+    ]
+  }
+}

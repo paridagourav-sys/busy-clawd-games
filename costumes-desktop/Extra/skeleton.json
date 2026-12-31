@@ -1,0 +1,22 @@
+{
+  "name": "Skeleton",
+  "clothes": {
+    "sleeves": "k",
+    "picture": [
+      "kkkkkkkkkkkwwkkkkkkkkkkk",
+      "kkkkwwwwwwwwwwwwwwwwkkkk",
+      "kkkkkkkkkkkwwkkkkkkkkkkk",
+      "kkkkkwwwwwwwwwwwwwwkkkkk",
+      "kkkkkkkkkkkwwkkkkkkkkkkk",
+      "kkkkkkkwwwwwwwwwwkkkkkkk"
+    ],
+    "back": [
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk"
+    ]
+  }
+}

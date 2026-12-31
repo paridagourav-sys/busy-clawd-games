@@ -1,0 +1,16 @@
+{
+  "name": "Jester’s hat",
+  "hat": {
+    "down": 3,
+    "picture": [
+      "......vvvvvv....LLLLLL......",
+      "....vvvvvvvvv..LLLLLLLLL....",
+      "..vvvvvvvvvvv..LLLLLLLLLLL..",
+      ".vvvv..vvvvvvvLLLLLLL..LLLL.",
+      ".vvv...vvvvvvvLLLLLLL...LLL.",
+      ".vvv...oooooooooooooo...LLL.",
+      "oooo....................oooo",
+      "oooo....................oooo"
+    ]
+  }
+}

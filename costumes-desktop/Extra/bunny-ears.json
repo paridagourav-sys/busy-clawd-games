@@ -1,0 +1,32 @@
+{
+  "name": "Bunny ears",
+  "hat": {
+    "down": 1,
+    "picture": [
+      ".llll.............",
+      "llwwwl............",
+      "lwwwww...lllllll..",
+      "lwcccw..llwwwwwwl.",
+      "lwcccw..lwwwwwwww.",
+      "lwcccw..lwcccwwww.",
+      "lwcccw..lwcccwlww.",
+      "lwcccw..lwcccw....",
+      "lwcccw..lwcccw....",
+      "lwcccw..lwcccw....",
+      "lwwwww..lwwwww...."
+    ],
+    "back": [
+      ".llll.............",
+      "llwwwl............",
+      "lwwwww...lllllll..",
+      "lwwwww..llwwwwwwl.",
+      "lwwwww..lwwwwwwww.",
+      "lwwwww..lwwwwwwww.",
+      "lwwwww..lwwwwwlww.",
+      "lwwwww..lwwwww....",
+      "lwwwww..lwwwww....",
+      "lwwwww..lwwwww....",
+      "lwwwww..lwwwww...."
+    ]
+  }
+}

@@ -62,6 +62,7 @@ const guest = ({ x, look, hat, ex, isShut, isHappy, lift }: Guest): void => {
   const on = worn(look)
   const top = 33
   const hem = top + 9
+  if (on?.character !== undefined) return on.character(x, hem + 2)
   ;[2, 4, 9, 11].forEach(q => r(x + q, hem - 1, 1, 3, CLAY))
   ;([[0, 0, 0], [12, 13, lift]] as const).forEach(([dx, sleeve, up]) => {
     r(x + dx, top + 4 - up, 2, 2, CLAY)

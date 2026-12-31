@@ -1,0 +1,21 @@
+{
+  "name": "Strawberry",
+  "clothes": {
+    "picture": [
+      "GGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGrrGGGGrrGGGGrrGGGGrr",
+      "rGGrrrrGGrrrrGGrrrrGGrrr",
+      "rrrrrrrrrrYrrrrrrrrrrYrr",
+      "rrrrYrrrrrrrrrrrYrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrr"
+    ],
+    "back": [
+      "GGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGrrGGGGrrGGGGrrGGGGrr",
+      "rGGrrrrGGrrrrGGrrrrGGrrr",
+      "rrrrrrrrrrYrrrrrrrrrrYrr",
+      "rrrrYrrrrrrrrrrrYrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrr"
+    ]
+  }
+}

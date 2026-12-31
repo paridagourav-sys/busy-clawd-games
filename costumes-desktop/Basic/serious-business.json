@@ -1,0 +1,25 @@
+{
+  "name": "Serious Business",
+  "team": {
+    "him": {
+      "clothes": "Business suit"
+    },
+    "minis": [
+      {
+        "clothes": "Navy suit"
+      },
+      {
+        "clothes": "Grey suit"
+      },
+      {
+        "clothes": "Brown suit"
+      },
+      {
+        "clothes": "Green suit"
+      },
+      {
+        "clothes": "Burgundy suit"
+      }
+    ]
+  }
+}

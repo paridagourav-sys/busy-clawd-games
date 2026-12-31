@@ -1,0 +1,30 @@
+{
+  "name": "Pumpkin",
+  "hat": {
+    "down": 1,
+    "picture": [
+      "........gg......",
+      ".......gg.......",
+      "...aaaaaaaaaa...",
+      ".aaaaaaaaaaaaaa.",
+      "aaakkaaaaaakkaaa",
+      "aakkkkaaaakkkkaa",
+      "aaaaaaaaaaaaaaaa",
+      "aakakkakkakkakaa",
+      ".aakkkkkkkkkkaa.",
+      "..aaaaaaaaaaaa.."
+    ],
+    "back": [
+      "........gg......",
+      ".......gg.......",
+      "...aaaaaaaaaa...",
+      ".aaaaaaaaaaaaaa.",
+      "aaaaaaaaaaaaaaaa",
+      "aaaaaaaaaaaaaaaa",
+      "aaaaaaaaaaaaaaaa",
+      "aaaaaaaaaaaaaaaa",
+      ".aaaaaaaaaaaaaa.",
+      "..aaaaaaaaaaaa.."
+    ]
+  }
+}

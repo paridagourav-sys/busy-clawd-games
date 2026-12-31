@@ -1,0 +1,14 @@
+{
+  "name": "Beak",
+  "accessory": {
+    "on": "eyes",
+    "down": 3,
+    "picture": [
+      "...aaaa...",
+      ".aaaaaaaa.",
+      "aaaaaaaaaa",
+      "AAAAAAAAAA",
+      ".AAAAAAAA."
+    ]
+  }
+}

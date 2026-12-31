@@ -1,0 +1,14 @@
+{
+  "name": "Sunglasses",
+  "accessory": {
+    "on": "eyes",
+    "picture": [
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      ".kKkkkkkk......kKkkkkkk.",
+      ".kKkkkkkk......kKkkkkkk.",
+      ".kkkkkkkk......kkkkkkkk.",
+      ".kkkkkkkk......kkkkkkkk.",
+      "..kkkkkk........kkkkkk.."
+    ]
+  }
+}

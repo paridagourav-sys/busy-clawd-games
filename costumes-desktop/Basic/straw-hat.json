@@ -1,0 +1,15 @@
+{
+  "name": "Straw hat",
+  "hat": {
+    "down": 1,
+    "picture": [
+      "........hhhhhhhhhh........",
+      ".......hhhhhhhhhhhh.......",
+      ".......hhhhhhhhhhhh.......",
+      ".......rrrrrrrrrrrr.......",
+      ".......rrrrrrrrrrrr.......",
+      "hhhhhhhhhhhhhhhhhhhhhhhhhh",
+      ".tttttttttttttttttttttttt."
+    ]
+  }
+}

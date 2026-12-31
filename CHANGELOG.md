@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.0
+
+Brings in busy-clawd 3.4.0 by samyin999 and everyone who worked on it. Most of what is new:
+
+- He is in VS Code's chat panel as well, with the game costumes and animations.
+- In a terminal he can stand on the right, in the middle or on the left, and wears hats that were drawn for one. The game costumes and animations are for the app and VS Code, so he leaves them out there.
+- Characters, which take the place of Clawd or of a mini.
+- Your own costumes and animations go in collections, each a folder of its own. What you already have stays where it is and still works.
+- A marketplace with costumes and animations by other people.
+
 ## 1.1.0
 
 17 Elden Ring animations:

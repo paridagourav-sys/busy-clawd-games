@@ -1,0 +1,32 @@
+{
+  "name": "God Save the Clawd",
+  "team": {
+    "him": {
+      "hat": "Crown",
+      "clothes": "Royal robe",
+      "accessory": "Monocle on a chain"
+    },
+    "minis": [
+      {
+        "hat": "Jester’s hat",
+        "accessory": "Collar with a bell"
+      },
+      {
+        "hat": "Big bow",
+        "clothes": "Royal robe"
+      },
+      {
+        "clothes": "Tuxedo",
+        "accessory": "Plain monocle"
+      },
+      {
+        "hat": "Crown",
+        "accessory": "Gold medal"
+      },
+      {
+        "hat": "Beret",
+        "clothes": "Waistcoat and tie"
+      }
+    ]
+  }
+}

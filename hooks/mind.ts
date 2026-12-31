@@ -8,9 +8,9 @@ import { DIALS, setTo, sillyChance, tenthsOf } from './dials'
 import { DUCK, FRAME_MS, LINGER } from './motion'
 import { MOUSE } from './mouse'
 import type { News } from './news'
-import { isTicked, pickPlace } from './repertoire'
+import { fits, isTicked, pickPlace } from './repertoire'
 import type { Chosen } from './repertoire'
-import { COMPUTER, computerAt, isScreenAct } from './scenes'
+import { COMPUTER, computerAt, isScreenAct, SLEEPS_AT } from './scenes'
 import { hearsEnd, hearsStart, helpersOf, isNewSwarm, joinsSwarm, NOBODY, places, reads, recounts, sends, startsAgents, startsOver, stopsLingering, stopsSending, swarmAgain, swarmOf, tinyOf } from './team'
 import type { Team } from './team'
 import { SWARM } from './swarm'
@@ -228,7 +228,7 @@ const sitsDown = (mind: Mind, given: Given): Mind => {
 }
 /** Another way to use the mouse and the keyboard than the last time, for all of this response. */
 const takesMouse = (mind: Mind, { chosen, random, isInTerminal }: Given): Mind =>
-  mind.isAtMouse ? mind : { ...mind, isAtMouse: true, mouse: pickPlace(MOUSE, chosen, MOUSE.turns[mind.mouse ?? -1]?.id, ({ isInApp }) => isInTerminal !== true || isInApp !== true, random) ?? 0 }
+  mind.isAtMouse ? mind : { ...mind, isAtMouse: true, mouse: pickPlace(MOUSE, chosen, MOUSE.turns[mind.mouse ?? -1]?.id, fits(isInTerminal), random) ?? 0 }
 /** What comes of what he does now, whatever the news was. */
 const settles = (mind: Mind, given: Given): Mind => {
   const act = actOf(mind)
@@ -236,10 +236,12 @@ const settles = (mind: Mind, given: Given): Mind => {
   let now = isWork || act === 'lost' || act === 'shielded' ? sitsDown(mind, given) : mind
   // Out of usage he falls asleep wherever he was, and the next message finds him somewhere else.
   if (act === 'spent' && now.isAtDesk) now = { ...now, isAtDesk: false, line: { ...now.line, ...(now.line.spent && { spent: { ...now.line.spent, isAtDesk: true } }) } }
+  // In a terminal it is always at the same computer, also if he wasn't at any, or was at something else in an earlier version.
+  if (act === 'spent' && given.isInTerminal === true && now.line.spent !== undefined) now = { ...now, computer: SLEEPS_AT, line: { ...now.line, spent: { ...now.line.spent, how: 'slump', isAtDesk: true } } }
   if (isWork && act !== 'team' && act !== 'stuck' && act !== now.task) now = { ...now, task: act }
   if (act === 'mouse') now = takesMouse(now, given)
   // Now and then a think is a silly one. In a terminal its working word says which, if it goes with one, and otherwise it is any of them.
-  if (act !== now.last) now = { ...now, last: act, silly: act === 'think' || act === 'ponder' ? maybeSilly(sillyChance(given.dials ?? {}), act, now.word, given.chosen, given.random) : undefined }
+  if (act !== now.last) now = { ...now, last: act, silly: act === 'think' || act === 'ponder' ? maybeSilly(sillyChance(given.dials ?? {}), act, now.word, given.chosen, given.random, given.isInTerminal) : undefined }
 
   return now
 }
@@ -440,7 +442,7 @@ const takesIn = (mind: Mind, news: News, given: Given): Mind => {
     // Each response has a word of its own, which may only be known once he has begun to think. He does nothing silly for a
     // while then, so there is time to change it.
     case 'word':
-      return news.word === mind.word ? mind : { ...mind, word: news.word, silly: mind.silly === undefined ? undefined : sillyFor(mind.last, news.word, given.chosen, given.random) }
+      return news.word === mind.word ? mind : { ...mind, word: news.word, silly: mind.silly === undefined ? undefined : sillyFor(mind.last, news.word, given.chosen, given.random, given.isInTerminal) }
 
     // ---- Getting through ----
     case 'triesAgain':

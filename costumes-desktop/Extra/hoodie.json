@@ -1,0 +1,22 @@
+{
+  "name": "Hoodie",
+  "clothes": {
+    "sleeves": "v",
+    "picture": [
+      "vvvvVVVVxxxxxxxxVVVVvvvv",
+      "vvvvVVVVVwVVVVwVVVVVvvvv",
+      "vvvvvvvvvwvvvvwvvvvvvvvv",
+      "vvvvvvvvvwvvvvwvvvvvvvvv",
+      "vvvvvvvvvvvvvvvvvvvvvvvv",
+      "vvvvvvVVVVVVVVVVVVvvvvvv"
+    ],
+    "back": [
+      "vvvvvvvvvvvvvvvvvvvvvvvv",
+      "vvvvvvvvvvvvvvvvvvvvvvvv",
+      "vvvvvvvvvvvvvvvvvvvvvvvv",
+      "vvvvvvvvvvvvvvvvvvvvvvvv",
+      "vvvvvvvvvvvvvvvvvvvvvvvv",
+      "vvvvvvvvvvvvvvvvvvvvvvvv"
+    ]
+  }
+}

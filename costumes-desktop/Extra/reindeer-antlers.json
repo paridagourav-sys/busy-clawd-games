@@ -1,0 +1,16 @@
+{
+  "name": "Reindeer antlers",
+  "hat": {
+    "down": 1,
+    "picture": [
+      "TT...TT......TT...TT",
+      "TT...TT......TT...TT",
+      "TT..TTT......TTT..TT",
+      "TTTTTT........TTTTTT",
+      ".TTTT..........TTTT.",
+      "...TT..........TT...",
+      "...TTT........TTT...",
+      "..rrrrrrrrrrrrrrrr.."
+    ]
+  }
+}

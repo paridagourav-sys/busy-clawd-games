@@ -1,0 +1,19 @@
+{
+  "name": "Traffic cone",
+  "hat": {
+    "down": 1,
+    "picture": [
+      ".......aa.......",
+      "......aaaa......",
+      ".....laaaa......",
+      "....llwwwwl.....",
+      "....lwwwwww.....",
+      ".....aaaaaa.....",
+      "...laaaaaaaa....",
+      "...lwwwwwwww....",
+      "...aaaaaaaaaa...",
+      "..aaaaaaaaaaaa..",
+      "AAAAAAAAAAAAAAAA"
+    ]
+  }
+}

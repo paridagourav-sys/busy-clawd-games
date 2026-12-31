@@ -3,6 +3,7 @@ import { expect, mock } from 'claude-code/testing'
 import type { Engine } from 'claude-code/testing'
 
 import type { Doing } from '../types'
+import { CAPS } from './caps'
 import { BLOCKS, columnsFor, NIGHT, ROWS } from './cells'
 import { CREWS } from './crews'
 import { paced, test } from './patient'
@@ -144,10 +145,13 @@ test('he can be made of quarters instead', async ($, on) => {
 
 test('what he is made of is picked in his wardrobe there, and he is it at once, in the middle of what he does', async ($, on) => {
   const seen = engine(on)
+  on('tool.call', () => ({ result: {} as never }))
   await turnUp($, seen)
   await $.session.start(START)
   const ui = await $.ui.mount(beside())
   await $.turn.start({ text: 'hi', turnId: 't1' })
+  // At his computer: on his feet he is made of the same pieces either way.
+  await $.tool.call({ tool: 'Bash', command: 'ls' })
   await wait(ui, 20)
   const isCoarse = async (): Promise<boolean> => [...(await lineOf(ui))].every(one => ' ▀▄▌▐▚▞▘▝▖▗▛▜▙▟█'.includes(one))
   for (const placement of ['dock', 'inline'] as const) {
@@ -206,10 +210,13 @@ test('the app draws him as it always has, whatever he is made of in a terminal',
 for (const [variables, isOne] of [[GHOSTTY, (one: string) => BLOCKS.includes(one)], [{ TERM: 'xterm-256color', TERM_PROGRAM: 'vscode' }, (one: string) => ' ▀▄▌▐▚▞▘▝▖▗▛▜▙▟█'.includes(one)], [{ TERM: 'xterm-256color', WT_SESSION: 'x' }, (one: string) => ' ▀▄▌▐▚▞▘▝▖▗▛▜▙▟█'.includes(one)]] as const)
   test(`left to himself he is made of what ${JSON.stringify(variables)} is sure to have`, async ($, on) => {
     const seen = engine(on, variables)
+    on('tool.call', () => ({ result: {} as never }))
     await turnUp($, seen)
     const ui = await $.ui.mount(beside())
     await wait(ui, 2)
     await $.turn.start({ text: 'hi', turnId: 't1' })
+    // At his computer: on his feet he is made of the same pieces either way.
+    await $.tool.call({ tool: 'Bash', command: 'ls' })
     await wait(ui, 20)
     const line = await lineOf(ui)
     expect([...line].every(isOne)).toBe(true)
@@ -438,22 +445,23 @@ test('in his wardrobe everything is a button, and what is picked is on him at on
     const before = await picture()
     // Beside the chat it stands in front of him, so there is a picture of him in it.
     expect([placement, before.includes(CLAY)]).toEqual([placement, placement === 'dock'])
-    await ui.press({ key: 'tab-crews' })
     const buttons = async (): Promise<unknown[]> => (await ui.findAll({ type: 'Button' })).map(({ key }) => key)
     const keys = await buttons()
-    expect(keys.length > 20).toBe(true)
-    await ui.press({ key: 'crew-pirates' })
-    await him.advance(200)
+    // Everyone there is, and everything there is for a terminal, with nothing to open first.
+    expect(keys.filter(key => /^(who|hat|tab|pack|scope)/.test(String(key)))).toEqual([...[0, 1, 2, 3, 4, 5].map(who => `who-${who}`), ...Object.keys(CAPS).map(id => `hat-${id}`)])
+    await ui.press({ key: 'hat-crown' })
+    // He goes down for it, by half a character at a time.
+    await him.advance(400)
     expect(JSON.stringify((await textsOf(him)).map(({ text, props }) => [text, props])) === bare).toBe(false)
-    expect((await ui.find({ key: 'crew-pirates' }))?.props.label).toBe(`${CREWS.pirates?.name} (on)`)
+    expect((await ui.find({ key: 'hat-crown' }))?.props.label).toBe('Crown (on)')
     if (placement === 'dock') expect((await picture()) === before).toBe(false)
     // Nothing new before any of them, or the keys would end up on another one.
     expect((await buttons()).slice(0, keys.length)).toEqual(keys)
     await ui.press({ key: 'who-2' })
     expect((await ui.find({ key: 'who-2' }))?.props.label).toBe('Mini 2 (on)')
     if (placement === 'dock') expect((await picture()).includes(CLAY)).toBe(true)
-    // From the teams that went on to what there is for that one.
-    await ui.press({ key: 'tab-crews' })
+    await ui.press({ key: 'hat-wizard' })
+    expect([(await ui.find({ key: 'hat-wizard' }))?.props.label, (await ui.find({ key: 'hat-crown' }))?.props.label]).toEqual(['Wizard’s hat (on)', 'Crown'])
     await ui.press({ key: 'undress-all' })
     expect(await buttons()).toEqual(keys)
     await ui.press({ key: 'who-0' })
@@ -544,42 +552,7 @@ test('the working word there says which silly thing he does, whether it is known
   expect(await think(nothing, nothing)).toBe(sillyFor('think', 'Percolating'))
 })
 
-test('in the schedule the keys stay where they are of use, though what was pressed may be gone', async ($, on) => {
-  const seen = engine(on)
-  const focused: unknown[] = []
-  on('ui.focus', { plugin: 'busy-clawd-games' }, (_, e) => {
-    focused.push(e.element)
-    return {}
-  })
-  await turnUp($, seen)
-  await $.session.start(START)
-  const ui = await $.ui.mount(pane('dock'))
-  const press = async (key: string): Promise<unknown> => {
-    const last = focused.length
-    await ui.press({ key })
-    // Not at once: a terminal would still have what was there before.
-    expect([key, focused.length]).toEqual([key, last])
-    await seen.clock.advance(200)
-    return focused.slice(last)
-  }
-  const keyOf = async (start: string): Promise<string> => (await ui.findAll({ type: 'Button' })).find(({ key }) => key?.startsWith(start))?.key ?? `nothing like ${start}`
-  await press('tab-schedule')
-  expect(await press('plan-offer-sleepover')).toEqual(['plan-add'])
-  const flip = await keyOf('plan-on-')
-  expect([await press(flip), await press(flip)]).toEqual([[flip], [flip]])
-  expect(await press(await keyOf('plan-remove-'))).toEqual(['plan-add'])
-  // All day, so that it is on whatever the time is.
-  expect(await press('plan-add')).toEqual(['look-now'])
-  expect(await press('look-pirates')).toEqual(['plan-save'])
-  await press('plan-hours-0-48')
-  expect(await press('plan-save')).toEqual(['plan-add'])
-  const undo = (await keyOf('plan-on-')).replace('plan-on-', 'plan-unskip-')
-  expect([await press('plan-skip'), await press(undo)]).toEqual([[undo], ['plan-skip']])
-  await press('tab-hat')
-  await press('hat-crown')
-  expect(await press('plan-back')).toEqual(['plan-skip'])
-  await ui.unmount()
-})
+const labelIn = async (ui: { find: (what: { key: string }) => Promise<{ props: unknown } | undefined> }, key: string): Promise<unknown> => Object((await ui.find({ key }))?.props).label
 
 test('a second Enter on what is at the end of the list undresses nobody else', async ($, on) => {
   const seen = engine(on)
@@ -592,24 +565,17 @@ test('a second Enter on what is at the end of the list undresses nobody else', a
   await $.session.start(START)
   const ui = await $.ui.mount(pane('dock'))
   const keys = async (): Promise<string[]> => (await ui.findAll({ type: 'Button' })).map(({ key = '' }) => key)
-  for (const key of ['tab-crews', 'crew-pirates', 'tab-sets']) await ui.press({ key })
+  for (const key of ['who-2', 'hat-santa', 'who-0', 'hat-crown']) await ui.press({ key })
   // Without him there are only the minis to undress, and the keys are where they were.
   const before = await keys()
   await ui.press({ key: 'undress' })
   expect((await keys()).slice(0, before.length)).toEqual(before)
-  await ui.press({ key: 'tab-favourites' })
-  // A favourite more or less is in the list above it, so they are sent after it.
-  for (const time of [1, 2]) {
-    await ui.press({ key: 'star' })
-    await seen.clock.advance(200)
-    expect(focused).toEqual(Array.from({ length: time }, () => 'star'))
-  }
-  // With another look for something that has its time already, it is back to that time.
-  for (const key of ['tab-schedule', 'plan-add', 'look-pirates', 'plan-another', 'plan-cancel']) {
-    await ui.press({ key })
-    await seen.clock.advance(200)
-  }
-  expect(focused.at(-1)).toBe('plan-another')
-  expect(await keys()).toContain('plan-another')
+  expect([await labelIn(ui, 'hat-crown'), await labelIn(ui, 'undress-all')]).toEqual(['Crown', 'Undress everyone'])
+  // One more, and it is the same as it was: that mini still has its own on.
+  await ui.press({ key: 'undress' })
+  await ui.press({ key: 'who-2' })
+  expect(await labelIn(ui, 'hat-santa')).toBe('Santa hat (on)')
+  // Nothing there takes the keys anywhere else by itself.
+  expect(focused).toEqual([])
   await ui.unmount()
 })

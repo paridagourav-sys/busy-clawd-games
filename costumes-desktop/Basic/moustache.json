@@ -1,0 +1,13 @@
+{
+  "name": "Moustache",
+  "accessory": {
+    "on": "eyes",
+    "down": 4,
+    "picture": [
+      "..ddd..ddd..",
+      ".dddddddddd.",
+      "dddddddddddd",
+      "ddd..dd..ddd"
+    ]
+  }
+}

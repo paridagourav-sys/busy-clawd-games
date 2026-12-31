@@ -1,3 +1,4 @@
+import { isCap } from './caps'
 import { CLAY, HEIGHT, HELPER_WIDTH, INK, PALE, WIDTH } from './pixels'
 import type { Part } from './pixels'
 
@@ -51,6 +52,36 @@ export const BLOCKS: readonly string[] = ALL.map(mask => String.fromCodePoint(OL
  */
 const SCARCE: Readonly<Record<number, number>> = { 0x01: 0x05, 0x02: 0x0a, 0x14: 0x15, 0x28: 0x2a, 0x40: 0x50, 0x80: 0xa0 }
 const scarce = new Map(Object.keys(SCARCE).map(mask => [BLOCKS[Number(mask)] ?? '', Number(mask)]))
+
+// ---- Signs ----
+
+/** What is at a dot: a color, maybe with a sign after it, or nothing. */
+type Dot = string | undefined
+
+/**
+ * Not everything is made of blocks. Dots are far too coarse for a shut eye, a smile or a letter, and a terminal has signs for all of them:
+ * the lines are as common as the quarters, and the rest are on every keyboard. Such a part has its sign right after its color, as in
+ * `#9aa8a0z`, and has the character it is in for itself, but for what is behind it.
+ */
+export const signed = (color: string, sign: string): string => color + sign
+const signOf = (color: Dot): string | undefined => color?.[7]
+/** A letter takes all of its character, so the color behind it comes after that. */
+const behindIn = (color: string): string | undefined => color.slice(8) || undefined
+/** A shut eye along the middle of a character or low in one, the same for one as small as a mini's on either side of it, and a smiling one. */
+const [LINE_IN, LINE_LOW, LINE_LEFT, LINE_RIGHT, SMILE] = ['━', '▂', '╸', '╺', '^'] as const
+/** What they look like, in his pixels from the top left of their character, for wherever he is drawn with rectangles again. */
+const SIGNS: Readonly<Record<string, readonly (readonly [x: number, y: number, w: number, h: number])[]>> = {
+  [LINE_IN]: [[0, 3, 4, 2]],
+  [LINE_LEFT]: [[0, 3, 2, 2]],
+  [LINE_RIGHT]: [[2, 3, 2, 2]],
+  [SMILE]: [[1.5, 1, 1, 1], [0.5, 2, 1, 1], [2.5, 2, 1, 1]],
+  '─': [[0, 3.5, 4, 1]],
+  '│': [[1.5, 0, 1, 8]],
+  '╭': [[2.5, 3.5, 1.5, 1], [1.5, 4.5, 1, 3.5]],
+  '╮': [[0, 3.5, 1.5, 1], [1.5, 4.5, 1, 3.5]],
+  z: [[0.5, 3, 3, 1], [2, 4, 1, 1], [1, 5, 1, 1], [0.5, 6, 3, 1]],
+  Z: [[0.5, 1, 3, 1], [2.5, 2, 1, 1], [2, 3, 1, 1], [1, 4, 1, 1], [0.5, 5, 1, 1], [0.5, 6, 3, 1]],
+}
 
 // ---- Their colors ----
 
@@ -108,8 +139,6 @@ export type Run = { text: string; color?: string; backgroundColor?: string }
  */
 export const NIGHT = '#191918'
 export const inked = (run: Run): Run => ({ ...run, ...(run.color === INK && { color: NIGHT }), ...(run.backgroundColor === INK && { backgroundColor: NIGHT }) })
-type Dot = string | undefined
-
 const maskOf = (dots: readonly Dot[], isIn: (color: string) => boolean): number => dots.reduce((sum, dot, i) => sum + (dot !== undefined && isIn(dot) ? 1 << i : 0), 0)
 
 /** How far off a color may be and still pass for the other, such as his hands for the rest of him. */
@@ -154,8 +183,34 @@ const openBlock = (dots: readonly Dot[], hasEye: boolean): Run => {
 
   return { text: BLOCKS[mask] ?? ' ', color }
 }
+/**
+ * A character with some of what he wears in it, which always comes out just as it is spelled. Whatever else is in there gives way: it
+ * is all one color behind that, or left out if there isn't anything behind some of it, such as beside the edge of his head.
+ */
+const wornBlock = (dots: readonly Dot[]): Run => {
+  const [color = '', other] = [...new Set(dots.filter(isCap))]
+  const mask = maskOf(dots, one => one === color)
+  if (other !== undefined) return { text: BLOCKS[mask] ?? ' ', color, backgroundColor: other }
+  const behind = dots.includes(undefined) ? undefined : (dots.find(one => one === CLAY) ?? nearest(dots.filter((one): one is string => one !== undefined && one !== color)))
+
+  return { text: BLOCKS[mask] ?? ' ', color, ...(behind !== undefined && { backgroundColor: behind }) }
+}
+/** How many of a character's eight dots a sign takes, and none of them may be missing: an eye half of them, one half as long a quarter, and a letter or any other line all. */
+const needs = (sign: string): number => (sign === LINE_LEFT || sign === LINE_RIGHT ? 2 : sign === LINE_IN || sign === LINE_LOW || sign === SMILE ? 4 : 8)
+/** One with a sign in it, on whatever is behind that. Where something has come in front of it, or it is at the edge of his face, it is left out. */
+const signBlock = (dots: readonly Dot[], marked: string, sign: string): Run => {
+  const others = dots.filter(dot => dot !== marked)
+  const behind = others.filter(dot => dot !== undefined)
+  const back = behindIn(marked) ?? (behind.includes(CLAY) ? CLAY : nearest(behind))
+  if (dots.length - others.length < needs(sign) || behind.length < others.length) return blockOf(dots.map(dot => (dot === marked ? back : dot)), false)
+
+  return { text: sign, color: marked.slice(0, 7), ...(back !== undefined && { backgroundColor: back }) }
+}
 /** One character, which has two colors at most. An open eye in it is always one of them, whatever he has on his face. */
 const blockOf = (dots: readonly Dot[], hasEye: boolean): Run => {
+  if (dots.some(isCap)) return wornBlock(dots.map(dot => (signOf(dot) === undefined ? dot : CLAY)))
+  const marked = dots.find(dot => signOf(dot) !== undefined)
+  if (marked !== undefined) return signBlock(dots, marked, signOf(marked) ?? '')
   if (dots.includes(undefined)) return openBlock(dots, hasEye)
   const filled = dots as string[]
   const around = hasEye ? nearest(filled.filter(color => color !== INK)) : undefined
@@ -196,20 +251,72 @@ const writingIn = (parts: readonly Part[]): Map<Part, boolean> => {
 
   return new Map(thin.filter(one => hasOther(one, 3, 5) && !hasOther(one, 1, 3)).map(one => [one, rowOf(one) % 2 === 0]))
 }
-/** A shut eye is much thinner than `quarters` are high. As dark as an open one it would look wide awake. */
-const LID = '#7c4b3a'
+/** Which row of `quarters` a shut eye is in: the one it would be in if it were open. */
+const lidRow = (y: number): number => Math.round((y - 1.5) / 4)
+type Sign = { sign: string; column: number; row: number; half?: 0 | 1 }
+/**
+ * In `quarters` his eyes are signs whenever they aren't open, each in a character of its own, by the part that says so, or by nothing for what goes with that. Both
+ * together stay in the middle of where they are, so that they never are at different heights or one of them at the edge of his face.
+ */
+const facesIn = (parts: readonly Part[], margin: number): Map<Part, Sign | undefined> => {
+  const all = new Map<Part, Sign | undefined>()
+  const isLid = (part?: Part): part is Part => part?.[4] === INK && part[3] === 1 && part[2] >= 2 && part[2] <= 4
+  const middle = ([x, , w]: Part): number => x + w / 2 + margin
+  const columnsOf = (a: Part, b: Part | undefined): readonly [number, number] => {
+    if (b === undefined) return [Math.floor(middle(a) / ACROSS), 0]
+    const apart = Math.max(1, Math.round((middle(b) - middle(a) - 0.5) / ACROSS))
+    const first = Math.round((middle(a) + middle(b)) / 2 / ACROSS - (apart + 1) / 2)
+
+    return [first, first + apart]
+  }
+  parts.forEach((part, i) => {
+    if (all.has(part)) return
+    if (isLid(part)) {
+      const row = lidRow(part[1])
+      // A mini's are half as long, and stay on the very dot where they are when they are open.
+      if (part[2] < 4) {
+        const dot = Math.floor(middle(part) / 2)
+        return void all.set(part, { sign: dot % 2 === 0 ? LINE_LEFT : LINE_RIGHT, column: dot >> 1, row, half: dot % 2 === 0 ? 0 : 1 })
+      }
+      const next = parts[i + 1]
+      const other = isLid(next) && next[1] === part[1] && next[2] === part[2] ? next : undefined
+      const [first, second] = columnsOf(part, other)
+      const sign = row % 2 === 0 ? LINE_IN : LINE_LOW
+      all.set(part, { sign, column: first, row })
+      if (other !== undefined) all.set(other, { sign, column: second, row })
+      return
+    }
+    if (!isPeak(parts[i + 1], [part, parts[i + 2]])) return
+    const [left, right] = [parts[i + 1], isPeak(parts[i + 4], [parts[i + 3], parts[i + 5]]) ? parts[i + 4] : undefined] as [Part, Part | undefined]
+    const row = Math.round(left[1] / 4)
+    const [first, second] = columnsOf(left, right?.[1] === left[1] ? right : undefined)
+    all.set(part, undefined).set(left, { sign: SMILE, column: first, row }).set(parts[i + 2] as Part, undefined)
+    if (right?.[1] === left[1]) all.set(parts[i + 3] as Part, undefined).set(right, { sign: SMILE, column: second, row }).set(parts[i + 5] as Part, undefined)
+  })
+
+  return all
+}
+/** The middle of a smiling eye, which is higher than what is to either side of it, however it falls on the dots. */
+const isPeak = (part: Part | undefined, [before, after]: readonly (Part | undefined)[]): part is Part =>
+  part !== undefined && [before, after].every((one, i) => one?.[4] === INK && part[4] === INK && one[2] === part[2] && one[0] === part[0] + (i * 2 - 1) * part[2] && one[1] === part[1] + part[3])
 
 /**
  * How far to the right everything is drawn, in his pixels: up against that side, so that he fills the same characters
- * whether or not there is room for anyone beside him.
+ * whether or not there is room for anyone beside him. With them to his right he already does.
  */
-export const marginFor = (room: number): number => columnsFor(room) * ACROSS - WIDTH - room * HELPER_WIDTH
+export const marginFor = (room: number, isOnRight = false): number => isOnRight ? 0 : columnsFor(room) * ACROSS - WIDTH - room * HELPER_WIDTH
 
-/** One character without colors: what is as light as he is, and not the dark in between, such as his eyes. */
-const plainOf = (dots: readonly Dot[]): Run => ({ text: BLOCKS[maskOf(dots, one => !isDark(one))] ?? ' ' })
+/** One character without colors: what is as light as he is, and not the dark in between, such as his eyes. A shut one would only look open, so it isn't there. */
+const plainOf = (dots: readonly Dot[]): Run => {
+  const sign = signOf(dots[0])
+  if (sign !== undefined && needs(sign) === 8 && dots.every(dot => dot === dots[0])) return { text: sign }
+
+  return { text: BLOCKS[dots.reduce((sum, dot, i) => sum + (dot !== undefined && (signOf(dot) === undefined ? !isDark(dot) : signOf(dot) !== SMILE || i % 2 === 1) ? 1 << i : 0), 0)] ?? ' ' }
+}
 
 /** His rectangles, as rows of characters. `isPlain` is for a terminal without colors, where a color behind a character would be lost. */
-export const cells = (parts: readonly Part[], room: number, style: Style, isPlain = false): Run[][] => {
+export const cells = (parts: readonly Part[], room: number, style: Style, isPlain = false, isOnRight = false): Run[][] => {
+  const margin = marginFor(room, isOnRight)
   const columns = columnsFor(room)
   const width = columns * 2
   /** How many dots a character is deep, and how many of his pixels each of them is. */
@@ -218,6 +325,7 @@ export const cells = (parts: readonly Part[], room: number, style: Style, isPlai
   const height = ROWS * deep
   const dots: Dot[] = Array.from({ length: width * height })
   const writing = style === 'quarters' ? writingIn(parts) : undefined
+  const faces = style === 'quarters' ? facesIn(parts, margin) : undefined
   /** Where he or a mini has an open eye, if nothing has come in front of it. */
   const eyes = new Set<number>()
 
@@ -227,10 +335,9 @@ export const cells = (parts: readonly Part[], room: number, style: Style, isPlai
 
     return [Math.max(0, start), Math.min(most, Math.max(Math.round((from + long) / per), long >= 1 ? start + 1 : start))]
   }
-  /** The middle of a smiling eye, which is higher than what is to either side of it, however it falls on the dots. */
-  const isPeak = (part: Part, [before, after]: readonly (Part | undefined)[]): boolean =>
-    [before, after].every((one, i) => one?.[4] === INK && part[4] === INK && one[2] === part[2] && one[0] === part[0] + (i * 2 - 1) * part[2] && one[1] === part[1] + part[3])
   const isOpenEye = (part?: Part): boolean => part?.[4] === INK && part[2] === 2 && part[3] === 4
+  /** What his eyes are on. */
+  const isFace = ([, , w, h, color]: Part): boolean => color === CLAY && w >= 20 && h >= 8
   const isMiniEye = ([, , w, h, color]: Part): boolean => color === INK && w === 1 && h === 2
   /** Whether something shows through the character that this dot is in. */
   const isOpen = (x: number, y: number): boolean => {
@@ -245,14 +352,34 @@ export const cells = (parts: readonly Part[], room: number, style: Style, isPlai
   const isAround = ([fx, fy, fw, fh]: Part, [x, y, w, h]: Part): boolean => w >= 12 && h >= 10 && x > fx && x + w < fx + fw && y > fy && y + h < fy + fh
   parts.forEach((part, i) => {
     const [x, y, w, h, color] = part
+    if (faces?.has(part) === true) {
+      const face = faces.get(part)
+      if (face === undefined || face.column < 0 || face.column >= columns || face.row < 0 || face.row >= height) return
+      // Turned to a side he would have one at the very edge of his face, or on his arm, so that goes back in. A mini has no more than three characters for both.
+      const isHis = face.half === undefined && w >= 2
+      const [edge, , wide] = isHis ? (parts.slice(0, i).findLast(isFace) ?? [x - 40, 0, 80]) : [0, 0, 0]
+      const [first, last] = [Math.round((edge + margin) / ACROSS) + 1, Math.round((edge + wide + margin) / ACROSS) - 2]
+      const column = isHis ? Math.max(first, Math.min(last, face.column)) : face.column
+      const from = column * 2 + (face.half ?? 0)
+      return fill(signed(color, face.sign), from, face.row, face.half === undefined ? from + 2 : from + 1, face.row + 1)
+    }
+    if (signOf(color) !== undefined) {
+      // A letter goes from character to character, on nothing at all or on one color.
+      const [column, row] = [Math.floor((x + w / 2 + margin) / ACROSS), Math.floor((y + h / 2) / DOWN)]
+      if (column < 0 || column >= columns || row < 0 || row >= ROWS) return
+      const under = new Set(Array.from({ length: deep * 2 }, (_, k) => dots[(row * deep + (k >> 1)) * width + column * 2 + (k & 1)]))
+      const [behind = ''] = under
+      if (under.size === 1 && signOf(behind) === undefined) fill(color + behind, column * 2, row * deep, column * 2 + 2, (row + 1) * deep)
+      return
+    }
     const isKept = writing?.get(part)
     if (isKept === false) return
-    let [left, right] = span(x + marginFor(room), w, ACROSS / 2, width)
+    let [left, right] = span(x + margin, w, ACROSS / 2, width)
     let [top, bottom] = isKept === true ? [rowOf(part), rowOf(part) + 1] : span(y, h, tall, height)
     if (isOpenEye(part)) {
       // Halfway between two dots each eye goes toward the other, or one of them would end up on the edge of his face.
       const isSecond = isOpenEye(parts[i - 1]) && parts[i - 1]?.[1] === y
-      if (isSecond) [left, right] = [Math.ceil((x + marginFor(room) - 1) / 2), Math.ceil((x + marginFor(room) + 1) / 2)]
+      if (isSecond) [left, right] = [Math.ceil((x + margin - 1) / 2), Math.ceil((x + margin + 1) / 2)]
       // The top of one that he looks up with can end up in a character with the edge of his head, where what is behind him shows
       // through: on a light terminal it was white. So it goes down to where there is nothing but him.
       const below = (Math.floor(top / deep) + 1) * deep
@@ -266,8 +393,7 @@ export const cells = (parts: readonly Part[], room: number, style: Style, isPlai
       fill(frame[4], Math.max(0, left - 1), Math.max(0, top - 1), Math.min(width, right + 1), Math.min(height, bottom + 1))
       ;[left, top, right, bottom] = [Math.max(1, left), Math.max(1, top), Math.min(width - 1, right), Math.min(height - 1, bottom)]
     }
-    const ink = style === 'quarters' && color === INK && h === 1 ? LID : color
-    fill(ink, left, top, right, bottom)
+    fill(color, left, top, right, bottom)
     if (isOpenEye(part) || isMiniEye(part)) for (let j = top; j < bottom; j++) eyes.add(j * width + left)
   })
 
@@ -298,4 +424,22 @@ export const cells = (parts: readonly Part[], room: number, style: Style, isPlai
 
     return runs
   })
+}
+/** What there is to see of these rows, as rectangles again: each dot is two of his pixels wide and high, a sign is drawn as it looks, and all of it is where it was before. */
+export const boxesOf = (rows: readonly (readonly Run[])[], room: number): Part[] => {
+  const boxes: Part[] = []
+  rows.forEach((row, j) => {
+    let left = -marginFor(room)
+    row.map(inked).forEach(({ text, color, backgroundColor }) =>
+      [...text].forEach(one => {
+        if (backgroundColor !== undefined) boxes.push([left, j * DOWN, ACROSS, DOWN, backgroundColor])
+        SIGNS[one]?.forEach(([x, y, w, h]) => boxes.push([left + x, j * DOWN + y, w, h, color ?? PALE]))
+        const mask = Math.max(0, BLOCKS.indexOf(one))
+        BITS.filter(i => ((mask >> i) & 1) === 1).forEach(i => boxes.push([left + (i & 1) * 2, j * DOWN + (i >> 1) * 2, 2, 2, color ?? PALE]))
+        left += ACROSS
+      }),
+    )
+  })
+
+  return boxes
 }

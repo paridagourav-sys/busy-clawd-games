@@ -162,7 +162,7 @@ Just ask Claude, and a few seconds later it is in his wardrobe:
 
 > make busy-clawd a character: a small robot in the place of Clawd and his minis
 
-Each one is a small file in `~/.claude/busy-clawd`, which has a folder for each kind: `costumes-desktop`, `costumes-cli`, `animations-desktop` and `animations-cli`. Every costume he comes with is a file there too: open one and change it, and he wears it your way. Send a file to a friend, and they have it too. Making one for others? Here is [what a good one lives up to](https://github.com/samyin999/busy-clawd-marketplace/blob/main/making/STANDARDS.md).
+Each one is a small file in `~/.claude/busy-clawd`. A folder in there is a collection, with everything that belongs together: put in one that somebody gave you, and he has all of it. In each are folders for the kinds, such as `costumes-desktop` and `animations-desktop`, and what is in no collection is in `Yours`. Every costume he comes with is a file there too: open one and change it, and he wears it your way. Send a file to a friend, and they have it too. Making one for others? Here is [what a good one lives up to](https://github.com/samyin999/busy-clawd-marketplace/blob/main/making/STANDARDS.md).
 
 <a href="https://samyin999.github.io/busy-clawd-marketplace/"><picture><source media="(prefers-color-scheme: light)" srcset="docs/marketplace-light.gif"><img src="docs/marketplace-dark.gif" width="760" alt="The busy-clawd marketplace is open! Costumes and animations from other people, all free. Post yours too!"></picture></a>
 
@@ -273,7 +273,7 @@ claude plugin test .                  # all his tests, in a few minutes
 | `hooks/characters.ts` | somebody else in the place of a mini or of Clawd, with animations of its own |
 | `hooks/crews.ts` | who wears what in each team |
 | `hooks/packs.ts` | which collection each of those is in: Basic, Extra, or a folder of your own |
-| `hooks/shelf.ts` | makes the four folders for costumes and animations, puts in what he comes with, and notices what you change or throw away there |
+| `hooks/shelf.ts` | makes the folders for costumes and animations, puts in what he comes with, and notices what you change or throw away there |
 | `hooks/minis.ts` | how it all looks on a mini |
 | `hooks/tiny.ts` | the tiny ones: agents of an agent |
 | `hooks/keeper.ts` | the one way that anything picked is kept: here, in other sessions, and until the store can take it |

@@ -35,12 +35,14 @@ export function stallFor($: EngineInterface, { folder, at, packs, costumes, team
   if (page === undefined || folder === '' || (page === 'teams' && Object.keys(teams).length === 0 && !broken.some(one => one.kind === 'costumes'))) return undefined
   const kind = page === 'teams' ? 'costumes' : page
   const pack = kind === 'costumes' ? packs.find(({ id }) => id === shown && id !== '') : undefined
-  const path = pack?.at ?? at[kind]
+  const isAmong = pack === undefined && kind === 'costumes' && shown === null && packs.length > 0
+  // All collections are at the top.
+  const path = pack?.at ?? (isAmong && packs.some(({ id }) => id !== '') ? folder : at[kind])
   const its = broken.filter(one => one.kind === kind).map(({ file, says, isThere }) => (isThere === true ? `${file}: ${says}` : `${file} is left out: ${says}`))
   const isAny = Object.keys(kind === 'costumes' ? { ...costumes, ...teams } : acts).length > 0
 
   return {
-    says: pack !== undefined ? 'This collection is in' : kind === 'costumes' && shown === null && packs.length > 0 ? 'Your collections are in' : isAny || its.length > 0 ? 'Yours are in' : `Make your own: ask Claude for ${kind === 'costumes' ? 'a costume' : 'an animation'} for busy-clawd, or put a file in`,
+    says: pack !== undefined ? 'This collection is in' : isAmong ? 'Your collections are in' : isAny || its.length > 0 ? 'Yours are in' : `Make your own: ask Claude for ${kind === 'costumes' ? 'a costume' : 'an animation'} for busy-clawd, or put a file in`,
     path,
     broken: its.length > MOST_SHOWN ? [...its.slice(0, MOST_SHOWN - 1), `and ${its.length - MOST_SHOWN + 1} more`] : its,
     press: () => copyPath($, path, surface),

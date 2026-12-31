@@ -13,8 +13,10 @@ import { WARDROBE } from './wardrobe'
  * somebody changes one he wears that instead, everywhere, and one that is thrown away is gone from his wardrobe. If the whole folder of
  * a pack is thrown away, all of it is there again the next time.
  *
- * There are four folders, for costumes and for animations, in the app and in a terminal, and all of them are there from the start, or nobody
- * would know of the others. His animations are no files, so in those two there is only the text that is in all four, which says what goes in there.
+ * A collection is a folder that goes by its name, with a folder in it for each kind: costumes and animations, for the app and for a terminal. Basic and
+ * Extra are his, and in Yours all four are there from the start, each with a text that says what goes in there, or nobody would know of them.
+ *
+ * Until 3.3.0 it was the other way round: `costumes-desktop/Basic`. What he put there himself moves, and whatever somebody has changed stays where it is.
  */
 type Slot = keyof Look
 const SLOTS = ['hat', 'clothes', 'accessory'] as const
@@ -22,11 +24,14 @@ const FOLDERS = ['costumes-desktop', 'costumes-cli', 'animations-desktop', 'anim
 const [COSTUME, TEXT] = [/\.json$/i, /\.txt$/i]
 /** What a file is kept as in the store. Those for the app were there first, so they are only `<pack>/<file>`. */
 export const pathFor = (surface: Surface, pack: string, file: string): string => `${surface === 'cli' ? `${FOLDERS[1]}/` : ''}${pack}/${file}`
-/** Where all of it is, in his own folder and in somebody's. In a terminal there are too few for more than one pack. */
-const SHELVES: readonly { at: string; as: string; only: RegExp }[] = [
-  ...HIS.map(({ name }) => ({ at: `${FOLDERS[0]}/${name}`, as: pathFor('desktop', name, ''), only: COSTUME })),
-  ...HIS.slice(0, 1).map(({ name }) => ({ at: `${FOLDERS[1]}/${name}`, as: pathFor('cli', name, ''), only: COSTUME })),
-  ...FOLDERS.map(at => ({ at, as: `${at}/`, only: TEXT })),
+/** The collection of whatever is in none. */
+export const LOOSE = 'Yours'
+/** Where all of it is, in his own folder and in somebody's, and where it was there before. In a terminal there are too few for more than one collection. */
+const SHELVES: readonly { from: string; to: string; old?: string; as: string; only: RegExp }[] = [
+  ...HIS.map(({ name }) => ({ from: `${FOLDERS[0]}/${name}`, to: `${name}/${FOLDERS[0]}`, old: `${FOLDERS[0]}/${name}`, as: pathFor('desktop', name, ''), only: COSTUME })),
+  ...HIS.slice(0, 1).map(({ name }) => ({ from: `${FOLDERS[1]}/${name}`, to: `${name}/${FOLDERS[1]}`, old: `${FOLDERS[1]}/${name}`, as: pathFor('cli', name, ''), only: COSTUME })),
+  ...FOLDERS.map(at => ({ from: at, to: `${LOOSE}/${at}`, old: at, as: `${at}/`, only: TEXT })),
+  { from: 'collections', to: '', as: 'collections/', only: TEXT },
 ]
 /**
  * Which files were put there, by what `pathFor` says, and what they were like then. Those that are only on their way are kept apart: if they never
@@ -63,9 +68,12 @@ export async function layOut($: EngineInterface, folder: string): Promise<void> 
   const now: Record<string, string> = {}
   const copies: (readonly [path: string, from: string, to: string])[] = []
   const drops: string[] = []
-  for (const { at, as, only } of SHELVES) {
-    const [from, to] = [`${$.plugin.root}/${at}`, `${folder}/${at}`]
-    const [his, theirs] = await Promise.all([filesIn($, from, only), filesIn($, to, only)])
+  /** What is still where it was before, by what it is kept as. It goes once it is in the new place. */
+  const moves: (readonly [path: string, at: string])[] = []
+  for (const { from: its, to: there, old, as, only } of SHELVES) {
+    const [from, to, before] = [`${$.plugin.root}/${its}`, there === '' ? folder : `${folder}/${there}`, `${folder}/${old}`]
+    const [his, theirs, all] = await Promise.all([filesIn($, from, only), filesIn($, to, only), old === undefined ? undefined : filesIn($, before, only)])
+    const olds = all?.size === 0 ? undefined : all
     if (his === undefined || his.size === 0) {
       // Something is wrong with the mod's own folder, such as an update that isn't done. All stays as it was put there last.
       Object.entries(was).forEach(([path, stamp]) => path.startsWith(as) && !path.slice(as.length).includes('/') && (now[path] = stamp))
@@ -73,21 +81,30 @@ export async function layOut($: EngineInterface, folder: string): Promise<void> 
     }
     for (const [file, stamp] of his) {
       const path = `${as}${file}`
-      const [there, known] = [theirs?.get(file), was[path]]
+      const [there, older, known] = [theirs?.get(file), olds?.get(file), was[path]]
       now[path] = stamp
-      if (there === undefined ? theirs !== undefined && known !== undefined : isSame(stamp, there)) continue
+      if (older !== undefined) {
+        // Somebody's own by now, so it stays there, and he wears that.
+        if (!isSame(known, older) && !isSame(stamp, older)) continue
+        moves.push([path, `${before}/${file}`])
+      }
+      if (there === undefined ? older === undefined && (theirs ?? olds) !== undefined && known !== undefined : isSame(stamp, there)) continue
       // One that is neither what was put there last nor what there is now is somebody's own.
       if (there !== undefined && !isSame(known, there)) continue
       copies.push([path, `${from}/${file}`, `${to}/${file}`])
     }
-    theirs?.forEach((stamp, file) => !his.has(file) && isSame(was[`${as}${file}`], stamp) && drops.push(`${to}/${file}`))
+    const gone = (all: ReadonlyMap<string, string> | undefined, at: string): void => all?.forEach((stamp, file) => !his.has(file) && isSame(was[`${as}${file}`], stamp) && drops.push(`${at}/${file}`))
+    gone(theirs, to)
+    gone(olds, before)
   }
   // First what they are like, so that nobody takes one that was just put there for somebody's own.
   if (copies.length > 0) await $.store.set(COMING, now)
+  const failed = new Set<string>()
   for (let i = 0; i < copies.length; i += 16) {
     await Promise.all(
       copies.slice(i, i + 16).map(async ([path, from, to]) =>
         $.fs.copy(from, to).catch(() => {
+          failed.add(path)
           const { [path]: before } = was
           if (before === undefined) delete now[path]
           else now[path] = before
@@ -96,7 +113,10 @@ export async function layOut($: EngineInterface, folder: string): Promise<void> 
     )
   }
   if (JSON.stringify(now) !== JSON.stringify(was)) await $.store.set(LAID, now)
+  drops.push(...moves.flatMap(([path, at]) => (failed.has(path) ? [] : [at])))
   await Promise.all(drops.map(async at => $.fs.remove(at).catch(() => undefined)))
+  // Of the folders from before only those go that have nothing left in them: the others can't be removed.
+  if (moves.length > 0) for (const at of [...SHELVES.flatMap(({ old }) => (old?.includes('/') === true ? [old] : [])), ...FOLDERS]) await $.fs.remove(`${folder}/${at}`).catch(() => undefined)
 }
 
 // ---- What became of them ----

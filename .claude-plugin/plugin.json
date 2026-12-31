@@ -1,6 +1,6 @@
 {
   "name": "busy-clawd",
-  "version": "3.3.0",
+  "version": "3.4.0",
   "description": "A small Clawd on the message box who acts out what Claude is doing, in the desktop app, in the terminal and in VS Code. Changes nothing else about how Claude Code looks.",
   "author": { "name": "samyin999", "url": "https://github.com/samyin999" },
   "homepage": "https://github.com/samyin999/busy-clawd",

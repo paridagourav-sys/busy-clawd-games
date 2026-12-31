@@ -38,11 +38,15 @@ const disk = (files: Files) => {
       copy: async (from: string, to: string) => {
         const one = files.get(at(from))
         if (one === undefined) throw new Error('ENOENT')
-        did.push(`+${at(to).slice(HOME.length + 18)}`)
+        did.push(`+${at(to).slice(HOME.length + 1).replace('/costumes-desktop/', '/')}`)
         // A disk may keep a date a little less exactly.
         files.set(at(to), { ...one, at: one.at + 0.4 })
       },
-      remove: async (path: string) => (did.push(`-${at(path).slice(HOME.length + 18)}`), void files.delete(at(path))),
+      remove: async (path: string) => {
+        if (!files.has(at(path))) throw new Error('ENOENT')
+        did.push(`-${at(path).slice(HOME.length + 1).replace('/costumes-desktop/', '/')}`)
+        files.delete(at(path))
+      },
     },
   } as unknown as EngineInterface
 
@@ -57,7 +61,9 @@ const comesWith = (): Files => {
 
   return files
 }
-const mine = (path: string): string => `${HOME}/costumes-desktop/${path}.json`
+const mine = (path: string): string => `${HOME}/${path.replace('/', '/costumes-desktop/')}.json`
+/** Where they were until 3.3.0. */
+const older = (path: string): string => `${HOME}/costumes-desktop/${path}.json`
 const [TOP, PIRATE] = [{ hat: 'top' }, { hat: 'pirate' }]
 
 test('everything he comes with has a file of its own, by a name that is right for one', () => {
@@ -92,7 +98,7 @@ test('one that somebody changes is worn instead, in a team as well, and one thro
   files.delete(mine('Basic/top-hat'))
   await lookAtOwn($)
   expect([isAsItWas('hat', 'top'), asChanged(TOP)]).toEqual([false, {}])
-  for (const path of [...files.keys()].filter(path => path.startsWith(`${HOME}/costumes-desktop/Basic`))) files.delete(path)
+  for (const path of [...files.keys()].filter(path => path.startsWith(`${HOME}/Basic`))) files.delete(path)
   await layOutHis($)
   expect([did().sort(), isAsItWas('hat', 'top'), isAsItWas('hat', 'pirate')]).toEqual([['+Basic/gentleclawds.json', '+Basic/pirate-hat.json', '+Basic/top-hat.json'], true, true])
 })
@@ -122,7 +128,7 @@ const CAP = ['..rrrrrrrr..', 'rrrrrrrrrrrr']
 const comesWithAll = (): Files => {
   const files = comesWith()
   for (const name of ['santa-hat', 'wizards-hat', 'top-hat', 'crown']) files.set(`${ROOT}/costumes-cli/Basic/${name}.json`, { text: JSON.stringify({ name, hat: { picture: CAP } }), at: 1_000_000 })
-  for (const folder of FOUR) files.set(`${ROOT}/${folder}/how to.txt`, { text: `What goes into ${folder}`, at: 1_000_000 })
+  for (const folder of [...FOUR, 'collections']) files.set(`${ROOT}/${folder}/how to.txt`, { text: `What goes into ${folder}`, at: 1_000_000 })
 
   return files
 }
@@ -139,7 +145,7 @@ const inTerminal = async (what: () => Promise<void>): Promise<void> => {
 const goBack = async (): Promise<void> => lookAtOwn(disk(new Map()).$)
 
 test('all four folders are there from the first session on, wherever that is, with a text in each and his hats for a terminal in theirs', async () => {
-  const all = [...FOUR.map(folder => `${folder}/how to.txt`), ...['crown', 'santa-hat', 'top-hat', 'wizards-hat'].map(name => `costumes-cli/Basic/${name}.json`), ...['gentleclawds', 'pirate-hat', 'top-hat'].map(name => `costumes-desktop/Basic/${name}.json`), 'costumes-desktop/Extra/wizards-hat.json'].sort()
+  const all = ['how to.txt', ...FOUR.map(folder => `Yours/${folder}/how to.txt`), ...['crown', 'santa-hat', 'top-hat', 'wizards-hat'].map(name => `Basic/costumes-cli/${name}.json`), ...['gentleclawds', 'pirate-hat', 'top-hat'].map(name => `Basic/costumes-desktop/${name}.json`), 'Extra/costumes-desktop/wizards-hat.json'].sort()
   const [app, cli] = [comesWithAll(), comesWithAll()]
   const inApp = disk(app)
   await layOutHis(inApp.$)
@@ -161,20 +167,22 @@ test('a text that somebody throws away stays away, and a folder that is thrown a
   const files = comesWithAll()
   const { $ } = disk(files)
   await layOutHis($)
-  files.delete(`${HOME}/costumes-desktop/how to.txt`)
-  files.delete(`${HOME}/animations-cli/how to.txt`)
-  files.set(`${HOME}/animations-desktop/how to.txt`, { text: 'My own notes', at: 9_000_000 })
+  files.delete(`${HOME}/Yours/costumes-desktop/how to.txt`)
+  // This disk has no empty folders, so there is something else in it.
+  files.set(`${HOME}/Yours/costumes-desktop/bee.json`, { text: JSON.stringify({ name: 'Bee', hat: { picture: HAT } }), at: 9_000_000 })
+  files.delete(`${HOME}/Yours/animations-cli/how to.txt`)
+  files.set(`${HOME}/Yours/animations-desktop/how to.txt`, { text: 'My own notes', at: 9_000_000 })
   await layOutHis($)
-  expect([files.has(`${HOME}/costumes-desktop/how to.txt`), files.has(`${HOME}/animations-cli/how to.txt`), files.get(`${HOME}/animations-desktop/how to.txt`)?.text]).toEqual([false, true, 'My own notes'])
+  expect([files.has(`${HOME}/Yours/costumes-desktop/how to.txt`), files.has(`${HOME}/Yours/animations-cli/how to.txt`), files.get(`${HOME}/Yours/animations-desktop/how to.txt`)?.text]).toEqual([false, true, 'My own notes'])
 })
 test('in a terminal a hat that somebody changes is worn instead, and one thrown away is gone, but not in the app', async () => {
   const files = comesWithAll()
   const { $ } = disk(files)
   await layOutHis($)
-  files.set(`${HOME}/costumes-cli/Basic/top-hat.json`, { text: JSON.stringify({ name: 'Taller hat', hat: { picture: [...CAP, ...CAP] } }), at: 9_000_000 })
-  files.delete(`${HOME}/costumes-cli/Basic/crown.json`)
+  files.set(`${HOME}/Basic/costumes-cli/top-hat.json`, { text: JSON.stringify({ name: 'Taller hat', hat: { picture: [...CAP, ...CAP] } }), at: 9_000_000 })
+  files.delete(`${HOME}/Basic/costumes-cli/crown.json`)
   await layOutHis($)
-  expect([isAsItWas('hat', 'top'), isAsItWas('hat', 'crown'), files.has(`${HOME}/costumes-cli/Basic/crown.json`)]).toEqual([true, true, false])
+  expect([isAsItWas('hat', 'top'), isAsItWas('hat', 'crown'), files.has(`${HOME}/Basic/costumes-cli/crown.json`)]).toEqual([true, true, false])
   await inTerminal(async () => {
     await layOutHis($)
     expect([Object.keys(ownHere().costumes), ownHere().packs, asChanged(TOP), asChanged({ hat: 'crown' }), asChanged({ hat: 'santa' })]).toEqual([['own:basic/top-hat'], [], { hat: 'own:basic/top-hat' }, {}, { hat: 'santa' }])
@@ -186,13 +194,13 @@ test('whoever comes from before there were four gets the rest, and nothing of th
   const { $ } = disk(files)
   // What the version before put there, and kept in the store.
   await layOutHis(Object.assign($, { fs: { ...$.fs, list: async (path: string) => disk(new Map([...before, ...[...files].filter(([at]) => at.startsWith(HOME))])).$.fs.list(path), exists: async (path: string) => (at(path).startsWith(ROOT) ? disk(before).$.fs.exists(path) : disk(files).$.fs.exists(path)) } }))
-  expect(theirs(files).some(path => path.startsWith('costumes-cli'))).toBe(false)
+  expect(theirs(files).some(path => path.includes('costumes-cli'))).toBe(false)
   files.delete(mine('Basic/pirate-hat'))
   files.set(mine('Basic/top-hat'), { text: JSON.stringify({ name: 'Mine now', hat: { picture: HAT } }), at: 9_000_000 })
   const { list, exists } = disk(files).$.fs
   Object.assign($.fs, { list, exists })
   await layOutHis($)
-  expect([theirs(files).filter(path => path.startsWith('costumes-cli/Basic')).length, FOUR.every(folder => files.has(`${HOME}/${folder}/how to.txt`)), files.has(mine('Basic/pirate-hat')), files.get(mine('Basic/top-hat'))?.text.includes('Mine now')]).toEqual([4, true, false, true])
+  expect([theirs(files).filter(path => path.startsWith('Basic/costumes-cli')).length, FOUR.every(folder => files.has(`${HOME}/Yours/${folder}/how to.txt`)), files.has(mine('Basic/pirate-hat')), files.get(mine('Basic/top-hat'))?.text.includes('Mine now'), files.has(`${HOME}/how to.txt`)]).toEqual([4, true, false, true, true])
   await goBack()
 })
 test('while the folder of the mod itself is not all there, as in an update, nothing is forgotten or taken away', async () => {
@@ -253,4 +261,56 @@ test('in VS Code he is filmed in what somebody made of one of his, in the same f
   await lookAtOwn($)
   // It is another film right away, though he does nothing new.
   expect([before.includes(GREEN), (await film(1_000_100)).includes(GREEN)]).toEqual([false, true])
+})
+
+/** Puts all of it where it was until 3.3.0, as that version left it. */
+const asBefore = (files: Files): void => {
+  for (const [path, its] of [...files]) {
+    const [, name = '', kind = '', file = ''] = /^C:\/Users\/me\/settings\/busy-clawd\/([^/]+)\/([^/]+)\/(.+)$/.exec(path) ?? []
+    if (name === '') continue
+    files.delete(path)
+    files.set(`${HOME}/${name === 'Yours' ? kind : `${kind}/${name}`}/${file}`, its)
+  }
+  files.delete(`${HOME}/how to.txt`)
+}
+test('what he put there before 3.4.0 moves into collections, and what somebody changed or threw away stays as they left it', async () => {
+  const files = comesWithAll()
+  const { $, did } = disk(files)
+  await layOutHis($)
+  asBefore(files)
+  files.delete(older('Basic/pirate-hat'))
+  files.set(older('Basic/top-hat'), { text: JSON.stringify({ name: 'Mine now', hat: { picture: HAT } }), at: 9_000_000 })
+  files.set(older('sam/cone'), { text: JSON.stringify({ name: 'Cone', hat: { picture: HAT } }), at: 9_000_000 })
+  files.set(older('bee'), { text: JSON.stringify({ name: 'Bee', hat: { picture: HAT } }), at: 9_000_000 })
+  await layOutHis($)
+  expect(theirs(files).filter(path => /^(costumes|animations)-/.test(path))).toEqual(['costumes-desktop/Basic/top-hat.json', 'costumes-desktop/bee.json', 'costumes-desktop/sam/cone.json'])
+  expect([files.has(mine('Basic/gentleclawds')), files.has(mine('Extra/wizards-hat')), files.has(mine('Basic/pirate-hat')), files.has(mine('Basic/top-hat'))]).toEqual([true, true, false, false])
+  // He wears the changed one, has no pirate hat any more, and all of theirs goes by the names it had.
+  expect([asChanged(TOP), asChanged(PIRATE), Object.keys(ownHere().costumes).sort(), ownHere().broken]).toEqual([{ hat: 'own:basic/top-hat' }, {}, ['own:basic/top-hat', 'own:bee', 'own:sam/cone'], []])
+  did()
+  await layOutHis($)
+  expect(did()).toEqual([])
+  // Moved by hand into the new place, it is still the same one.
+  for (const [from, to] of [['sam/cone', 'sam/costumes-desktop/cone'], ['bee', 'Yours/costumes-desktop/bee'], ['Basic/top-hat', 'Basic/costumes-desktop/top-hat']] as const) {
+    const one = files.get(older(from))
+    if (one !== undefined) files.set(`${HOME}/${to}.json`, one)
+    files.delete(older(from))
+  }
+  await layOutHis($)
+  expect([asChanged(TOP), asChanged(PIRATE), Object.keys(ownHere().costumes).sort(), ownHere().broken, files.get(mine('Basic/top-hat'))?.text.includes('Mine now')]).toEqual([{ hat: 'own:basic/top-hat' }, {}, ['own:basic/top-hat', 'own:bee', 'own:sam/cone'], [], true])
+  await goBack()
+})
+test('one that can not be copied to its new place stays where it was, and moves the next time', async () => {
+  const files = comesWithAll()
+  const { $ } = disk(files)
+  await layOutHis($)
+  asBefore(files)
+  const { copy } = $.fs
+  Object.assign($.fs, { copy: async (from: string, to: string) => (to.includes('gentleclawds') ? Promise.reject(new Error('ENOSPC')) : copy(from, to)) })
+  await layOutHis($)
+  expect([files.has(older('Basic/gentleclawds')), files.has(mine('Basic/gentleclawds')), files.has(older('Basic/pirate-hat')), files.has(mine('Basic/pirate-hat')), isAsItWas('team', 'gentlemen')]).toEqual([true, false, false, true, true])
+  Object.assign($.fs, { copy })
+  await layOutHis($)
+  expect([files.has(older('Basic/gentleclawds')), files.has(mine('Basic/gentleclawds'))]).toEqual([false, true])
+  await goBack()
 })

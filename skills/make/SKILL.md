@@ -8,14 +8,14 @@ description: Make a costume, an animation or a character for busy-clawd, the sma
 Each is one JSON file, and only data. Make it up yourself; ask only if you can't tell what is wanted. Write it with the Write tool, whole and in one go,
 because Claude Code may ask the person each time you write there:
 
-- a costume: `{{folder}}/costumes-{{here}}/<name>.json`, or `{{folder}}/costumes-{{here}}/<collection>/<name>.json` for one that belongs in a collection: a folder that goes by its name in the wardrobe, as Basic and Extra do. Several that go together are a collection
-- a character, which is somebody else in the place of a mini: in the same folders as a costume, but only in `{{folder}}/costumes-desktop`
-- an animation: `{{folder}}/animations-{{here}}/<name>.json`
+- a costume: `{{folder}}/Yours/costumes-{{here}}/<name>.json`, or `{{folder}}/<collection>/costumes-{{here}}/<name>.json` for one that belongs in a collection: a folder that goes by its name in the wardrobe, as Basic and Extra do. Several that go together are a collection
+- a character, which is somebody else in the place of a mini: in the same folders as a costume, but only in `costumes-desktop`
+- an animation: `{{folder}}/Yours/animations-{{here}}/<name>.json`, or `{{folder}}/<collection>/animations-{{here}}/<name>.json`
 
 `-desktop` is for the Claude app and for VS Code's chat panel, and `-cli` is for a terminal, and he never shows in one what was made for the other. This is `{{here}}`, so make it for that unless the person says otherwise. For a terminal read
 **In a terminal** below first: a file is spelled differently there. For both, make two files with the same name.
 
-What he comes with is in `{{folder}}/costumes-desktop/Basic` and `/Extra`, and for a terminal in `{{folder}}/costumes-cli/Basic`. Read one or two of those that are like what is wanted before you make your own. If the person wants one of them changed, write that very file, and he wears it
+What he comes with is in `{{folder}}/Basic/costumes-desktop` and `{{folder}}/Extra/costumes-desktop`, and for a terminal in `{{folder}}/Basic/costumes-cli`. Read one or two of those that are like what is wanted before you make your own. If the person wants one of them changed, write that very file, and he wears it
 instead of his own. Otherwise leave those folders alone, and use another.
 
 If other people are to wear it too, or it is a team, read the standards first, if you can get a page from the web: https://raw.githubusercontent.com/samyin999/busy-clawd-marketplace/main/making/STANDARDS.md. In short: it can be seen on a light and on a dark screen, `hand` is for what he could put down, what is a part of him belongs to the clothes, both his eyes always show, and each mini of a team differs in one detail.
@@ -240,4 +240,4 @@ him: the same dots whatever he does, with a space of its own that everything els
 1. Look at the drawing in the answer: is it clear what it is? Are his eyes free? Is it in the middle? The picture it names shows it as it is on the screen; look at it if you may.
 2. Better it once if it needs that, not five times.
 3. Tell the person where it is: right-click Clawd, or type `/clawd`. A costume is under Hats, Clothes or Accessories, and all of it at once under Sets, in the collection it is in. A team is under Teams, and a character under Characters, for one mini at a time. An animation is under
-   Animations; “Only this one” beside it has him do it soon. To give it to a friend, send them the file: it goes into the folder of the same name there.
+   Animations; “Only this one” beside it has him do it soon. To give it to a friend, send them the file: it goes into the folder of the same name there. A whole collection is its folder, which goes into theirs as it is.

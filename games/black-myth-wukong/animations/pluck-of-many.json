@@ -1,0 +1,51 @@
+{
+  "name": "A Pluck of Many",
+  "when": "finished",
+  "things": {
+    "hair": { "comes": "grows", "picture": [
+      "oo",
+      "oo"
+    ] },
+    "puff": { "comes": "grows", "picture": [
+      "...pp....pp..",
+      ".pppppppppppp",
+      "ppppppppppppp",
+      ".ppppppppppp."
+    ] },
+    "one": { "comes": "grows", "picture": [
+      "...oooo...",
+      ".TTTTTTTT.",
+      "TTttTTttTT",
+      "TTtkttktTT",
+      ".TttttttT.",
+      "..TttttT..",
+      "T.rrrrrr.T",
+      "TTrrrrrrTT",
+      "..rrrrrr..",
+      "..kk..kk.."
+    ] },
+    "two": { "comes": "grows", "picture": [
+      "...oooo...",
+      ".TTTTTTTT.",
+      "TTttTTttTT",
+      "TTtkttktTT",
+      ".TttttttT.",
+      "..TttttT..",
+      "T.rrrrrr.T",
+      "TTrrrrrrTT",
+      "..rrrrrr..",
+      "..kk..kk.."
+    ] }
+  },
+  "steps": [
+    {"takes":3,"look":"open","eyes":[3,-2],"arms":[0,8]},
+    {"takes":3,"arms":[0,4],"mouth":3,"move":{"hair":[27,12]}},
+    {"takes":3,"pace":"slower","mouth":5,"move":{"hair":[38,8]}},
+    {"takes":2,"mouth":0,"move":{"hair":"away","puff":[33,0]}},
+    {"takes":3,"look":"happy","move":{"one":[29,0],"two":[40,0]}},
+    {"takes":3,"arms":[6,6],"jump":4,"move":{"puff":"away","one":[29,3],"two":[40,0]}},
+    {"takes":3,"move":{"one":[29,0],"two":[40,3]}},
+    {"takes":3,"arms":[7,7],"jump":4,"move":{"one":[29,3],"two":[40,0]}},
+    {"takes":3,"arms":[3,3],"move":{"one":[29,0]}}
+  ]
+}

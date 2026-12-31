@@ -1,0 +1,42 @@
+{
+  "name": "Stands on his staff",
+  "when": "waiting",
+  "things": {
+    "staff": { "comes": "grows", "behind": true, "picture": [
+      "oooooo",
+      "oooooo",
+      "RRRRRR",
+      "RRRRRR",
+      "RRRRRR",
+      "RRRRRR",
+      "RRRRRR",
+      "RRRRRR",
+      "RRRRRR",
+      "RRRRRR",
+      "RRRRRR",
+      "RRRRRR",
+      "oooooo",
+      "oooooo",
+      "oooooo",
+      "oooooo"
+    ] }
+  },
+  "steps": [
+    {"takes":5,"eyes":[0,3],"dip":3},
+    {"takes":3},
+    {"takes":9,"pace":"slower","eyes":[0,0],"arms":[6,6],"dip":0,"high":12,"move":{"staff":[9,0]}},
+    {"takes":4,"arms":[2,2]},
+    {"takes":4,"arms":[7,1],"lean":2},
+    {"takes":4,"arms":[1,7],"lean":-2},
+    {"takes":4,"arms":[2,2],"lean":0},
+    {"takes":5,"eyes":[-3,0],"arms":[8,0]},
+    {"takes":7},
+    {"takes":5,"eyes":[3,0],"arms":[0,8]},
+    {"takes":7},
+    {"takes":4,"eyes":[0,3],"arms":[2,2]},
+    {"takes":7,"pace":"faster","arms":[7,7],"high":0,"move":{"staff":"away"}},
+    {"takes":3,"arms":[0,0],"dip":3},
+    {"takes":6,"look":"happy","eyes":[0,0],"arms":[6,6],"jump":5,"dip":0},
+    {"takes":5,"arms":[0,0]}
+  ]
+}

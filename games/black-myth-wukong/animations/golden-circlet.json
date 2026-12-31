@@ -1,0 +1,32 @@
+{
+  "name": "The golden circlet",
+  "when": "finished",
+  "things": {
+    "circlet": { "comes": "above", "picture": [
+      "........ooo..ooo........",
+      ".......oo.oooo.oo.......",
+      "..........oooo..........",
+      "oooooooooooooooooooooooo",
+      "YYYYYYYYYYYYYYYYYYYYYYYY",
+      "OOOOOOOOOOOOOOOOOOOOOOOO"
+    ] },
+    "a": { "comes": "grows", "picture": [
+      ".Y.",
+      "YYY",
+      ".Y."
+    ] },
+    "b": { "comes": "grows", "picture": [
+      ".Y.",
+      "YYY",
+      ".Y."
+    ] }
+  },
+  "steps": [
+    {"takes":3,"look":"open","eyes":[0,-3]},
+    {"takes":6,"pace":"faster","look":"shut","arms":[4,4],"move":{"circlet":[0,16]}},
+    {"takes":3,"arms":[2,2]},
+    {"takes":5,"look":"happy","eyes":[0,0],"arms":[7,7],"move":{"a":[-9,18],"b":[30,18]}},
+    {"takes":5,"arms":[5,5],"move":{"a":[-10,25],"b":[31,25]}},
+    {"takes":4,"arms":[7,7],"move":{"a":"away","b":"away"}}
+  ]
+}

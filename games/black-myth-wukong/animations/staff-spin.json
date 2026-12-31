@@ -1,0 +1,42 @@
+{
+  "name": "Twirls his staff",
+  "when": "waiting",
+  "things": {
+    "v": { "picture": [
+      "ooo",
+      "ooo",
+      "ooo",
+      "RRR",
+      "RRR",
+      "RRR",
+      "RRR",
+      "RRR",
+      "RRR",
+      "RRR",
+      "RRR",
+      "RRR",
+      "RRR",
+      "RRR",
+      "RRR",
+      "ooo",
+      "ooo",
+      "ooo"
+    ] },
+    "h": { "comes": "grows", "picture": [
+      "oooRRRRRRRRRRRRooo",
+      "oooRRRRRRRRRRRRooo",
+      "oooRRRRRRRRRRRRooo"
+    ] }
+  },
+  "steps": [
+    {"takes":5,"eyes":[3,1]},
+    {"takes":7,"arms":[0,4],"move":{"v":[26,4]}},
+    {"takes":5,"eyes":[3,-1]},
+    {"takes":3,"arms":[0,1],"dip":2,"move":{"v":[26,2]}},
+    {"repeat":2,"steps":[{"takes":4,"pace":"slower","eyes":[3,-3],"arms":[0,8],"dip":0,"move":{"v":[27,18]}},{"takes":1,"move":{"v":"away","h":[20,29]}},{"takes":2,"move":{"h":[20,30]}},{"takes":1,"move":{"h":"away","v":[27,24]}},{"takes":2,"move":{"v":[27,22]}},{"takes":1,"move":{"v":"away","h":[20,24]}},{"takes":2,"move":{"h":[20,20]}},{"takes":1,"move":{"h":"away","v":[27,12]}},{"takes":3,"pace":"faster","eyes":[3,0],"arms":[0,3],"dip":2,"move":{"v":[26,4]}},{"takes":5,"dip":0}]},
+    {"takes":7,"look":"happy","eyes":[0,0],"arms":[5,7],"jump":5,"move":{"v":[26,8]}},
+    {"takes":6,"arms":[0,4],"move":{"v":[26,4]}},
+    {"takes":6,"look":"open","eyes":[3,1],"arms":[0,0],"move":{"v":"away"}},
+    {"takes":3,"eyes":[0,0]}
+  ]
+}

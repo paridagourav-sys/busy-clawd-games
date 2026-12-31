@@ -1,0 +1,76 @@
+{
+  "name": "Bursts out of a stone",
+  "when": "arriving",
+  "things": {
+    "rock": { "picture": [
+      ".........llllllll.........",
+      "......llllllllyyyyy.......",
+      "....llllllllyyyyyyyyy.....",
+      "...lllllllyyyyyyyyyyyy....",
+      "..lllllllyyyyyyyyyyyyyy...",
+      "..llllllyyyyyyyyyyyyyyy...",
+      ".llllllyyyyyyyyyyyyyyyyy..",
+      ".lllllyyyyyyyyyyyyyyyyyy..",
+      ".llllyyyyyyyyyyyyyyyyyyyy.",
+      "lllllyyyyyyyyyyyyyyyyyyyy.",
+      "llllyyyyyyyyyyyyyyyyyyyyyy",
+      "llllyyyyyyyyyyyyyyyyyyyyyy",
+      "llyyyyyyyyyyyyyyyyyyyyyyyy",
+      "llyyyyyyyyyyyyyyyyyyyyyyKK",
+      "yyyyyyyyyyyyyyyyyyyyyyKKKK",
+      "yyyyyyyyyyyyyyyyyyyyKKKKKK",
+      "yyyyyyyyyyyyyyyyKKKKKKKKKK",
+      ".yyyyyyyyyyKKKKKKKKKKKKKK."
+    ] },
+    "open": { "comes": "grows", "picture": [
+      ".........lllYYlll.........",
+      "......llllllYYyyyyy.......",
+      "....lllllllYYYyyyyyyy.....",
+      "...lllllllyYYyyyyyyyyy....",
+      "..lllllllyyyYYyyyyyyyyy...",
+      "..llllllyyyyyYYYyyyyyyy...",
+      ".llllllyyyyyyyYYyyyyyyyy..",
+      ".lllllyyyyyyYYYyyyyyyyyy..",
+      ".llllyyyyyYYYyyyyyyyyyyyy.",
+      "lllllyyyyyYYyyyyyyyyyyyyy.",
+      "llllyyyyyyyYYYyyyyyyyyyyyy",
+      "llllyyyyyyyyyYYyyyyyyyyyyy",
+      "llyyyyyyyyyyyyyyyyyyyyyyyy",
+      "llyyyyyyyyyyyyyyyyyyyyyyKK",
+      "yyyyyyyyyyyyyyyyyyyyyyKKKK",
+      "yyyyyyyyyyyyyyyyyyyyKKKKKK",
+      "yyyyyyyyyyyyyyyyKKKKKKKKKK",
+      ".yyyyyyyyyyKKKKKKKKKKKKKK."
+    ] },
+    "l": { "picture": [
+      "..lll.",
+      "llllyy",
+      "llyyyy",
+      "yyyyyy"
+    ] },
+    "r": { "picture": [
+      ".llyy.",
+      "lyyyyy",
+      "yyyyKK",
+      "yyKKKK"
+    ] },
+    "m": { "picture": [
+      ".ly",
+      "yyy",
+      "yyK"
+    ] }
+  },
+  "steps": [
+    {"takes":6,"pace":"slower","move":{"rock":[-1,0]}},
+    {"takes":2},
+    {"takes":1,"move":{"rock":[0,0]}},
+    {"takes":1,"move":{"rock":[-2,0]}},
+    {"takes":1,"move":{"rock":"away","open":[-1,0]}},
+    {"takes":3},
+    {"takes":1,"move":{"open":[0,0]}},
+    {"takes":1,"move":{"open":[-2,0]}},
+    {"takes":1,"move":{"open":"away","l":[1,5],"r":[17,5],"m":[11,12]}},
+    {"takes":6,"pace":"slower","look":"happy","arms":[8,8],"hidden":0,"move":{"l":[-12,0,14],"r":[32,0,14],"m":[36,0,20]}},
+    {"takes":5,"arms":[0,0],"move":{"l":"away","r":"away","m":"away"}}
+  ]
+}

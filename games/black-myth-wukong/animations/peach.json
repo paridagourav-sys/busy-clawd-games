@@ -1,0 +1,28 @@
+{
+  "name": "A peach for the monkey",
+  "when": "finished",
+  "things": {
+    "peach": { "comes": "above", "onHead": true, "picture": [
+      "......gg....",
+      "..GGGgg.....",
+      ".GGGGg......",
+      "..cccccccc..",
+      ".cwwccCcccc.",
+      "cwwcccCccccc",
+      "cwwcccCccccc",
+      "cccccccCcccc",
+      "cccccccCcccc",
+      ".cccccCcccc.",
+      "..cccccccc..",
+      "....cccc...."
+    ] }
+  },
+  "steps": [
+    {"takes":3,"look":"open","eyes":[0,-3]},
+    {"takes":3,"arms":[8,8]},
+    {"takes":6,"pace":"faster","move":{"peach":[6,0]}},
+    {"takes":2,"dip":3},
+    {"takes":5,"look":"happy","eyes":[0,0],"jump":4,"dip":0},
+    {"takes":6,"arms":[9,9],"jump":3}
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "name": "Shoots a Wasp down",
+  "when": "finished",
+  "things": {
+    "wasp": { "picture": [
+      "ppppppp......ppppppp",
+      "...kk..........kk...",
+      "..kkkkkkkkkkkkkkkk..",
+      "....kkkkkkkkkkkk....",
+      "....kkkYYYYYYkkk....",
+      "....ppppYYYYpppp....",
+      "......pppppppp......",
+      ".....kk......kk....."
+    ] },
+    "shot": { "comes": "grows", "picture": [
+      "YYY",
+      "YYY"
+    ] },
+    "spark": { "comes": "grows", "picture": [
+      "a.....aa.....a",
+      ".aa..aYYa..aa.",
+      "..aaaYYYYaaa..",
+      "...aYYwwYYa...",
+      ".aaYYwwwwYYaa.",
+      "aYYYwwwwwwYYYa",
+      ".aaYYwwwwYYaa.",
+      "..aaYYYYYYaa..",
+      ".aa.aaYYaa.aa."
+    ] },
+    "part": { "comes": "grows", "picture": [
+      ".y.yy.y.",
+      "yyyyyyyy",
+      ".yykkyy.",
+      "yykkkkyy",
+      "yykkkkyy",
+      ".yykkyy.",
+      "yyyyyyyy",
+      ".y.yy.y."
+    ] },
+    "smoke": { "comes": "grows", "picture": [
+      "...lll.....",
+      ".lllllll...",
+      "lllllllll..",
+      ".llllllllll",
+      "..lllllll.."
+    ] }
+  },
+  "steps": [
+    {"takes":4,"look":"open","eyes":[3,-3],"arms":[0,8],"move":{"wasp":[30,24]}},
+    {"takes":1,"move":{"shot":[29,16]}},
+    {"takes":2,"pace":"even","move":{"shot":[37,24]}},
+    {"takes":1,"move":{"shot":"away","spark":[33,24]}},
+    {"takes":4,"pace":"faster","move":{"wasp":[30,0],"spark":"away"}},
+    {"takes":1,"move":{"wasp":"away","smoke":[34,3]}},
+    {"takes":4,"eyes":[3,1],"arms":[0,4],"move":{"part":[36,0],"smoke":[33,11]}},
+    {"takes":3,"look":"happy","arms":[7,7],"jump":4,"move":{"smoke":"away"}},
+    {"takes":4,"eyes":[0,0],"arms":[0,0]}
+  ]
+}

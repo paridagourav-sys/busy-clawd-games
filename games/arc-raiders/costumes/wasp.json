@@ -2,40 +2,40 @@
   "name": "Wasp",
   "hat": {
     "down": 10,
-    "picture": [
-      "kkkkkkkkkkkk............kkkkkkkkkkkk",
-      "kkkkkkkkkkkk............kkkkkkkkkkkk",
-      ".....yy......................yy.....",
-      ".....yy....llllyyyyyyllll....yy.....",
-      ".....yyyyyllllllllllllllllyyyyy.....",
-      "........llllllllllllllllllll........",
-      "......llllllllllllllllllllllll......",
-      "......llllllllllllllllllllllll......",
-      "......lllllllllYYYYYYlllllllll......",
-      "......lllllllllYYYYYYlllllllll......",
-      "......llllllllllllllllllllllll......",
-      "......llllllllllllllllllllllll......",
-      "......llllllllllllllllllllllll......",
-      "......llllllllllllllllllllllll......",
-      "......llllllllllllllllllllllll......",
-      "......llllllllllllllllllllllll......",
-      "......yyyyyyyyyyyyyyyyyyyyyyyy......"
-    ],
     "eyes": [
       1,
       22,
       3,
       8
+    ],
+    "picture": [
+      "kkkkkkkkkkkkkk........kkkkkkkkkkkkkk",
+      "pppppppppppppp........pppppppppppppp",
+      "......kk......kkkkkkkk......kk......",
+      "......kk...kkkkkkkkkkkkkk...kk......",
+      "......kkkkkkkkkkkkkkkkkkkkkkkk......",
+      "......kkkkkkkkkYYYYYYkkkkkkkkk......",
+      "......kkkkkkkkYYYYYYYYkkkkkkkk......",
+      "......kkkkkkkkYYYYYYYYkkkkkkkk......",
+      "......ppppppppkYYYYYYkpppppppp......",
+      "......pppppppppppppppppppppppp......",
+      "......pppppppppppppppppppppppp......",
+      "......pppppppppppppppppppppppp......",
+      "......pppppppppppppppppppppppp......",
+      "......pppppppppppppppppppppppp......",
+      "......pppppppppppppppppppppppp......",
+      "......pppppppppppppppppppppppp......",
+      "......pppppppppppppppppppppppp......"
     ]
   },
   "clothes": {
     "sleeves": "k",
     "picture": [
-      "yyyyyyyyyyyyyyyyyyyyyyyy",
-      "llllllllllllllllllllllll",
-      "lllkkkkkllllllllkkkkklll",
-      "lllkkkkkllllllllkkkkklll",
-      "yyyyyyyyyyyyyyyyyyyyyyyy",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "YYYYYYYYYYYYYYYYYYYYYYYY",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "YYYYYYYYYYYYYYYYYYYYYYYY",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
       "kkkkkkkkkkkkkkkkkkkkkkkk"
     ]
   }

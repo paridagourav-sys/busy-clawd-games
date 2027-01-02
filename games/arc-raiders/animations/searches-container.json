@@ -1,0 +1,63 @@
+{
+  "name": "Searches a container",
+  "when": "waiting",
+  "things": {
+    "can": { "comes": "grows", "picture": [
+      "pppp",
+      "rrrr",
+      "rwwr",
+      "rrrr",
+      "pppp"
+    ] },
+    "bolt": { "comes": "grows", "picture": [
+      "yyyyyy",
+      "yyyyyy",
+      "..yy..",
+      "..yy..",
+      "..yy.."
+    ] },
+    "duck": { "comes": "grows", "picture": [
+      "..YYY...",
+      ".YYYYY..",
+      ".YkYYY..",
+      "aaYYYY.Y",
+      "..YYYYYY",
+      ".YYYYYYY",
+      ".YYYYYY."
+    ] },
+    "crate": { "picture": [
+      "TTTTTTTTTTTTTTTTTT",
+      "aaaaaaaaaaaaaaaaaa",
+      "aaaaaaaaaaaaaaaaaa",
+      "AAAAAAAkkkkAAAAAAA",
+      "aaaaaaakYYkaaaaaaa",
+      "aaaaaaakkkkaaaaaaa",
+      "aaaaaaaaaaaaaaaaaa",
+      "aaaaaaaaaaaaaaaaaa",
+      "AAAAAAAAAAAAAAAAAA",
+      "AAAAAAAAAAAAAAAAAA"
+    ] },
+    "lid": { "comes": "grows", "behind": true, "picture": [
+      ".TTTTTTTTTTTTTTTTTT",
+      ".TTTTTTTTTTTTTTTTTT",
+      "AAAAAAAAAAAAAAAAAA.",
+      "AAAAAAAAAAAAAAAAAA."
+    ] }
+  },
+  "steps": [
+    {"takes":6,"eyes":[3,1],"move":{"crate":[30,0]}},
+    {"takes":6,"eyes":[3,2],"arms":[0,5],"lean":2},
+    {"takes":3,"arms":[0,7],"move":{"lid":[31,10]}},
+    {"takes":3,"move":{"can":[36,10]}},
+    {"takes":10,"pace":"even","eyes":[-3,0],"arms":[0,8],"lean":0,"move":{"can":[-12,0,18]}},
+    {"takes":4,"eyes":[3,2],"arms":[0,5],"lean":2,"move":{"can":"away"}},
+    {"takes":3,"move":{"bolt":[36,10]}},
+    {"takes":10,"pace":"even","eyes":[-3,0],"arms":[0,8],"lean":0,"move":{"bolt":[-14,0,18]}},
+    {"takes":4,"eyes":[3,2],"arms":[0,5],"lean":2,"move":{"bolt":"away"}},
+    {"takes":5,"eyes":[3,0]},
+    {"takes":3,"move":{"duck":[35,10]}},
+    {"takes":7,"eyes":[3,-1],"arms":[0,7],"lean":0,"move":{"duck":[27,13]}},
+    {"takes":14,"look":"happy","arms":[3,7]},
+    {"takes":6,"look":"open","eyes":[0,0],"arms":[0,0],"move":{"duck":"away","crate":"away","lid":"away"}}
+  ]
+}

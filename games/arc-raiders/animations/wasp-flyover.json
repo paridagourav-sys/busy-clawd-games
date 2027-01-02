@@ -1,0 +1,40 @@
+{
+  "name": "Ducks under a Wasp",
+  "when": "waiting",
+  "things": {
+    "wasp": { "comes": "above", "picture": [
+      "ppppppp......ppppppp",
+      "...kk..........kk...",
+      "..kkkkkkkkkkkkkkkk..",
+      "....kkkkkkkkkkkk....",
+      "....kkkYYYYYYkkk....",
+      "....ppppYYYYpppp....",
+      "......pppppppp......",
+      ".....kk......kk....."
+    ] },
+    "warn": { "comes": "grows", "picture": [
+      "YY",
+      "YY",
+      "YY",
+      "YY",
+      "..",
+      "YY"
+    ] }
+  },
+  "steps": [
+    {"takes":6,"eyes":[3,-3]},
+    {"takes":9,"pace":"slower","move":{"wasp":[30,26]}},
+    {"takes":3,"move":{"warn":[11,27]}},
+    {"takes":3,"pace":"faster","eyes":[3,-3],"dip":4,"move":{"warn":"away"}},
+    {"takes":8,"eyes":[1,-3],"move":{"wasp":[13,28]}},
+    {"takes":5,"move":{"wasp":[10,26]}},
+    {"takes":5,"eyes":[-1,-3],"move":{"wasp":[2,28]}},
+    {"takes":9,"pace":"faster","eyes":[-3,-3],"move":{"wasp":[-24,30]}},
+    {"takes":3,"move":{"wasp":"away"}},
+    {"takes":6,"eyes":[-3,0],"dip":4},
+    {"takes":6,"eyes":[3,-1],"dip":2},
+    {"takes":5,"eyes":[0,0],"dip":0},
+    {"takes":7,"look":"happy","arms":[4,4]},
+    {"takes":4,"look":"open","arms":[0,0]}
+  ]
+}

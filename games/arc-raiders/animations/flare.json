@@ -1,0 +1,64 @@
+{
+  "name": "Fires a flare",
+  "when": "finished",
+  "things": {
+    "gun": { "picture": [
+      "rrrr",
+      "rrrr",
+      ".kk.",
+      ".kk."
+    ] },
+    "trail": { "comes": "grows", "picture": [
+      "rr",
+      "rr",
+      "rr",
+      "rr",
+      "rr",
+      "rr",
+      "rr",
+      "rr",
+      "rr",
+      "rr",
+      "rr",
+      "rr",
+      "ee",
+      "ee",
+      "ee",
+      "ee"
+    ] },
+    "ball": { "comes": "grows", "picture": [
+      "..rrr..",
+      ".rewer.",
+      "rewwwer",
+      "rewwwer",
+      "rewwwer",
+      ".rewer.",
+      "..rrr.."
+    ] },
+    "glow": { "comes": "grows", "picture": [
+      "r....rr....r",
+      ".r...rr...r.",
+      "..r......r..",
+      "............",
+      "............",
+      "rr........rr",
+      "rr........rr",
+      "............",
+      "............",
+      "..r......r..",
+      ".r...rr...r.",
+      "r....rr....r"
+    ] }
+  },
+  "steps": [
+    {"takes":3,"look":"open","eyes":[3,-2],"arms":[0,8],"move":{"gun":[26,13]}},
+    {"takes":2,"move":{"trail":[28,17]}},
+    {"takes":4,"pace":"slower","eyes":[2,-3],"move":{"ball":[25,30],"trail":[28,20]}},
+    {"takes":2,"move":{"trail":"away"}},
+    {"takes":3,"move":{"glow":[23,28]}},
+    {"takes":2,"move":{"glow":"away"}},
+    {"takes":3,"look":"happy","move":{"glow":[23,28]}},
+    {"takes":3,"move":{"glow":"away"}},
+    {"takes":4,"eyes":[0,0],"arms":[0,0],"move":{"ball":"away","gun":"away"}}
+  ]
+}

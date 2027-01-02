@@ -1,0 +1,40 @@
+{
+  "name": "Finds a rare blueprint",
+  "when": "finished",
+  "things": {
+    "sheet": { "comes": "grows", "onHead": true, "picture": [
+      "pbbbbbbbbbbbbbbbbbbp",
+      "pbbbbbbbbbbbbbbbbbbp",
+      "pbbbbwwwwwwwwwwwbbbp",
+      "pbwwwwwwwwwwwwwwwwbp",
+      "pbwwwwwwwwwwwbbbbbbp",
+      "pbwwwbbwwbbwbbbbbbbp",
+      "pbbbbbbwwbbbbbbbbbbp",
+      "pbbbbbbbbbbbbbbbbbbp",
+      "pbbbbbbbbbbbbbbbbbbp"
+    ] },
+    "s1": { "comes": "grows", "picture": [
+      "..Y..",
+      "..Y..",
+      "YYwYY",
+      "..Y..",
+      "..Y.."
+    ] },
+    "s2": { "comes": "grows", "picture": [
+      "..Y..",
+      "..Y..",
+      "YYwYY",
+      "..Y..",
+      "..Y.."
+    ] }
+  },
+  "steps": [
+    {"takes":3,"look":"open","eyes":[0,-3],"arms":[8,8],"dip":2},
+    {"takes":4,"arms":[9,9],"dip":0,"move":{"sheet":[2,1]}},
+    {"takes":3,"look":"happy","move":{"s1":[-8,24]}},
+    {"takes":4,"move":{"s2":[28,20],"s1":"away"}},
+    {"takes":4,"jump":4,"move":{"s2":"away"}},
+    {"takes":3},
+    {"takes":4,"arms":[0,0],"move":{"sheet":"away"}}
+  ]
+}

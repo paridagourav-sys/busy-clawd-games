@@ -1,0 +1,44 @@
+{
+  "name": "Levels up",
+  "when": "finished",
+  "things": {
+    "up": { "picture": [
+      "......YY......",
+      ".....YYYY.....",
+      "....YYYYYY....",
+      "...YYYYYYYY...",
+      "..YYYYYYYYYY..",
+      ".YYYYYYYYYYYY.",
+      "YYYYYYYYYYYYYY",
+      "....YYYYYY....",
+      "....YYYYYY....",
+      "....oooooo....",
+      "....oooooo....",
+      "....oooooo....",
+      "....oooooo...."
+    ] },
+    "s1": { "comes": "grows", "picture": [
+      "..Y..",
+      "..Y..",
+      "YYwYY",
+      "..Y..",
+      "..Y.."
+    ] },
+    "s2": { "comes": "grows", "picture": [
+      "..Y..",
+      "..Y..",
+      "YYwYY",
+      "..Y..",
+      "..Y.."
+    ] }
+  },
+  "steps": [
+    {"takes":2,"dip":2},
+    {"takes":5,"pace":"slower","arms":[7,7],"jump":6,"dip":0,"move":{"up":[29,10]}},
+    {"takes":3,"move":{"s1":[24,24]}},
+    {"takes":3,"move":{"s1":"away","s2":[43,12]}},
+    {"takes":4,"jump":4,"move":{"s2":"away"}},
+    {"takes":3,"move":{"up":[29,14]}},
+    {"takes":4,"arms":[0,0],"move":{"up":"away"}}
+  ]
+}

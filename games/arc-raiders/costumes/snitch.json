@@ -2,30 +2,29 @@
   "name": "Snitch",
   "hat": {
     "down": 10,
-    "picture": [
-      "..........rrrr..........",
-      ".........rrrrrr.........",
-      ".........rrrrrr.........",
-      "..........kkkk..........",
-      "..........kkkk..........",
-      ".....wwwwwwwwwwwwww.....",
-      "..wwwwwwwwwwwwwwwwwwww..",
-      ".wwwwwwwwwwwwwwwwwwwwww.",
-      "wwwwwwwwwwwwwwwwwwwwwwww",
-      "wwwwwwwwwwwwwwwwwwwwwwww",
-      "wwwwwwwwwwwwwwwwwwwwwwww",
-      "wwwwwwwwwwwwwwwwwwwwwwww",
-      "wwwwwwwwwwwwwwwwwwwwwwww",
-      "wwwwwwwwwwwwwwwwwwwwwwww",
-      "wwwwwwwwwwwwwwwwwwwwwwww",
-      "wwwwwwwwwwwwwwwwwwwwwwww",
-      "kkkkkkkkkkkkkkkkkkkkkkkk"
-    ],
     "eyes": [
       1,
       22,
       3,
       8
+    ],
+    "picture": [
+      "..............rr..............",
+      "..............rr..............",
+      "..............kk..............",
+      "..............kk..............",
+      "........wwwwwwwwwwwwww........",
+      ".....wwwwwwwwwwwwwwwwwwww.....",
+      "kkk.wwwwwwwwwwwwwwwwwwwwww.kkk",
+      "kkkwwwwwwwwwkkkkkkwwwwwwwwwkkk",
+      "kkkwwwwwwwwwkrrrrkwwwwwwwwwkkk",
+      "kkkwwwwwwwwwkkkkkkwwwwwwwwwkkk",
+      "kkkwwwwwwwwwwwwwwwwwwwwwwwwkkk",
+      "kkkwwwwwwwwwwwwwwwwwwwwwwwwkkk",
+      "kkkwwwwwwwwwwwwwwwwwwwwwwwwkkk",
+      "kkkwwwwwwwwwwwwwwwwwwwwwwwwkkk",
+      "...wwwwwwwwwwwwwwwwwwwwwwww...",
+      "...kkkkkkkkkkkkkkkkkkkkkkkk..."
     ]
   },
   "clothes": {

@@ -1,0 +1,62 @@
+{
+  "name": "Gets scrap from Scrappy",
+  "when": "waiting",
+  "things": {
+    "scrappy": { "picture": [
+      "....rr.r......",
+      "....rrrrr.....",
+      "...aaaaaa.....",
+      "...akaaaa.....",
+      ".YYaaaaaa...qq",
+      ".YYaaaaaa..qqq",
+      "...rraaaa.qqqq",
+      "...rroooooaaqq",
+      "...aaooooaaaaq",
+      "...aaaaaaaaaa.",
+      "....aaaTTTaa..",
+      ".....aaaaaa...",
+      "......Y..Y....",
+      ".....YY.YY...."
+    ] },
+    "gear": { "comes": "grows", "picture": [
+      ".y.yy.y.",
+      "yyyyyyyy",
+      ".yykkyy.",
+      "yykkkkyy",
+      "yykkkkyy",
+      ".yykkyy.",
+      "yyyyyyyy",
+      ".y.yy.y."
+    ] },
+    "n1": { "comes": "grows", "picture": [
+      "..YY",
+      "..Y.",
+      "..Y.",
+      "YYY.",
+      "YYY."
+    ] },
+    "n2": { "comes": "grows", "picture": [
+      "..YY",
+      "..Y.",
+      "..Y.",
+      "YYY.",
+      "YYY."
+    ] }
+  },
+  "steps": [
+    {"takes":5,"eyes":[3,1]},
+    {"takes":5,"move":{"scrappy":[36,0]}},
+    {"takes":4,"move":{"scrappy":[33,0,3]}},
+    {"takes":4,"eyes":[3,2],"move":{"scrappy":[30,0,3]}},
+    {"takes":3,"move":{"gear":[28,2]}},
+    {"takes":4,"pace":"faster","eyes":[3,3],"move":{"gear":[25,0]}},
+    {"takes":4,"arms":[0,1],"dip":3},
+    {"takes":7,"look":"happy","arms":[0,8],"dip":0,"move":{"gear":[26,18],"scrappy":[34,0]}},
+    {"takes":3,"move":{"scrappy":[34,2],"n1":[35,16]}},
+    {"takes":4,"move":{"scrappy":[34,0],"n1":[37,24],"n2":[43,15]}},
+    {"takes":5,"move":{"scrappy":[34,2],"n1":"away","n2":[45,23]}},
+    {"takes":4,"move":{"scrappy":[34,0],"n2":"away"}},
+    {"takes":6,"look":"open","eyes":[3,0],"arms":[0,6]},
+    {"takes":6,"eyes":[0,0],"arms":[0,0],"move":{"scrappy":"away","gear":"away"}}
+  ]
+}

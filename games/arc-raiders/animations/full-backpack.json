@@ -1,0 +1,63 @@
+{
+  "name": "Fills his backpack",
+  "when": "finished",
+  "things": {
+    "a": { "comes": "grows", "picture": [
+      "YYYY",
+      "YooY",
+      "YooY",
+      "YYYY"
+    ] },
+    "b": { "comes": "grows", "picture": [
+      ".ff.",
+      "ffff",
+      "ffff",
+      ".ff."
+    ] },
+    "c": { "comes": "grows", "picture": [
+      "rrrr",
+      "rwwr",
+      "rwwr",
+      "rrrr"
+    ] },
+    "bag": { "picture": [
+      "....TTTTTT....",
+      "...TT....TT...",
+      "..gggggggggg..",
+      ".gggggggggggg.",
+      ".gTTTTTTTTTTg.",
+      ".gggggggggggg.",
+      ".ggghhhhhhggg.",
+      ".ggghTTTThggg.",
+      ".ggghhhhhhggg.",
+      ".gggggggggggg."
+    ] },
+    "big": { "comes": "grows", "picture": [
+      "......TTTTTT......",
+      ".YY..TT....TT.ff..",
+      ".YYgggggggggggfff.",
+      ".gggggggggggggggg.",
+      "gggggggggggggggggg",
+      "gTTTTTTTTTTTTTTTTg",
+      "gggggggggggggggggg",
+      "ggggghhhhhhhhggggg",
+      "ggggghTTTTTThggggg",
+      "ggggghTTTTTThggggg",
+      "ggggghhhhhhhhggggg",
+      "gggggggggggggggggg",
+      ".gggggggggggggggg."
+    ] }
+  },
+  "steps": [
+    {"takes":3,"look":"open","eyes":[3,1],"move":{"bag":[30,0]}},
+    {"takes":2,"eyes":[3,-2],"move":{"a":[35,22]}},
+    {"takes":2,"pace":"faster","move":{"a":[35,8],"b":[31,24]}},
+    {"takes":2,"pace":"faster","move":{"a":"away","b":[33,8],"c":[38,24]}},
+    {"takes":2,"pace":"faster","eyes":[3,0],"move":{"b":"away","c":[36,8]}},
+    {"takes":2,"move":{"c":"away","bag":"away","big":[28,0]}},
+    {"takes":2,"arms":[5,5],"move":{"big":[28,1]}},
+    {"takes":2,"move":{"big":[28,0]}},
+    {"takes":4,"look":"happy","eyes":[0,0],"arms":[8,8],"jump":5},
+    {"takes":4,"arms":[0,0]}
+  ]
+}

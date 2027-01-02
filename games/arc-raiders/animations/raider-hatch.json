@@ -1,0 +1,56 @@
+{
+  "name": "Climbs out of a raider hatch",
+  "when": "arriving",
+  "things": {
+    "shut": { "picture": [
+      "..........kkkkkkkk..........",
+      ".yyyyyyyyyyyyyyyyyyyyyyyyyy.",
+      "yylllllllllllllllllllllllyyy",
+      "yyoooyyyoooyyyyyyoooyyyoooyy",
+      "yyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+    ] },
+    "rim": { "comes": "grows", "picture": [
+      "..kkkkkkkkkkkkkkkkkkkkkkkk..",
+      "yyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+      "yyoooyyyoooyyyyyyoooyyyoooyy",
+      "yyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+    ] },
+    "lid": { "comes": "grows", "behind": true, "picture": [
+      "yyyy",
+      "yllk",
+      "yllk",
+      "yllk",
+      "yllk",
+      "yllk",
+      "yllk",
+      "yllk",
+      "yllk",
+      "yllk",
+      "oook",
+      "oook",
+      "oook",
+      "yllk",
+      "yllk",
+      "yllk",
+      "yllk",
+      "yllk",
+      "yllk",
+      "yllk",
+      "yllk",
+      "yllk",
+      "yyyy"
+    ] }
+  },
+  "steps": [
+    {"takes":5,"pace":"slower","move":{"shut":[-2,0]}},
+    {"takes":1,"move":{"shut":[-2,1]}},
+    {"takes":1,"move":{"shut":[-2,0]}},
+    {"takes":2,"move":{"shut":[-2,1]}},
+    {"takes":1,"move":{"shut":"away","rim":[-2,0]}},
+    {"takes":3,"move":{"lid":[25,2]}},
+    {"takes":5,"eyes":[3,0],"hidden":0.5},
+    {"takes":3,"eyes":[-3,0]},
+    {"takes":4,"pace":"slower","look":"happy","eyes":[0,0],"arms":[7,7],"hidden":0},
+    {"takes":5,"arms":[0,0],"move":{"rim":"away","lid":"away"}}
+  ]
+}

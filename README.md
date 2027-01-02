@@ -33,7 +33,7 @@ To dress him, right-click Clawd or type `/clawd`, open **Teams** and pick a game
 | Clash of Clans | P.E.K.K.A | Golem, Electro Dragon, Wizard, Barbarian, Archer | 17 |
 | Elden Ring | Tarnished | Ranni, Malenia, Alexander, Blaidd, Let Me Solo Her | 17 |
 | Black Myth: Wukong | Destined One | Wolf Guai, Pigsy, Erlang, Yellowbrow, Keeper | 17 |
-| ARC Raiders | Raider | Scrappy, Wasp, Snitch, Pop, Leaper | Next |
+| ARC Raiders | Raider | Scrappy, Wasp, Snitch, Pop, Leaper | 17 |
 
 ### Clash of Clans
 
@@ -55,6 +55,13 @@ To dress him, right-click Clawd or type `/clawd`, open **Teams** and pick a game
 |:---:|:---:|:---:|
 | ![Clawd dozes beside a small shrine as incense smoke rises](docs/games/keepers-shrine.gif)<br>Rests at a Keeper's Shrine | ![A robed monk with no head plays a lute and Clawd sways along](docs/games/headless-monk.gif)<br>Listens to the headless monk | ![Pigsy pops up and eats Clawd's peach](docs/games/pigsys-snack.gif)<br>Loses his peach to Pigsy |
 | ![A leaping wolf turns to gold in mid-air](docs/games/immobilize.gif)<br>Immobilize, when an answer is done | ![Clawd comes down on a golden cloud](docs/games/cloud-somersault.gif)<br>Rides in on a cloud | ![A tiger boss almost runs out of health in Clawd's thoughts, and then there is a shrine](docs/games/one-more-try.gif)<br>One more try |
+
+### ARC Raiders
+
+| | | |
+|:---:|:---:|:---:|
+| ![A Wasp drone flies over and Clawd ducks](docs/games/wasp-flyover.gif)<br>Ducks under a Wasp | ![Scrappy the rooster drops a gear and crows, and Clawd holds it up](docs/games/scrappy-loot.gif)<br>Gets scrap from Scrappy | ![Another raider pops up, both put their hands up, and then they wave](docs/games/dont-shoot.gif)<br>Don't shoot! |
+| ![Lift doors close on Clawd, a green light comes on, and they open again](docs/games/extracted.gif)<br>Extracts, when an answer is done | ![A hatch opens in the ground and Clawd climbs out](docs/games/raider-hatch.gif)<br>Climbs out of a raider hatch | ![Clawd thinks of the lift, then of a crate of loot](docs/games/extract-or-stay.gif)<br>Extract or stay? |
 
 The animations play whatever he has on. In `/clawd`, under **Animations**, you can untick any of them, or pick one with **Only this one**.
 

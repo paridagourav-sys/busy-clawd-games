@@ -1,0 +1,61 @@
+{
+  "name": "Hops clear of a Pop",
+  "when": "waiting",
+  "things": {
+    "pop": { "picture": [
+      "...wwwwww...",
+      "..wwwwwwww..",
+      ".wwwkkkkwww.",
+      "wwwkrrrrkwww",
+      "wwwkrrrrkwww",
+      "aaakrrrrkaaa",
+      "aaawkkkkwaaa",
+      "wwwwwwwwwwww",
+      ".wwwwwwwwww.",
+      "..wwwwwwww..",
+      "...wwwwww..."
+    ] },
+    "beep": { "comes": "grows", "picture": [
+      "r.r",
+      "...",
+      "r.r"
+    ] },
+    "boom": { "comes": "grows", "picture": [
+      "a.....aa.....a",
+      ".aa..aYYa..aa.",
+      "..aaaYYYYaaa..",
+      "...aYYwwYYa...",
+      ".aaYYwwwwYYaa.",
+      "aYYYwwwwwwYYYa",
+      ".aaYYwwwwYYaa.",
+      "..aaYYYYYYaa..",
+      ".aa.aaYYaa.aa."
+    ] },
+    "smoke": { "comes": "grows", "picture": [
+      "...lll.....",
+      ".lllllll...",
+      "lllllllll..",
+      ".llllllllll",
+      "..lllllll.."
+    ] }
+  },
+  "steps": [
+    {"takes":5,"eyes":[3,1]},
+    {"takes":5,"move":{"pop":[38,0]}},
+    {"takes":4,"pace":"even","move":{"pop":[34,0,2]}},
+    {"takes":4,"pace":"even","eyes":[3,2],"move":{"pop":[30,0,2]}},
+    {"takes":3,"eyes":[3,0],"move":{"beep":[34,14]}},
+    {"takes":2,"move":{"beep":"away"}},
+    {"takes":2,"move":{"beep":[34,14]}},
+    {"takes":2,"arms":[6,6],"move":{"beep":"away"}},
+    {"takes":2,"eyes":[-3,0],"dip":3,"move":{"beep":[34,14]}},
+    {"takes":5,"pace":"slower","arms":[8,8],"jump":10,"dip":0,"walk":-11,"move":{"beep":"away"}},
+    {"takes":2,"eyes":[3,0],"move":{"pop":"away","boom":[28,0]}},
+    {"takes":4,"look":"shut","arms":[3,6],"dip":3},
+    {"takes":2,"move":{"boom":"away","smoke":[30,2]}},
+    {"takes":7,"look":"open","arms":[0,0],"dip":0,"move":{"smoke":[32,9]}},
+    {"takes":5,"eyes":[3,1],"move":{"smoke":"away"}},
+    {"takes":7,"eyes":[2,0],"walk":0},
+    {"takes":6,"look":"happy","eyes":[0,0]}
+  ]
+}

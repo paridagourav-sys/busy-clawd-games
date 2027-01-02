@@ -1,0 +1,41 @@
+{
+  "name": "Wonders whether to extract",
+  "when": "thinking",
+  "things": {
+    "lift": { "picture": [
+      "kkkkkkkkkkkkkk",
+      "kGGGGGGGGGGGGk",
+      "klllllkklllllk",
+      "klllllkklllllk",
+      "klllllkklllllk",
+      "klllllkklllllk",
+      "klllllkklllllk",
+      "kkkkkkkkkkkkkk"
+    ] },
+    "crate": { "picture": [
+      ".....YYYY.....",
+      "..YYYYYYYYYY..",
+      "TTTTTTTTTTTTTT",
+      "aaaaakkkkaaaaa",
+      "AAAAAkYYkAAAAA",
+      "aaaaakkkkaaaaa",
+      "aaaaaaaaaaaaaa",
+      "AAAAAAAAAAAAAA"
+    ] }
+  },
+  "steps": [
+    {"takes":5,"eyes":[1,-2]},
+    {"takes":6,"move":{"lift":[3,1]}},
+    {"takes":8,"look":"happy"},
+    {"takes":3,"look":"open","eyes":[2,-3]},
+    {"takes":5,"move":{"lift":"away"}},
+    {"takes":6,"move":{"crate":[3,1]}},
+    {"takes":9,"eyes":[1,-3]},
+    {"takes":4,"move":{"crate":"away"}},
+    {"takes":5,"eyes":[-1,-3],"move":{"lift":[3,1]}},
+    {"takes":4,"move":{"lift":"away"}},
+    {"takes":5,"eyes":[2,-3],"move":{"crate":[3,1]}},
+    {"takes":8,"look":"happy"},
+    {"takes":6,"look":"open","eyes":[0,0],"move":{"crate":"away"}}
+  ]
+}

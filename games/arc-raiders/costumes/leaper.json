@@ -1,57 +1,61 @@
 {
   "name": "Leaper",
   "hat": {
-    "down": 9,
-    "picture": [
-      "......yyyyyyyyyyyy......",
-      "...llllllllllllllllll...",
-      ".llllllllllllllllllllll.",
-      "llllllllllllllllllllllll",
-      "llllllllllllllllllllllll",
-      "yyyyyyyyyyyyyyyyyyyyyyyy",
-      "pppppppppppppppppppppppp",
-      "pppppppppppppppppppppppp",
-      "pppppppppppppppppppppppp",
-      "pppppppppppppppppppppppp",
-      "pppppppppppppppppppppppp",
-      "yyyyyyyyyyyyyyyyyyyyyyyy"
-    ],
+    "down": 10,
     "eyes": [
       1,
       22,
       3,
       8
+    ],
+    "picture": [
+      ".......qqqqqqqqqq.......",
+      "....qqqqqqqqqqqqqqqq....",
+      "..qqqqqqqkkkkkkqqqqqqq..",
+      ".qqqqqqqkkffffkkqqqqqqq.",
+      "qqqqqqqqkffwwffkqqqqqqqq",
+      "qqqqqqqqkffwwffkqqqqqqqq",
+      "qqqqqqqqkkffffkkqqqqqqqq",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "pppppppppppppppppppppppp",
+      "pppppppppppppppppppppppp",
+      "pppppppppppppppppppppppp",
+      "pppppppppppppppppppppppp",
+      "pppppppppppppppppppppppp",
+      "pppppppppppppppppppppppp",
+      "pppppppppppppppppppppppp",
+      "kkkkkkkkkkkkkkkkkkkkkkkk"
     ]
   },
   "clothes": {
-    "sleeves": "y",
+    "sleeves": "k",
     "picture": [
-      "llllllllllllllllllllllll",
-      "llllllllllllllllllllllll",
-      "yyyyyyyyyffffffyyyyyyyyy",
-      "yyyyyyyyyffffffyyyyyyyyy",
-      "llllllllllllllllllllllll",
-      "yyyyyyyyyyyyyyyyyyyyyyyy"
+      "qqqqqqqqqqqqqqqqqqqqqqqq",
+      "qqqqqqqqqqqqqqqqqqqqqqqq",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "qqqqqqqqqqqqqqqqqqqqqqqq",
+      "qqqqqqqqqqqqqqqqqqqqqqqq",
+      "kkkkkkkkkkkkkkkkkkkkkkkk"
     ]
   },
   "accessory": {
     "on": "back",
-    "down": -4,
+    "down": -5,
     "picture": [
-      "...lll..",
-      "..lllll.",
-      ".lll.lll",
-      ".ll...ll",
-      "lll....l",
-      "ll......",
-      "ll......",
-      "ll......",
-      "ll......",
-      "ll......",
-      "ll......",
-      "kk......",
-      "kk......",
-      "kk......"
+      "..qqqq...",
+      ".qqqqqqq.",
+      "qqq..qqqq",
+      "qq.....qq",
+      "qq..qqqq.",
+      "kk.qqqqqq",
+      "kkqqq..qq",
+      "kkqq.....",
+      "kkqq.....",
+      "kkkk.....",
+      "kkkk.....",
+      "kk.kk....",
+      "kk.kk....",
+      "k...k...."
     ]
   }
 }

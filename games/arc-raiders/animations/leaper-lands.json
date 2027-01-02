@@ -1,0 +1,55 @@
+{
+  "name": "Shakes as a Leaper lands",
+  "when": "waiting",
+  "things": {
+    "leaper": { "comes": "above", "picture": [
+      ".......qqqqqqqq.......",
+      ".....qqqqqqqqqqqq.....",
+      "....qqqqkkkkkkqqqq....",
+      "....qqqkkffffkkqqq....",
+      ".qqqqqqkffwwffkqqqqqq.",
+      "qqqqqqqkffwwffkqqqqqqq",
+      "qqqqqqqkkffffkkqqqqqqq",
+      "qqq.qqqqkkkkkkqqqq.qqq",
+      "qqq.qqqqqqqqqqqqqq.qqq",
+      "qqq.qqq.kkkkkk.qqq.qqq",
+      "qqq.qqq........qqq.qqq",
+      "kkk.qqq........qqq.kkk",
+      "kkk.qqq........qqq.kkk",
+      "kkk.kkk........kkk.kkk",
+      "kkk.kkk........kkk.kkk",
+      "kkk.kkk........kkk.kkk",
+      ".kk.kkk........kkk.kk.",
+      ".kk..kk........kk..kk.",
+      ".kk..kk........kk..kk.",
+      ".k....k........k....k."
+    ] },
+    "d1": { "comes": "grows", "picture": [
+      "..lll",
+      ".llll",
+      "lllll"
+    ] },
+    "d2": { "comes": "grows", "picture": [
+      "lll..",
+      "llll.",
+      "lllll"
+    ] }
+  },
+  "steps": [
+    {"takes":6,"eyes":[3,-3]},
+    {"takes":4,"dip":2},
+    {"takes":6,"pace":"faster","move":{"leaper":[28,0]}},
+    {"takes":2,"arms":[9,9],"jump":5,"dip":0,"move":{"d1":[24,0],"d2":[45,0]}},
+    {"takes":2,"arms":[7,7],"jump":2},
+    {"takes":5,"eyes":[3,0],"arms":[5,5],"move":{"d1":"away","d2":"away"}},
+    {"repeat":4,"steps":[{"takes":1,"walk":-4},{"takes":1,"walk":-5}]},
+    {"takes":5,"eyes":[3,-1],"move":{"leaper":[28,2]}},
+    {"takes":5,"move":{"leaper":[28,0]}},
+    {"repeat":4,"steps":[{"takes":1,"walk":-5},{"takes":1,"walk":-6}]},
+    {"takes":4,"pace":"slower","move":{"leaper":[28,3]}},
+    {"takes":6,"pace":"faster","eyes":[3,-3],"move":{"leaper":"away"}},
+    {"takes":8,"arms":[2,2]},
+    {"takes":7,"eyes":[0,0],"arms":[0,0],"dip":2,"walk":0},
+    {"takes":6,"look":"happy","dip":0}
+  ]
+}

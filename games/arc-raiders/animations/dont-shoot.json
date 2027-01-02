@@ -1,0 +1,51 @@
+{
+  "name": "Says don't shoot",
+  "when": "waiting",
+  "things": {
+    "friend": { "picture": [
+      "....aaaaaaaa....",
+      "..aaaaaaaaaaaa..",
+      "..aaaaaaaaaaaa..",
+      "..kkkkkkkkkkkk..",
+      "..kfffkkkkfffk..",
+      "..kfffkkkkfffk..",
+      "..xxxxxxxxxxxx..",
+      "..xxixxxxxxixx..",
+      "..xxixxxxxxixx..",
+      "..xxxxxxxxxxxx..",
+      "..gggggggggggg..",
+      "..gggghhhhgggg..",
+      "..gggghhhhgggg..",
+      "..gggggggggggg..",
+      "...xx.xxxx.xx...",
+      "...xx.x..x.xx..."
+    ] },
+    "hl": { "picture": [
+      "xx",
+      "xx",
+      "xx",
+      "gg",
+      "gg"
+    ] },
+    "hr": { "picture": [
+      "xx",
+      "xx",
+      "xx",
+      "gg",
+      "gg"
+    ] }
+  },
+  "steps": [
+    {"takes":5,"eyes":[3,0]},
+    {"takes":4,"pace":"slower","move":{"friend":[32,0]}},
+    {"takes":2,"arms":[9,9],"jump":4},
+    {"takes":3,"move":{"hl":[32,6],"hr":[46,6]}},
+    {"takes":3,"pace":"slower","move":{"hl":[32,12],"hr":[46,12]}},
+    {"takes":9,"eyes":[3,-1]},
+    {"takes":4,"eyes":[3,0],"arms":[4,9]},
+    {"takes":4,"look":"happy","arms":[0,9],"move":{"hl":[32,7]}},
+    {"repeat":3,"steps":[{"takes":3,"arms":[0,5],"move":{"hr":[46,9]}},{"takes":3,"arms":[0,9],"move":{"hr":[46,13]}}]},
+    {"takes":6,"look":"open"},
+    {"takes":6,"eyes":[0,0],"arms":[0,0],"move":{"friend":"away","hl":"away","hr":"away"}}
+  ]
+}

@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.4.0
+
+17 ARC Raiders animations, so all four games have theirs:
+
+- While he waits: ducks under a Wasp, gets scrap from Scrappy, is spotted by a Snitch, searches a container, hops clear of a Pop, shakes as a Leaper lands and says don't shoot.
+- When an answer is done: extracts, finds a rare blueprint, shoots a Wasp down, fills his backpack, fires a flare and levels up.
+- As he turns up: out of a raider hatch, or down a zipline.
+- In his thoughts: whether to extract, and one more slot.
+
+The Wasp, Snitch, Pop and Leaper costumes are redrawn, so they are easier to tell apart.
+
 ## 1.3.0
 
 17 Black Myth: Wukong animations:

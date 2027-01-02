@@ -2,38 +2,40 @@
   "name": "Pop",
   "hat": {
     "down": 10,
-    "picture": [
-      ".......kkkkkkkkkk.......",
-      "....kkkkkkkkkkkkkkkk....",
-      "..kkkkkkkaaaaaakkkkkkk..",
-      ".kkkkkkkkaaaaaakkkkkkkk.",
-      "kkkkkkkkkkkkkkkkkkkkkkkk",
-      "KKKKKKKKKKKKKKKKKKKKKKKK",
-      "aaaaaaaaaaaaaaaaaaaaaaaa",
-      "KKKKKKKKKKKKKKKKKKKKKKKK",
-      "KKKKKKKKKKKKKKKKKKKKKKKK",
-      "KKKKKKKKKKKKKKKKKKKKKKKK",
-      "KKKKKKKKKKKKKKKKKKKKKKKK",
-      "KKKKKKKKKKKKKKKKKKKKKKKK",
-      "KKKKKKKKKKKKKKKKKKKKKKKK",
-      "KKKKKKKKKKKKKKKKKKKKKKKK"
-    ],
     "eyes": [
       1,
       22,
       3,
       8
+    ],
+    "picture": [
+      ".........wwwwww.........",
+      "......wwwwwwwwwwww......",
+      "....wwwwwwwwwwwwwwww....",
+      "..wwwwwwwkkkkkkwwwwwww..",
+      ".wwwwwwwkkrrrrkkwwwwwww.",
+      ".wwwwwwwkrrrrrrkwwwwwww.",
+      "wwwwwwwwkrrrrrrkwwwwwwww",
+      "wwwwwwwwkkrrrrkkwwwwwwww",
+      "wwwwwwwwwkkkkkkwwwwwwwww",
+      "wwwwwwwwwwwwwwwwwwwwwwww",
+      "wwwwwwwwwwwwwwwwwwwwwwww",
+      "wwwwwwwwwwwwwwwwwwwwwwww",
+      "wwwwwwwwwwwwwwwwwwwwwwww",
+      "wwwwwwwwwwwwwwwwwwwwwwww",
+      "wwwwwwwwwwwwwwwwwwwwwwww",
+      "wwwwwwwwwwwwwwwwwwwwwwww"
     ]
   },
   "clothes": {
-    "sleeves": "k",
+    "sleeves": "w",
     "picture": [
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
       "aaaaaaaaaaaaaaaaaaaaaaaa",
-      "aaaaaaaaaaaaaaaaaaaaaaaa",
-      "KKKKKKKKKKKKKKKKKKKKKKKK",
-      "KKKKKKKKKaaaaaaKKKKKKKKK",
-      "kkkkkkkkkaaaaaakkkkkkkkk",
-      "kkkkkkkkkkkkkkkkkkkkkkkk"
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "wwwwwwwwwwwwwwwwwwwwwwww",
+      "wwwwwwwwwwwwwwwwwwwwwwww",
+      "wwwwwwwwwwwwwwwwwwwwwwww"
     ]
   }
 }
